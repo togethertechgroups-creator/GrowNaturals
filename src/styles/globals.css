@@ -1,0 +1,733 @@
+/* Custom Font Face for Rallomy */
+@font-face {
+  font-family: 'Rallomy';
+  src: url('/fonts/Rallomy-Regular.woff2') format('woff2'),
+       url('/fonts/Rallomy-Regular.woff') format('woff'),
+       url('/fonts/Rallomy-Regular.otf') format('opentype'),
+       url('/fonts/Rallomy-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ==========================================================================
+     COLOR PALETTE
+     ========================================================================== */
+  
+  /* Primary Botanical Greens */
+  --color-primary: #1B4332;         /* Deep Forest Emerald */
+  --color-primary-dark: #0D2818;    /* Midnight Evergreen */
+  --color-primary-light: #2D6A4F;   /* Lush Sage Moss */
+  --color-primary-hover: #143527;   /* Rich Deep Hover */
+  --color-primary-subtle: #EAF4EE;  /* Delicate Mint Tint */
+
+  /* Warm Neutral Surfaces & Backgrounds */
+  --color-background: #F9F8F3;      /* Warm Alabaster / Cream */
+  --color-surface: #FFFFFF;         /* Crisp Botanical White */
+  --color-surface-soft: #F2EFE8;    /* Warm Oat / Almond Cream */
+  --color-surface-card: #FFFFFF;    /* Product / Card Surface */
+  --color-surface-dark: #121A15;    /* Dark Footer / Hero contrast */
+
+  /* Signature Warm Accent (Terracotta & Gold) */
+  --color-accent: #C86D51;          /* Warm Terracotta Pot */
+  --color-accent-hover: #B45B3F;    /* Rich Terracotta Dark */
+  --color-accent-light: #F8ECE7;    /* Delicate Terracotta Blush */
+  --color-accent-gold: #D48B38;     /* Botanical Sun Amber */
+  --color-accent-gold-soft: #FAF2E6;/* Warm Gold Veil */
+
+  /* Text & Content Hierarchy */
+  --color-text-primary: #181D1A;    /* Deep Charcoal Espresso */
+  --color-text-secondary: #3D4A41;  /* Balanced Moss Charcoal */
+  --color-text-muted: #647369;      /* Forest Stone */
+  --color-text-subtle: #8E9E94;     /* Muted Herb */
+  --color-text-inverse: #FFFFFF;    /* White on Dark */
+  --color-text-accent: #C86D51;     /* Terracotta Text */
+
+  /* Borders & Dividers */
+  --color-border: #E3DFD5;          /* Soft Taupe Border */
+  --color-border-light: #EFECE5;    /* Subtle Line */
+  --color-border-dark: #2B3A31;     /* Dark Mode Divider */
+
+  /* Feedback & Utility States */
+  --color-success: #2D7A4D;         /* Herbal Forest Green */
+  --color-success-bg: #EAF7EE;
+  --color-error: #C23B38;           /* Terracotta Rose Error */
+  --color-error-bg: #FDF0F0;
+  --color-warning: #D97706;         /* Amber Sun */
+  --color-warning-bg: #FFFBEB;
+  --color-info: #2563EB;
+  --color-info-bg: #EFF6FF;
+
+  /* Overlays */
+  --color-overlay: rgba(13, 40, 24, 0.65);
+  --color-overlay-light: rgba(249, 248, 243, 0.85);
+
+  /* ==========================================================================
+     TYPOGRAPHY SCALE & FONTS
+     ========================================================================== */
+  
+  --font-rallomy: 'Rallomy', var(--font-cormorant), var(--font-serif, 'Cormorant Garamond', 'Playfair Display', serif);
+  --font-serif: var(--font-cormorant), var(--font-serif, 'Cormorant Garamond', 'Playfair Display', serif);
+  --font-sans: var(--font-sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+
+  /* Font Sizes */
+  --font-size-display: clamp(2.6rem, 5.5vw + 0.8rem, 4.5rem);
+  --font-size-h1: clamp(2rem, 3.5vw + 0.5rem, 3.25rem);
+  --font-size-h2: clamp(1.65rem, 2.5vw + 0.5rem, 2.5rem);
+  --font-size-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+  --font-size-h4: clamp(1.1rem, 1vw + 0.25rem, 1.35rem);
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-caption: 0.75rem;
+
+  /* Line Heights */
+  --line-height-tight: 1.12;
+  --line-height-snug: 1.3;
+  --line-height-base: 1.65;
+  --line-height-relaxed: 1.8;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.05em;
+  --letter-spacing-widest: 0.14em;
+
+  /* ==========================================================================
+     SPACING & LAYOUT
+     ========================================================================== */
+  
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4.5rem;
+  --space-4xl: 6rem;
+
+  /* Container Widths */
+  --container-max: 1320px;
+  --container-narrow: 960px;
+  --container-padding: clamp(1.25rem, 3.5vw, 2.75rem);
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-full: 9999px;
+
+  /* Shadows & Elevation */
+  --shadow-subtle: 0 2px 6px rgba(27, 67, 50, 0.04);
+  --shadow-card: 0 8px 24px rgba(27, 67, 50, 0.07);
+  --shadow-hover: 0 16px 40px rgba(27, 67, 50, 0.13);
+  --shadow-elevated: 0 24px 56px rgba(13, 40, 24, 0.18);
+  --shadow-drawer: -8px 0 35px rgba(13, 40, 24, 0.22);
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-Index */
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* ==========================================================================
+   CSS RESET & BASE STYLES
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Links & Typography */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-primary-dark);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.font-rallomy {
+  font-family: var(--font-rallomy);
+}
+
+.display-title {
+  font-size: var(--font-size-display);
+  font-family: var(--font-rallomy);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+h1, .h1 { font-size: var(--font-size-h1); }
+h2, .h2 { font-size: var(--font-size-h2); }
+h3, .h3 { font-size: var(--font-size-h3); }
+h4, .h4 { font-size: var(--font-size-h4); }
+
+p {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   ORGANIC MASKS & NATURE SHAPES
+   ========================================================================== */
+
+.organic-mask-leaf {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  overflow: hidden;
+  transition: border-radius var(--transition-slow), transform var(--transition-normal);
+}
+
+.organic-mask-leaf:hover {
+  border-radius: 50% 50% 40% 60% / 50% 40% 60% 50%;
+  transform: scale(1.02) rotate(-0.5deg);
+}
+
+.organic-mask-leaf-2 {
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  overflow: hidden;
+  transition: border-radius var(--transition-slow), transform var(--transition-normal);
+}
+
+.organic-mask-leaf-2:hover {
+  border-radius: 50% 50% 60% 40% / 60% 50% 50% 40%;
+  transform: scale(1.02) rotate(0.5deg);
+}
+
+.organic-mask-arch {
+  border-radius: 160px 160px 20px 20px;
+  overflow: hidden;
+  transition: transform var(--transition-normal);
+}
+
+.organic-mask-arch:hover {
+  transform: translateY(-4px);
+}
+
+.organic-mask-asymmetric {
+  border-radius: 36px 140px 36px 36px;
+  overflow: hidden;
+}
+
+.organic-mask-contour {
+  border-radius: 120px 36px 120px 36px;
+  overflow: hidden;
+}
+
+/* Editorial Non-Pill Kicker Marker */
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-accent-gold);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.editorial-kicker::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--color-accent-gold);
+}
+
+.editorial-kicker-terracotta {
+  color: var(--color-accent) !important;
+}
+
+.editorial-kicker-terracotta::after {
+  background-color: var(--color-accent) !important;
+}
+
+/* ==========================================================================
+   CONTAINER & LAYOUT
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.section {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  position: relative;
+}
+
+.section-sm {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ==========================================================================
+   BUTTON STYLES
+   ========================================================================== */
+
+.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--space-xs);
+  padding: 0.95rem 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  text-decoration: none !important;
+  line-height: 1.2;
+}
+
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -4px rgba(27, 67, 50, 0.28);
+  color: #FFFFFF !important;
+}
+
+.btn-accent {
+  background-color: var(--color-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--color-accent) !important;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -4px rgba(200, 109, 81, 0.32);
+  color: #FFFFFF !important;
+}
+
+.btn-secondary {
+  background-color: transparent !important;
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+.btn-editorial-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px;
+  color: #FFFFFF !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0;
+  position: relative;
+  text-decoration: none !important;
+}
+
+.btn-editorial-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-accent-gold);
+  transition: width var(--transition-fast);
+}
+
+.btn-editorial-link:hover {
+  color: var(--color-accent-gold) !important;
+}
+
+.btn-ghost {
+  background-color: transparent !important;
+  color: var(--color-text-primary) !important;
+  border-color: transparent !important;
+  padding-left: var(--space-sm);
+  padding-right: var(--space-sm);
+}
+
+.btn-ghost:hover {
+  color: var(--color-primary) !important;
+  background-color: var(--color-surface-soft) !important;
+}
+
+.btn-sm {
+  padding: 0.6rem 1.3rem;
+  font-size: 0.75rem;
+}
+
+.btn-lg {
+  padding: 1.15rem 2.5rem;
+  font-size: 0.95rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   BADGES & ACCENTS
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+  text-decoration: none !important;
+}
+
+.badge-primary {
+  background-color: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.badge-accent {
+  background-color: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.badge-gold {
+  background-color: var(--color-accent-gold-soft);
+  color: var(--color-accent-gold);
+}
+
+.badge-dark {
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-inverse);
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-body);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-error {
+  font-size: var(--font-size-caption);
+  color: var(--color-error);
+}
+
+/* ==========================================================================
+   SPINNERS & ANIMATIONS
+   ========================================================================== */
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(27, 67, 50, 0.15);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   CARDS & HOVER EFFECTS
+   ========================================================================== */
+
+.editorial-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Service Card Hover Image Frame Reveal Animation */
+.service-hover-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+}
+
+.service-hover-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px -10px rgba(27, 67, 50, 0.12);
+  border-color: transparent;
+}
+
+.service-hover-card .hover-bg-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.service-hover-card:hover .hover-bg-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.service-hover-card .hover-content {
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem 2.85rem 2.85rem 2.85rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.service-hover-card .service-title,
+.service-hover-card .service-desc,
+.service-hover-card .service-link,
+.service-hover-card .icon-badge {
+  transition: all 0.4s ease;
+}
+
+.service-hover-card:hover .service-link {
+  color: var(--color-accent) !important;
+}
+
+.service-hover-card:hover .icon-badge {
+  transform: scale(1.06);
+}
+
+.product-card-img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.editorial-card:hover .product-card-img {
+  transform: scale(1.05);
+}
+
+.quick-add-overlay {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all var(--transition-normal);
+}
+
+.editorial-card:hover .quick-add-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .desktop-nav {
+    display: none !important;
+  }
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+  .user-name-label {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .desktop-sidebar {
+    display: none !important;
+  }
+  .mobile-filter-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .mobile-filter-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .account-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .quick-add-overlay {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  .trust-divider-desktop {
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: 1.25rem !important;
+  }
+}

@@ -1,0 +1,42 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+
+export async function GET(
+  request: NextRequest,
+  { params }: { params: { slug: string } }
+) {
+  try {
+    const { slug } = params;
+
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      include: {
+        category: true,
+        subcategory: true,
+        variants: true,
+      },
+    });
+
+    if (!product) {
+      return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
+    }
+
+    // Related products from same category
+    const relatedProducts = await prisma.product.findMany({
+      where: {
+        categoryId: product.categoryId,
+        id: { not: product.id },
+        status: 'ACTIVE',
+      },
+      include: {
+        category: true,
+      },
+      take: 4,
+    });
+
+    return NextResponse.json({ success: true, product, relatedProducts });
+  } catch (error) {
+    console.error('Error fetching product by slug:', error);
+    return NextResponse.json({ success: false, error: 'Failed to fetch product' }, { status: 500 });
+  }
+}
