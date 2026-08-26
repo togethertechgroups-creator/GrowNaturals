@@ -593,10 +593,10 @@ export default function HomePage() {
               alignItems: 'stretch',
             }}
           >
-            {/* 3D Model 1: Blush Serenity Floral Bouquet (Variant 1) */}
+            {/* 3D Model 1: Blush Serenity Floral Bouquet */}
             <motion.div variants={fadeInUp}>
               <ModelViewer3D
-                src="/assets/3d/Meshy_AI_Blush_Serenity_Bouque_0826154028_texture%20(1).glb"
+                src="/assets/3d/Meshy_AI_Blush_Serenity_Bouque_0826154028_texture%20(2).glb"
                 alt="Blush Serenity Floral Bouquet 3D Model"
                 badge="Flowers & Flora"
                 subtitle="Botanical Masterpiece"
