@@ -1,3 +1,7 @@
+import { SmoothScroll } from '@/components/ui/SmoothScroll';
+import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
+import { ScrollToTop } from '@/components/ui/ScrollToTop';
+
 import type { Metadata } from 'next';
 import { Playfair_Display, Plus_Jakarta_Sans, Cormorant_Garamond } from 'next/font/google';
 import '../styles/tokens.css';
@@ -10,25 +14,26 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 
-import Image from 'next/image';
-import rightBg from '@/assets/rightbg.png';
-import leftBg from '@/assets/leftbg.png';
+
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
   display: 'swap',
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -69,6 +74,31 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                if (typeof window === 'undefined') return;
+                // Unregister all Service Workers to prevent stale cache serving broken assets
+                if ('serviceWorker' in navigator) {
+                  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for (var i = 0; i < registrations.length; i++) {
+                      registrations[i].unregister();
+                    }
+                  });
+                }
+                // Clear ALL Cache API caches (prevents stale 404/broken JS/CSS from being served)
+                if ('caches' in window) {
+                  caches.keys().then(function(names) {
+                    for (var i = 0; i < names.length; i++) {
+                      caches.delete(names[i]);
+                    }
+                  });
+                }
+              })();
+            `,
+          }}
+        />
       </head>
       <body
         style={{
@@ -85,72 +115,17 @@ export default function RootLayout({
           <AuthProvider>
             <WishlistProvider>
               <CartProvider>
-                {/* Fixed Static Left Background Image */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 0,
-                    height: '100vh',
-                    maxHeight: '100vh',
-                    pointerEvents: 'none',
-                    zIndex: 5,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'flex-start',
-                  }}
-                >
-                  <Image
-                    src={leftBg}
-                    alt=""
-                    priority
-                    style={{
-                      height: '100%',
-                      width: 'auto',
-                      maxHeight: '100vh',
-                      objectFit: 'contain',
-                      objectPosition: 'left center',
-                      pointerEvents: 'none',
-                    }}
-                  />
-                </div>
+                <SmoothScroll>
+                  <ScrollProgressBar />
 
-                {/* Fixed Static Right Background Image */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: 'fixed',
-                    top: 0,
-                    right: 0,
-                    height: '100vh',
-                    maxHeight: '100vh',
-                    pointerEvents: 'none',
-                    zIndex: 5,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'flex-end',
-                  }}
-                >
-                  <Image
-                    src={rightBg}
-                    alt=""
-                    priority
-                    style={{
-                      height: '100%',
-                      width: 'auto',
-                      maxHeight: '100vh',
-                      objectFit: 'contain',
-                      objectPosition: 'right center',
-                      pointerEvents: 'none',
-                    }}
-                  />
-                </div>
 
-                <Header />
-                <CartDrawer />
-                <main style={{ flex: 1, position: 'relative', zIndex: 2 }}>{children}</main>
-                <Footer />
+
+                  <Header />
+                  <CartDrawer />
+                  <main style={{ flex: 1, position: 'relative', zIndex: 2 }}>{children}</main>
+                  <Footer />
+                  <ScrollToTop />
+                </SmoothScroll>
               </CartProvider>
             </WishlistProvider>
           </AuthProvider>
@@ -159,3 +134,4 @@ export default function RootLayout({
     </html>
   );
 }
+

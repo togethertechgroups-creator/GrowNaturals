@@ -222,8 +222,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-                gap: '2rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gap: '1.75rem',
               }}
             >
               {products.map((product) => (

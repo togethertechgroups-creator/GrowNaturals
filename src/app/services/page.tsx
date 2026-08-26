@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Calendar,
 } from 'lucide-react';
+import logoImg from '@/assets/grownaturalslogo.jpeg';
 import { useToast } from '@/context/ToastContext';
 
 export default function ServicesPage() {
@@ -105,8 +106,8 @@ export default function ServicesPage() {
       <section
         style={{
           position: 'relative',
-          padding: 'clamp(4.5rem, 8vw, 7rem) 0',
-          backgroundColor: 'var(--color-primary-dark)',
+          padding: 'clamp(5.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6rem)',
+          background: 'linear-gradient(135deg, #2A6449 0%, #1E4D36 45%, #163E2B 80%, #0F3020 100%)',
           color: '#FFFFFF',
           overflow: 'hidden',
         }}
@@ -117,7 +118,7 @@ export default function ServicesPage() {
             alt="Estate Landscaping Design"
             fill
             priority
-            style={{ objectFit: 'cover', opacity: 0.35 }}
+            style={{ objectFit: 'cover', opacity: 0.25 }}
           />
           <div
             style={{
@@ -126,19 +127,43 @@ export default function ServicesPage() {
               left: 0,
               right: 0,
               bottom: 0,
-              background: 'linear-gradient(135deg, rgba(13,40,24,0.92) 0%, rgba(27,67,50,0.7) 100%)',
+              background: 'linear-gradient(135deg, rgba(31,83,56,0.85) 0%, rgba(9,32,20,0.78) 100%)',
             }}
           />
         </div>
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <span style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-accent-gold)', fontWeight: 600, display: 'block', marginBottom: '1rem' }}>
-            Architectural Botanical Masteries
-          </span>
-          <h1 className="display-title" style={{ color: '#FFFFFF', maxWidth: '840px', marginBottom: '1.25rem' }}>
+          {/* Logo - Left Header Row */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
+            <div
+              style={{
+                width: '52px',
+                height: '52px',
+                flexShrink: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Image
+                src={logoImg}
+                alt="Grow Naturals Logo"
+                width={52}
+                height={52}
+                priority
+                unoptimized
+                style={{ objectFit: 'contain', width: '52px', height: '52px' }}
+              />
+            </div>
+            <span style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#F4A261', fontWeight: 600 }}>
+              Grow Naturals — Architectural Botanical Services
+            </span>
+          </div>
+
+          <h1 className="display-title" style={{ color: '#FFFFFF', maxWidth: '840px', marginBottom: '1.25rem', fontWeight: 300 }}>
             Transforming Spaces into Living Sanctuaries.
           </h1>
-          <p style={{ fontSize: '1.15rem', color: '#D8E3DC', maxWidth: '680px', lineHeight: 1.65, marginBottom: '2.5rem', fontWeight: 300 }}>
+          <p style={{ fontSize: '1.15rem', color: 'rgba(255, 255, 255, 0.88)', maxWidth: '680px', lineHeight: 1.65, marginBottom: '2.5rem', fontWeight: 300 }}>
             From luxury penthouse terrace gardens to multi-acre residential estate grounds, our master landscape architects curate timeless botanical environments.
           </p>
 
