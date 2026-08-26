@@ -593,10 +593,10 @@ export default function HomePage() {
               alignItems: 'stretch',
             }}
           >
-            {/* 3D Model 1: Blush Serenity Floral Bouquet */}
+            {/* 3D Model 1: Blush Serenity Floral Bouquet (Compressed) */}
             <motion.div variants={fadeInUp}>
               <ModelViewer3D
-                src="/assets/3d/Meshy_AI_Blush_Serenity_Bouque_0826154028_texture%20(2).glb"
+                src="/assets/3d/blush_serenity_compressed.glb"
                 alt="Blush Serenity Floral Bouquet 3D Model"
                 badge="Flowers & Flora"
                 subtitle="Botanical Masterpiece"
@@ -608,10 +608,10 @@ export default function HomePage() {
               />
             </motion.div>
 
-            {/* 3D Model 2: Scarlet Flamingo Anthurium */}
+            {/* 3D Model 2: Scarlet Flamingo Anthurium (Compressed) */}
             <motion.div variants={fadeInUp}>
               <ModelViewer3D
-                src="/assets/3d/Meshy_AI_Scarlet_Anthurium_0826151712_texture%20(1).glb"
+                src="/assets/3d/scarlet_anthurium_compressed.glb"
                 alt="Scarlet Flamingo Anthurium 3D Model"
                 badge="Exotic Specimen"
                 subtitle="Tropical Bloom"
