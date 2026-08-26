@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   Sparkles,
@@ -198,9 +199,8 @@ export const Footer: React.FC = () => {
 
             {/* Right Action Cards */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'flex-start' }}>
-              <a
-                href="#"
-                onClick={(e) => handlePreviewClick(e, 'AI Plant Doctor')}
+              <Link
+                href="/plant-doctor"
                 style={{
                   flex: '1 1 220px',
                   display: 'flex',
@@ -238,11 +238,10 @@ export const Footer: React.FC = () => {
                   </div>
                   <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', display: 'block' }}>Instant disease & care cure</span>
                 </div>
-              </a>
+              </Link>
 
-              <a
-                href="#"
-                onClick={(e) => handlePreviewClick(e, 'Plant Finder Quiz')}
+              <Link
+                href="/quiz"
                 style={{
                   flex: '1 1 220px',
                   display: 'flex',
@@ -279,7 +278,7 @@ export const Footer: React.FC = () => {
                   </div>
                   <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', display: 'block' }}>Match room light & pets</span>
                 </div>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -496,17 +495,16 @@ export const Footer: React.FC = () => {
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: 0, margin: 0 }}>
                 {[
-                  { label: 'All Living Plants', tag: '500+' },
-                  { label: 'Exotic Phalaenopsis Orchids', tag: 'Orchid' },
-                  { label: 'Artisanal Tuscan Terracotta' },
-                  { label: 'Architectural Specimen Trees' },
-                  { label: 'Air-Purifying Botanicals' },
-                  { label: 'Curated Sanctuary Sets' },
+                  { label: 'All Living Plants', href: '/products', tag: '500+' },
+                  { label: 'Exotic Phalaenopsis Orchids', href: '/category/flowers?subcategory=exotic-orchids', tag: 'Orchid' },
+                  { label: 'Artisanal Tuscan Terracotta', href: '/category/pots?subcategory=terracotta-pots' },
+                  { label: 'Architectural Specimen Trees', href: '/category/landscaping?subcategory=specimen-trees' },
+                  { label: 'Air-Purifying Botanicals', href: '/products' },
+                  { label: 'Curated Sanctuary Sets', href: '/products' },
                 ].map((item, idx) => (
                   <li key={idx}>
-                    <a
-                      href="#"
-                      onClick={(e) => handlePreviewClick(e, item.label)}
+                    <Link
+                      href={item.href}
                       style={{
                         color: 'rgba(255, 255, 255, 0.75)',
                         fontSize: '0.8125rem',
@@ -524,7 +522,7 @@ export const Footer: React.FC = () => {
                           {item.tag}
                         </span>
                       )}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -549,9 +547,8 @@ export const Footer: React.FC = () => {
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: 0, margin: 0 }}>
                 <li>
-                  <a
-                    href="#"
-                    onClick={(e) => handlePreviewClick(e, 'Plant Finder Quiz')}
+                  <Link
+                    href="/quiz"
                     style={{
                       color: '#F4A261',
                       fontSize: '0.8125rem',
@@ -564,12 +561,11 @@ export const Footer: React.FC = () => {
                   >
                     <Sparkles size={13} />
                     <span>60-Second Plant Matcher</span>
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    onClick={(e) => handlePreviewClick(e, 'AI Plant Doctor')}
+                  <Link
+                    href="/plant-doctor"
                     style={{
                       color: '#52B788',
                       fontSize: '0.8125rem',
@@ -582,18 +578,17 @@ export const Footer: React.FC = () => {
                   >
                     <Stethoscope size={13} />
                     <span>AI Plant Doctor Diagnostic</span>
-                  </a>
+                  </Link>
                 </li>
                 {[
-                  { label: '3D Architectural Landscape CAD' },
-                  { label: 'Terrace & Balcony Garden Oasis' },
-                  { label: 'Mature Specimen Crane Planting' },
-                  { label: 'Landscape Project Gallery' },
+                  { label: '3D Architectural Landscape CAD', href: '/services' },
+                  { label: 'Terrace & Balcony Garden Oasis', href: '/services' },
+                  { label: 'Mature Specimen Crane Planting', href: '/services' },
+                  { label: 'Landscape Project Gallery', href: '/gallery' },
                 ].map((item, idx) => (
                   <li key={idx}>
-                    <a
-                      href="#"
-                      onClick={(e) => handlePreviewClick(e, item.label)}
+                    <Link
+                      href={item.href}
                       style={{
                         color: 'rgba(255, 255, 255, 0.75)',
                         fontSize: '0.8125rem',
@@ -604,7 +599,7 @@ export const Footer: React.FC = () => {
                       }}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -649,9 +644,8 @@ export const Footer: React.FC = () => {
               </div>
 
               <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <a
-                  href="#"
-                  onClick={(e) => handlePreviewClick(e, 'Order Tracking')}
+                <Link
+                  href="/track-order"
                   style={{
                     color: '#FFFFFF',
                     backgroundColor: 'rgba(255, 255, 255, 0.08)',
@@ -671,11 +665,10 @@ export const Footer: React.FC = () => {
                     <span>Track Live Order</span>
                   </div>
                   <ArrowRight size={12} color="#F4A261" />
-                </a>
+                </Link>
 
-                <a
-                  href="#"
-                  onClick={(e) => handlePreviewClick(e, 'Nursery Locator')}
+                <Link
+                  href="/location"
                   style={{
                     color: '#FFFFFF',
                     backgroundColor: 'rgba(255, 255, 255, 0.08)',
@@ -695,7 +688,7 @@ export const Footer: React.FC = () => {
                     <span>Nursery & Studio Map</span>
                   </div>
                   <ArrowRight size={12} color="#52B788" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -721,21 +714,21 @@ export const Footer: React.FC = () => {
             </div>
 
             <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', fontWeight: 500 }}>
-              <a href="#" onClick={(e) => handlePreviewClick(e, 'Privacy Policy')} style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
+              <Link href="/privacy-policy" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
                 Privacy Policy
-              </a>
-              <a href="#" onClick={(e) => handlePreviewClick(e, 'Terms of Service')} style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/terms" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
                 Terms of Service
-              </a>
-              <a href="#" onClick={(e) => handlePreviewClick(e, 'Shipping & Returns')} style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/shipping-returns" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
                 Shipping & Returns
-              </a>
-              <a href="#" onClick={(e) => handlePreviewClick(e, 'FAQs')} style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/faq" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
                 FAQs
-              </a>
-              <a href="#" onClick={(e) => handlePreviewClick(e, 'Contact Concierge')} style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/contact" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
                 Contact Concierge
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import {
   Sparkles,
@@ -21,6 +22,8 @@ import {
 import { Product, Category } from '@/types';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { ScrollReplayVideo } from '@/components/ui/ScrollReplayVideo';
+import { GradientCard } from '@/components/ui/GradientCard';
+import { ModelViewer3D } from '@/components/ui/ModelViewer3D';
 
 // Animation Variants for smooth unified transitions
 const fadeInUp: Variants = {
@@ -444,7 +447,7 @@ export default function HomePage() {
             </motion.p>
           </motion.div>
 
-          {/* 4 Client Services Grid */}
+          {/* 4 Client Services Gradient Cards */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -458,125 +461,64 @@ export default function HomePage() {
           >
             {[
               {
-                icon: Layers,
-                badgeBg: 'var(--color-primary-subtle)',
-                iconColor: 'var(--color-primary)',
-                accentBorder: 'var(--color-primary)',
+                badgeText: '3D CAD Curation',
+                badgeColor: '#2D6A4F',
                 title: '3D Architectural CAD Landscape Design',
-                desc: 'Photo-realistic 3D walkthroughs of canopy growth, lighting, pathways, and terrace garden designs before installation.',
+                description: 'Photo-realistic 3D walkthroughs of canopy growth, lighting, pathways, and terrace garden designs before installation.',
+                ctaText: 'Inquire Service',
+                ctaHref: '/services',
+                imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
+                gradient: 'emerald' as const,
+                icon: Layers,
               },
               {
-                icon: Compass,
-                badgeBg: 'var(--color-accent-light)',
-                iconColor: 'var(--color-accent)',
-                accentBorder: 'var(--color-accent)',
+                badgeText: 'Soil & Climate Audit',
+                badgeColor: '#C86D51',
                 title: 'On-Site Micro-Climate & Soil Audit',
-                desc: 'Light-meter trajectory mapping, structural weight assessments for rooftops, and soil pH & fertility analysis.',
+                description: 'Light-meter trajectory mapping, structural weight assessments for rooftops, and soil pH & fertility analysis.',
+                ctaText: 'Inquire Service',
+                ctaHref: '/services',
+                imageUrl: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80',
+                gradient: 'terracotta' as const,
+                icon: Compass,
               },
               {
-                icon: Trees,
-                badgeBg: 'var(--color-accent-gold-soft)',
-                iconColor: 'var(--color-accent-gold)',
-                accentBorder: 'var(--color-accent-gold)',
+                badgeText: 'Crane & Specimen Crate',
+                badgeColor: '#D48B38',
                 title: 'Mature Specimen Tree Crane Logistics',
-                desc: 'Hand-selected 12-foot acclimatized palms and rare specimen foliage with certified crane lifts and installation.',
+                description: 'Hand-selected 12-foot acclimatized palms and rare specimen foliage with certified crane lifts and installation.',
+                ctaText: 'Inquire Service',
+                ctaHref: '/services',
+                imageUrl: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80',
+                gradient: 'amber' as const,
+                icon: Trees,
               },
               {
-                icon: ShieldCheck,
-                badgeBg: 'var(--color-primary-subtle)',
-                iconColor: 'var(--color-primary)',
-                accentBorder: 'var(--color-primary)',
+                badgeText: 'Estate Concierge',
+                badgeColor: '#1B4332',
                 title: 'White-Glove Estate Concierge Maintenance',
-                desc: 'Fortnightly botanist visits, microbial organic feeding, irrigation sensor calibration, and plant replacement coverage.',
+                description: 'Fortnightly botanist visits, microbial organic feeding, irrigation sensor calibration, and plant replacement coverage.',
+                ctaText: 'Inquire Service',
+                ctaHref: '/services',
+                imageUrl: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80',
+                gradient: 'green' as const,
+                icon: ShieldCheck,
               },
-            ].map((service, index) => {
-              const IconComp = service.icon;
-              return (
-                <motion.div
-                  key={index}
-                  variants={fadeInUp}
-                  whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                  className="service-hover-card"
-                  style={{
-                    borderTop: `4px solid ${service.accentBorder}`,
-                  }}
-                >
-                  <div className="hover-content">
-                    <div>
-                      <div
-                        className="icon-badge"
-                        style={{
-                          width: '48px',
-                          height: '48px',
-                          borderRadius: '14px',
-                          backgroundColor: service.badgeBg,
-                          color: service.iconColor,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          marginBottom: '1.25rem',
-                          boxShadow: '0 4px 12px rgba(0,0,0,0.04)',
-                        }}
-                      >
-                        <IconComp size={22} />
-                      </div>
-                      <h3
-                        className="service-title"
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '1.15rem',
-                          color: '#0D2818',
-                          marginBottom: '0.75rem',
-                          fontWeight: 700,
-                          lineHeight: 1.35,
-                          letterSpacing: '-0.01em',
-                        }}
-                      >
-                        {service.title}
-                      </h3>
-                      <p
-                        className="service-desc"
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '0.925rem',
-                          color: '#374151',
-                          lineHeight: 1.6,
-                          fontWeight: 400,
-                          marginBottom: '1.5rem',
-                        }}
-                      >
-                        {service.desc}
-                      </p>
-                    </div>
-
-                    <div>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
-                        className="service-link-btn"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          padding: '0.55rem 1.15rem',
-                          borderRadius: '999px',
-                          backgroundColor: service.badgeBg,
-                          color: service.iconColor,
-                          fontSize: '0.8125rem',
-                          fontWeight: 700,
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.05em',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        <span>Inquire Service</span>
-                        <ArrowRight size={14} />
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+            ].map((card, index) => (
+              <motion.div key={index} variants={fadeInUp}>
+                <GradientCard
+                  badgeText={card.badgeText}
+                  badgeColor={card.badgeColor}
+                  title={card.title}
+                  description={card.description}
+                  ctaText={card.ctaText}
+                  ctaHref={card.ctaHref}
+                  imageUrl={card.imageUrl}
+                  gradient={card.gradient}
+                  icon={card.icon}
+                />
+              </motion.div>
+            ))}
           </motion.div>
 
         </div>
@@ -638,7 +580,7 @@ export default function HomePage() {
             </motion.div>
           </motion.div>
 
-          {/* Sculptural Botanical Grid */}
+          {/* Interactive 3D Botanical Specimen Grid */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -646,297 +588,39 @@ export default function HomePage() {
             variants={staggerContainer}
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '2.25rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '2rem',
               alignItems: 'stretch',
             }}
           >
-            {/* Discipline 1: Flowers & Blooming */}
-            <motion.div
-              variants={fadeInUp}
-              whileHover="hover"
-              initial="rest"
-              animate="rest"
-              style={{ position: 'relative' }}
-            >
-              <div style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                <motion.div
-                  variants={{
-                    rest: { y: 0, scale: 1, boxShadow: '0 12px 32px rgba(24, 8, 14, 0.15)', border: '1.5px solid rgba(255, 255, 255, 0.3)' },
-                    hover: { y: -10, scale: 1.01, boxShadow: '0 28px 54px -10px rgba(200, 109, 81, 0.45)', border: '2px solid #C86D51' },
-                  }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  style={{
-                    height: '100%',
-                    minHeight: '490px',
-                    position: 'relative',
-                    borderRadius: '64px 64px 20px 20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    padding: '3rem 2.25rem 2.5rem 2.25rem',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div style={{ position: 'absolute', inset: 0 }}>
-                    <Image
-                      src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85"
-                      alt="Flowers & Blooming Category"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(20, 10, 15, 0.15) 0%, rgba(45, 18, 25, 0.48) 50%, rgba(24, 8, 14, 0.95) 100%)',
-                      zIndex: 1,
-                    }}
-                  />
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '24px',
-                      left: '24px',
-                      zIndex: 3,
-                      backgroundColor: '#FFFFFF',
-                      color: '#181D1A',
-                      padding: '0.45rem 1rem 0.45rem 0.55rem',
-                      borderRadius: '999px',
-                      fontSize: '0.8125rem',
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '26px',
-                        height: '26px',
-                        borderRadius: '50%',
-                        backgroundColor: '#F8ECE7',
-                        color: '#C86D51',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Flower2 size={14} />
-                    </div>
-                    <span>Flowers & Flora</span>
-                  </div>
-
-                  <div style={{ position: 'relative', zIndex: 2, color: '#FFFFFF' }}>
-                    <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#F4A261', fontWeight: 700, display: 'block', marginBottom: '0.35rem' }}>
-                      Featured Flora
-                    </span>
-                    <h3 style={{ fontFamily: 'var(--font-mitshuka), var(--font-serif)', fontSize: '1.75rem', color: '#FFFFFF', marginBottom: '0.5rem', fontWeight: 700, lineHeight: 1.25 }}>
-                      Flowers & Blooming Perennials
-                    </h3>
-                    <p style={{ fontSize: '0.875rem', color: 'rgba(255, 255, 255, 0.92)', lineHeight: 1.55, margin: 0, fontWeight: 400 }}>
-                      Exotic Phalaenopsis orchids, peace lilies, and fragrant indoor blossoms nurtured for extended bloom cycles.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
+            {/* 3D Model 1: Blush Serenity Floral Bouquet (Variant 1) */}
+            <motion.div variants={fadeInUp}>
+              <ModelViewer3D
+                src="/assets/3d/Meshy_AI_Blush_Serenity_Bouque_0826154028_texture%20(1).glb"
+                alt="Blush Serenity Floral Bouquet 3D Model"
+                badge="Flowers & Flora"
+                subtitle="Botanical Masterpiece"
+                title="Blush Serenity Floral Bouquet"
+                href="/category/flowers"
+                accentColor="#C86D51"
+                bgGradient="linear-gradient(135deg, #FFF1EE 0%, #FAD9CE 50%, #F0B2A0 100%)"
+                glowColor="rgba(200, 109, 81, 0.45)"
+              />
             </motion.div>
 
-            {/* Discipline 2: Pots & Terracotta */}
-            <motion.div
-              variants={fadeInUp}
-              whileHover="hover"
-              initial="rest"
-              animate="rest"
-              style={{ position: 'relative' }}
-            >
-              <div style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                <motion.div
-                  variants={{
-                    rest: { y: 0, scale: 1, boxShadow: '0 12px 32px rgba(28, 14, 5, 0.15)', border: '1.5px solid rgba(255, 255, 255, 0.3)' },
-                    hover: { y: -10, scale: 1.01, boxShadow: '0 28px 54px -10px rgba(212, 139, 56, 0.45)', border: '2px solid #D48B38' },
-                  }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  style={{
-                    height: '100%',
-                    minHeight: '490px',
-                    position: 'relative',
-                    borderRadius: '64px 20px 64px 20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    padding: '3rem 2.25rem 2.5rem 2.25rem',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div style={{ position: 'absolute', inset: 0 }}>
-                    <Image
-                      src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=85"
-                      alt="Architectural Pots & Planters"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(24, 14, 8, 0.15) 0%, rgba(55, 30, 14, 0.5) 45%, rgba(28, 14, 5, 0.95) 100%)',
-                      zIndex: 1,
-                    }}
-                  />
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '24px',
-                      left: '24px',
-                      zIndex: 3,
-                      backgroundColor: '#FFFFFF',
-                      color: '#181D1A',
-                      padding: '0.45rem 1rem 0.45rem 0.55rem',
-                      borderRadius: '999px',
-                      fontSize: '0.8125rem',
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '26px',
-                        height: '26px',
-                        borderRadius: '50%',
-                        backgroundColor: '#FAF2E6',
-                        color: '#D48B38',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Box size={14} />
-                    </div>
-                    <span>Pots & Planters</span>
-                  </div>
-
-                  <div style={{ position: 'relative', zIndex: 2, color: '#FFFFFF' }}>
-                    <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#E76F51', fontWeight: 700, display: 'block', marginBottom: '0.35rem' }}>
-                      Artisanal Stoneware
-                    </span>
-                    <h3 style={{ fontFamily: 'var(--font-mitshuka), var(--font-serif)', fontSize: '1.75rem', color: '#FFFFFF', marginBottom: '0.5rem', fontWeight: 700, lineHeight: 1.25 }}>
-                      Architectural Pots & Terracotta
-                    </h3>
-                    <p style={{ fontSize: '0.875rem', color: 'rgba(255, 255, 255, 0.92)', lineHeight: 1.55, margin: 0, fontWeight: 400 }}>
-                      Hand-thrown porous clay urns and UV-stabilized fiberstone statement pieces designed for root breathability.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Discipline 3: Landscaping */}
-            <motion.div
-              variants={fadeInUp}
-              whileHover="hover"
-              initial="rest"
-              animate="rest"
-              style={{ position: 'relative' }}
-            >
-              <div style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
-                <motion.div
-                  variants={{
-                    rest: { y: 0, scale: 1, boxShadow: '0 12px 32px rgba(6, 20, 12, 0.15)', border: '1.5px solid rgba(255, 255, 255, 0.3)' },
-                    hover: { y: -10, scale: 1.01, boxShadow: '0 28px 54px -10px rgba(37, 211, 102, 0.45)', border: '2px solid #25D366' },
-                  }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  style={{
-                    height: '100%',
-                    minHeight: '490px',
-                    position: 'relative',
-                    borderRadius: '20px 64px 20px 64px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    padding: '3rem 2.25rem 2.5rem 2.25rem',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div style={{ position: 'absolute', inset: 0 }}>
-                    <Image
-                      src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=1000&q=85"
-                      alt="Landscape Architecture & Specimen Trees"
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(8, 22, 14, 0.15) 0%, rgba(18, 48, 30, 0.5) 45%, rgba(6, 20, 12, 0.95) 100%)',
-                      zIndex: 1,
-                    }}
-                  />
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '24px',
-                      left: '24px',
-                      zIndex: 3,
-                      backgroundColor: '#FFFFFF',
-                      color: '#181D1A',
-                      padding: '0.45rem 1rem 0.45rem 0.55rem',
-                      borderRadius: '999px',
-                      fontSize: '0.8125rem',
-                      fontWeight: 700,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '26px',
-                        height: '26px',
-                        borderRadius: '50%',
-                        backgroundColor: '#EAF4EE',
-                        color: '#1B4332',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Trees size={14} />
-                    </div>
-                    <span>Trees & Landscaping</span>
-                  </div>
-
-                  <div style={{ position: 'relative', zIndex: 2, color: '#FFFFFF' }}>
-                    <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#52B788', fontWeight: 700, display: 'block', marginBottom: '0.35rem' }}>
-                      Estate Masteries
-                    </span>
-                    <h3 style={{ fontFamily: 'var(--font-mitshuka), var(--font-serif)', fontSize: '1.75rem', color: '#FFFFFF', marginBottom: '0.5rem', fontWeight: 700, lineHeight: 1.25 }}>
-                      Landscaping & Specimen Trees
-                    </h3>
-                    <p style={{ fontSize: '0.875rem', color: 'rgba(255, 255, 255, 0.92)', lineHeight: 1.55, margin: 0, fontWeight: 400 }}>
-                      Architectural 3D landscape design, mature date palms, and terrace sanctuary installations.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
+            {/* 3D Model 2: Scarlet Flamingo Anthurium */}
+            <motion.div variants={fadeInUp}>
+              <ModelViewer3D
+                src="/assets/3d/Meshy_AI_Scarlet_Anthurium_0826151712_texture%20(1).glb"
+                alt="Scarlet Flamingo Anthurium 3D Model"
+                badge="Exotic Specimen"
+                subtitle="Tropical Bloom"
+                title="Scarlet Flamingo Anthurium"
+                href="/category/flowers"
+                accentColor="#1B4332"
+                bgGradient="linear-gradient(135deg, #EFF8F3 0%, #CDECDA 50%, #9BD5B3 100%)"
+                glowColor="rgba(27, 67, 50, 0.45)"
+              />
             </motion.div>
           </motion.div>
         </div>
@@ -986,8 +670,8 @@ export default function HomePage() {
               variants={staggerContainer}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                gap: '1.5rem',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+                gap: '1.25rem',
               }}
             >
               {bestsellers.map((product) => (
@@ -1101,14 +785,13 @@ export default function HomePage() {
 
               <motion.div variants={fadeInUp} style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                  <a
-                    href="#services"
-                    onClick={(e) => scrollToSection(e, '#services')}
+                  <Link
+                    href="/services"
                     className="btn btn-accent btn-lg"
                     style={{ backgroundColor: '#C86D51', border: 'none', boxShadow: '0 8px 24px rgba(200, 109, 81, 0.35)', textDecoration: 'none' }}
                   >
                     Explore Landscaping Services
-                  </a>
+                  </Link>
                 </motion.div>
               </motion.div>
             </motion.div>
