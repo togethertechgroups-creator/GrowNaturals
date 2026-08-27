@@ -74,11 +74,12 @@
      TYPOGRAPHY SCALE & FONTS
      ========================================================================== */
   
-  --font-nature: 'Nature', var(--font-serif, 'Playfair Display', serif);
-  --font-mitshuka: 'Mitshuka', var(--font-serif, 'Playfair Display', serif);
-  --font-rallomy: var(--font-serif, 'Playfair Display', serif);
-  --font-serif: var(--font-serif, 'Playfair Display', Georgia, serif);
-  --font-sans: var(--font-sans, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  --font-outfit: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-nature: 'Outfit', 'Nature', sans-serif;
+  --font-mitshuka: 'Outfit', 'Mitshuka', sans-serif;
+  --font-rallomy: 'Outfit', sans-serif;
+  --font-serif: 'Outfit', 'Playfair Display', 'Cormorant Garamond', sans-serif;
+  --font-sans: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Font Sizes */
   --font-size-display: clamp(2.6rem, 5.5vw + 0.8rem, 4.5rem);
