@@ -49,6 +49,48 @@ export const Header: React.FC = () => {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [navTimer, setNavTimer] = useState<NodeJS.Timeout | null>(null);
 
+  // Typewriter placeholder animation for Search bar
+  const [placeholderText, setPlaceholderText] = useState('');
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [isDeletingPlaceholder, setIsDeletingPlaceholder] = useState(false);
+
+  useEffect(() => {
+    const searchPlaceholders = [
+      'Search for plants...',
+      'Search for pots...',
+      'Search for garden services...',
+      'Search for blooming orchids...',
+      'Search for indoor botanicals...',
+      'Search for estate landscaping...',
+    ];
+    const currentPhrase = searchPlaceholders[placeholderIndex];
+    let timer: NodeJS.Timeout;
+
+    if (isDeletingPlaceholder) {
+      if (placeholderText.length > 0) {
+        timer = setTimeout(() => {
+          setPlaceholderText(currentPhrase.substring(0, placeholderText.length - 1));
+        }, 35);
+      } else {
+        setIsDeletingPlaceholder(false);
+        setPlaceholderIndex((prev) => (prev + 1) % searchPlaceholders.length);
+        timer = setTimeout(() => {}, 250);
+      }
+    } else {
+      if (placeholderText.length < currentPhrase.length) {
+        timer = setTimeout(() => {
+          setPlaceholderText(currentPhrase.substring(0, placeholderText.length + 1));
+        }, 70);
+      } else {
+        timer = setTimeout(() => {
+          setIsDeletingPlaceholder(true);
+        }, 1800);
+      }
+    }
+
+    return () => clearTimeout(timer);
+  }, [placeholderText, isDeletingPlaceholder, placeholderIndex]);
+
   const handleMouseEnterNav = (label: string) => {
     if (navTimer) clearTimeout(navTimer);
     setHoveredNav(label);
@@ -379,7 +421,7 @@ export const Header: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search plants, terracotta pots, orchids, garden services..."
+                placeholder={placeholderText || 'Search for plants...'}
                 style={{
                   width: '100%',
                   padding: '0.65rem 3rem 0.65rem 1.15rem',
@@ -914,7 +956,7 @@ export const Header: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search plants, pots, services..."
+                placeholder={placeholderText || 'Search for plants...'}
                 style={{
                   width: '100%',
                   padding: '0.65rem 2.5rem 0.65rem 1rem',
