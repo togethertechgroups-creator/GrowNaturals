@@ -475,20 +475,21 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          2. EXPLORE OUR CATEGORIES (Circular Quick Nav Section — White Canvas)
+          2. EXPLORE OUR CATEGORIES (Circular Quick Nav Section)
           ========================================================================= */}
       <section
         id="quick-categories"
         style={{
-          backgroundColor: '#FFFFFF',
-          padding: '2.5rem 0 3.5rem 0',
+          backgroundColor: '#0D2818',
+          backgroundImage: 'radial-gradient(circle at 50% 0%, #1B4332 0%, #0D2818 80%)',
+          padding: '2.5rem 0 4rem 0',
           position: 'relative',
           zIndex: 3,
         }}
       >
         <div className="container">
           {/* Section Header */}
-          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <span
               style={{
                 fontFamily: 'var(--font-outfit)',
@@ -496,7 +497,7 @@ export default function HomePage() {
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.14em',
-                color: '#C86D51',
+                color: '#F4A261',
                 display: 'block',
                 marginBottom: '0.35rem',
               }}
@@ -508,7 +509,7 @@ export default function HomePage() {
                 fontFamily: 'var(--font-outfit)',
                 fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)',
                 fontWeight: 700,
-                color: '#0D2818',
+                color: '#FFFFFF',
                 margin: 0,
                 letterSpacing: '-0.02em',
               }}
@@ -629,8 +630,8 @@ export default function HomePage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginBottom: '0.85rem',
-                    boxShadow: '0 8px 24px rgba(27, 67, 50, 0.09)',
-                    border: '3px solid #E3DFD5',
+                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.28)',
+                    border: '3px solid rgba(255, 255, 255, 0.9)',
                     transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
                     position: 'relative',
                     overflow: 'hidden',
@@ -660,8 +661,8 @@ export default function HomePage() {
                   style={{
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.875rem',
-                    fontWeight: 700,
-                    color: '#0D2818',
+                    fontWeight: 600,
+                    color: '#FFFFFF',
                     textAlign: 'center',
                     lineHeight: 1.2,
                     marginBottom: '3px',
@@ -673,9 +674,10 @@ export default function HomePage() {
                   style={{
                     fontFamily: 'var(--font-outfit)',
                     fontSize: '0.725rem',
-                    color: '#647369',
-                    fontWeight: 500,
+                    color: '#F4A261',
+                    fontWeight: 400,
                     textAlign: 'center',
+                    opacity: 0.9,
                   }}
                 >
                   {cat.subtitle}
