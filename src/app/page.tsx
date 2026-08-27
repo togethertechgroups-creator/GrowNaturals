@@ -467,6 +467,246 @@ export default function HomePage() {
           >
             <path
               d="M0,40 C320,95 480,10 800,55 C1120,100 1320,25 1440,65 L1440,120 L0,120 Z"
+              fill="#0D2818"
+              stroke="none"
+            />
+          </svg>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          2. EXPLORE OUR CATEGORIES (Circular Quick Nav Section)
+          ========================================================================= */}
+      <section
+        id="quick-categories"
+        style={{
+          backgroundColor: '#0D2818',
+          backgroundImage: 'radial-gradient(circle at 50% 0%, #1B4332 0%, #0D2818 80%)',
+          padding: '2.5rem 0 4rem 0',
+          position: 'relative',
+          zIndex: 3,
+        }}
+      >
+        <div className="container">
+          {/* Section Header */}
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span
+              style={{
+                fontFamily: 'var(--font-outfit)',
+                fontSize: '0.8125rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '0.14em',
+                color: '#F4A261',
+                display: 'block',
+                marginBottom: '0.35rem',
+              }}
+            >
+              Curated Botanical Collections
+            </span>
+            <h2
+              style={{
+                fontFamily: 'var(--font-outfit)',
+                fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)',
+                fontWeight: 700,
+                color: '#FFFFFF',
+                margin: 0,
+                letterSpacing: '-0.02em',
+              }}
+            >
+              Our Categories
+            </h2>
+          </div>
+
+          {/* Circular Category Quick-Nav Grid */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+              gap: 'clamp(1rem, 2.2vw, 2rem)',
+              overflowX: 'auto',
+              paddingBottom: '1rem',
+              paddingTop: '0.5rem',
+              scrollbarWidth: 'none',
+            }}
+          >
+            {[
+              {
+                id: 'plants',
+                title: 'Indoor Plants',
+                subtitle: 'Lush Foliage',
+                icon: '🌿',
+                bgGradient: 'linear-gradient(135deg, #EAF4EE 0%, #D4EADB 100%)',
+                href: '/category/indoor-plants',
+              },
+              {
+                id: 'flowers',
+                title: 'Flowers & Flora',
+                subtitle: 'Exotic Orchids',
+                icon: '🌸',
+                bgGradient: 'linear-gradient(135deg, #FDF0F0 0%, #F8ECE7 100%)',
+                href: '/category/flowers',
+              },
+              {
+                id: 'pots',
+                title: 'Pots & Planters',
+                subtitle: 'Architectural',
+                icon: '🪴',
+                bgGradient: 'linear-gradient(135deg, #FAF2E6 0%, #F4E4CE 100%)',
+                href: '/category/pots',
+              },
+              {
+                id: 'soils',
+                title: 'Soils & Media',
+                subtitle: 'Enriched Humus',
+                icon: '🪨',
+                bgGradient: 'linear-gradient(135deg, #F2EFE8 0%, #E3DFD5 100%)',
+                href: '/category/soils',
+              },
+              {
+                id: 'fertilizers',
+                title: 'Fertilisers & Food',
+                subtitle: 'Bio Elixirs',
+                icon: '✨',
+                bgGradient: 'linear-gradient(135deg, #FFFBEB 0%, #FEF08A 100%)',
+                href: '/category/fertilizers',
+              },
+              {
+                id: 'seeds',
+                title: 'Seeds & Sprouting',
+                subtitle: 'Rare Cultivars',
+                icon: '🌱',
+                bgGradient: 'linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%)',
+                href: '/category/seeds',
+              },
+              {
+                id: 'tools',
+                title: 'Tools & Care',
+                subtitle: 'Brass & Steel',
+                icon: '✂️',
+                bgGradient: 'linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%)',
+                href: '/category/tools',
+              },
+              {
+                id: 'doctor',
+                title: 'AI Plant Doctor',
+                subtitle: 'Health Diagnostic',
+                icon: '🩺',
+                bgGradient: 'linear-gradient(135deg, #DCFCE7 0%, #86EFAC 100%)',
+                href: '#plant-doctor',
+              },
+              {
+                id: 'landscaping',
+                title: 'Landscape Design',
+                subtitle: 'Bespoke Estates',
+                icon: '🏡',
+                bgGradient: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)',
+                href: '/services',
+              },
+            ].map((cat) => (
+              <Link
+                key={cat.id}
+                href={cat.href}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textDecoration: 'none',
+                  flexShrink: 0,
+                  width: '105px',
+                }}
+              >
+                {/* Circle Container */}
+                <motion.div
+                  whileHover={{ y: -8, scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                  style={{
+                    width: '100px',
+                    height: '100px',
+                    borderRadius: '50%',
+                    backgroundColor: '#FFFFFF',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginBottom: '0.85rem',
+                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.28)',
+                    border: '3px solid rgba(255, 255, 255, 0.9)',
+                    transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {/* Inner Soft Gradient Circle with Icon */}
+                  <div
+                    style={{
+                      width: '76px',
+                      height: '76px',
+                      borderRadius: '50%',
+                      background: cat.bgGradient,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '2.25rem',
+                      boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)',
+                    }}
+                  >
+                    {cat.icon}
+                  </div>
+                </motion.div>
+
+                {/* Category Labels */}
+                <span
+                  style={{
+                    fontFamily: 'var(--font-outfit)',
+                    fontSize: '0.875rem',
+                    fontWeight: 600,
+                    color: '#FFFFFF',
+                    textAlign: 'center',
+                    lineHeight: 1.2,
+                    marginBottom: '3px',
+                  }}
+                >
+                  {cat.title}
+                </span>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-outfit)',
+                    fontSize: '0.725rem',
+                    color: '#F4A261',
+                    fontWeight: 400,
+                    textAlign: 'center',
+                    opacity: 0.9,
+                  }}
+                >
+                  {cat.subtitle}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Wave Transition to Next Section */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '-2px',
+            left: 0,
+            right: 0,
+            lineHeight: 0,
+            overflow: 'hidden',
+            pointerEvents: 'none',
+          }}
+        >
+          <svg
+            viewBox="0 0 1440 90"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ display: 'block', width: '100%', height: 'auto', minHeight: '30px', transform: 'translateY(1px)' }}
+          >
+            <path
+              d="M0,35 C360,75 720,15 1080,55 C1260,75 1380,25 1440,40 L1440,90 L0,90 Z"
               fill="var(--color-background)"
               stroke="none"
             />
