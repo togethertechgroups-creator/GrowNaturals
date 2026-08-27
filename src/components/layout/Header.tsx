@@ -188,7 +188,7 @@ export const Header: React.FC = () => {
         top: 0,
         zIndex: 100,
         width: '100%',
-        fontFamily: 'var(--font-outfit), var(--font-header), var(--font-sans), sans-serif',
+        fontFamily: "'Outfit', var(--font-outfit), var(--font-header), var(--font-sans), sans-serif",
         backgroundColor: '#FFFFFF',
         boxShadow: isScrolled
           ? '0 8px 30px rgba(13, 40, 24, 0.08)'
