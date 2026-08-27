@@ -238,85 +238,52 @@ export const Header: React.FC = () => {
         transition: 'box-shadow 300ms ease',
       }}
     >
-      {/* 1. TOP ANNOUNCEMENT BAR */}
+      {/* 1. TOP ANNOUNCEMENT BAR (Infinite Marquee Ticker) */}
       <div
+        className="top-marquee-container"
         style={{
-          background: 'linear-gradient(90deg, #1B4332 0%, #2D6A4F 50%, #1B4332 100%)',
+          background: 'linear-gradient(90deg, #0D2818 0%, #1B4332 50%, #0D2818 100%)',
           color: '#EAF4EE',
-          fontSize: '0.75rem',
-          padding: isScrolled ? '0 1.25rem' : '0.4rem 1.25rem',
-          maxHeight: isScrolled ? '0px' : '36px',
+          fontSize: '0.725rem',
+          fontWeight: 600,
+          letterSpacing: '0.06em',
+          padding: isScrolled ? '0' : '0.45rem 0',
+          maxHeight: isScrolled ? '0px' : '34px',
           opacity: isScrolled ? 0 : 1,
           overflow: 'hidden',
           borderBottom: isScrolled ? 'none' : '1px solid rgba(255, 255, 255, 0.08)',
           transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
         }}
       >
-        <div
-          className="container"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem' }}>
-            <span style={{ color: '#F4A261' }}>🌿</span>
-            <span>Complimentary White-Glove Delivery on Orders Above ₹999</span>
-          </div>
-
-          <div
-            className="desktop-nav"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1.25rem',
-              fontSize: '0.75rem',
-            }}
-          >
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none', cursor: 'default' }}
-            >
-              <MapPin size={12} color="#F4A261" />
-              <span>Nursery Locator</span>
-            </a>
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
-              style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none', cursor: 'default' }}
-            >
-              <Truck size={12} />
-              <span>Track Order</span>
-            </a>
-            <a
-              href="https://wa.me/919876543210"
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}
-            >
-              <MessageCircle size={12} color="#25D366" />
-              <span>WhatsApp Concierge</span>
-            </a>
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+        <div className="top-marquee-track">
+          {[
+            { icon: '🚚', text: 'COMPLIMENTARY WHITE-GLOVE EXPRESS DELIVERY ON ORDERS ABOVE ₹999' },
+            { icon: '🌿', text: 'BUY ANY 3 BOTANICAL PLANTS & GET 1 HANDCRAFTED PLANTER FREE' },
+            { icon: '✨', text: 'USE CODE GROW10 FOR EXTRA 10% OFF ON LUXURY ORCHIDS & POTS' },
+            { icon: '🩺', text: 'FREE INSTANT AI PLANT DOCTOR HEALTH DIAGNOSIS' },
+            { icon: '🪴', text: 'PREMIUM ARCHITECTURAL PLANTERS WITH LIFETIME DRAINAGE WARRANTY' },
+            { icon: '🌟', text: 'BOOK A BESPOKE ESTATE LANDSCAPE DESIGN CONSULTATION TODAY' },
+            { icon: '🚚', text: 'COMPLIMENTARY WHITE-GLOVE EXPRESS DELIVERY ON ORDERS ABOVE ₹999' },
+            { icon: '🌿', text: 'BUY ANY 3 BOTANICAL PLANTS & GET 1 HANDCRAFTED PLANTER FREE' },
+            { icon: '✨', text: 'USE CODE GROW10 FOR EXTRA 10% OFF ON LUXURY ORCHIDS & POTS' },
+            { icon: '🩺', text: 'FREE INSTANT AI PLANT DOCTOR HEALTH DIAGNOSIS' },
+            { icon: '🪴', text: 'PREMIUM ARCHITECTURAL PLANTERS WITH LIFETIME DRAINAGE WARRANTY' },
+            { icon: '🌟', text: 'BOOK A BESPOKE ESTATE LANDSCAPE DESIGN CONSULTATION TODAY' },
+          ].map((item, idx) => (
+            <div
+              key={idx}
               style={{
-                color: '#F4A261',
-                fontWeight: 600,
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '4px',
-                textDecoration: 'none',
-                cursor: 'default',
+                gap: '8px',
+                padding: '0 2.25rem',
               }}
             >
-              <Lock size={11} />
-              <span>Admin Portal</span>
-            </a>
-          </div>
+              <span>{item.icon}</span>
+              <span>{item.text}</span>
+              <span style={{ color: '#F4A261', opacity: 0.6, marginLeft: '1.75rem' }}>✦</span>
+            </div>
+          ))}
         </div>
       </div>
 

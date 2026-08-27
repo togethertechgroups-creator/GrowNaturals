@@ -210,6 +210,35 @@ html.lenis, html.lenis body {
   box-shadow: var(--shadow-hover);
 }
 
+/* Infinite Horizontal Marquee Ticker */
+@keyframes topMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.top-marquee-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.top-marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  animation: topMarqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.top-marquee-container:hover .top-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Custom Sleek Scrollbar for Chrome, Edge & WebKit */
 ::-webkit-scrollbar {
   width: 9px;
