@@ -57,6 +57,8 @@
      TYPOGRAPHY SCALE & FONTS
      ========================================================================== */
   
+  --font-outfit: var(--font-outfit), 'Outfit', sans-serif;
+  --font-header: var(--font-outfit), 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --font-rallomy: 'Rallomy', var(--font-cormorant), 'Cormorant Garamond', 'Playfair Display', serif;
   --font-serif: var(--font-cormorant), 'Cormorant Garamond', 'Playfair Display', 'Georgia', serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

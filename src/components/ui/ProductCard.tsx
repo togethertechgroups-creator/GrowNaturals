@@ -11,9 +11,14 @@ import { useWishlist } from '@/context/WishlistContext';
 interface ProductCardProps {
   product: Product;
   priority?: boolean;
+  disableRouting?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = false }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  priority = false,
+  disableRouting = false,
+}) => {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
@@ -61,20 +66,46 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
         }}
       >
         {/* Product Image Link */}
-        <Link href={`/products/${product.slug}`} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, cursor: 'pointer' }}>
-          <Image
-            src={primaryImage}
-            alt={product.name}
-            fill
-            priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        {disableRouting ? (
+          <div
             style={{
-              objectFit: 'cover',
-              transition: 'transform 500ms ease',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              cursor: 'default',
             }}
-            className="product-card-img group-hover:scale-105"
-          />
-        </Link>
+          >
+            <Image
+              src={primaryImage}
+              alt={product.name}
+              fill
+              priority={priority}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              style={{
+                objectFit: 'cover',
+                transition: 'transform 500ms ease',
+              }}
+              className="product-card-img group-hover:scale-105"
+            />
+          </div>
+        ) : (
+          <Link href={`/products/${product.slug}`} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, cursor: 'pointer' }}>
+            <Image
+              src={primaryImage}
+              alt={product.name}
+              fill
+              priority={priority}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              style={{
+                objectFit: 'cover',
+                transition: 'transform 500ms ease',
+              }}
+              className="product-card-img group-hover:scale-105"
+            />
+          </Link>
+        )}
 
         {/* Top-Right Cutout Wishlist Button */}
         <button
@@ -186,7 +217,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
         <div>
           {/* Title Row */}
           <div style={{ marginBottom: '0.45rem' }}>
-            <Link href={`/products/${product.slug}`} style={{ textDecoration: 'none' }}>
+            {disableRouting ? (
               <h3
                 style={{
                   fontFamily: 'var(--font-sans)',
@@ -200,7 +231,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
               >
                 {product.name}
               </h3>
-            </Link>
+            ) : (
+              <Link href={`/products/${product.slug}`} style={{ textDecoration: 'none' }}>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '1.05rem',
+                    fontWeight: 700,
+                    color: '#181D1A',
+                    lineHeight: 1.25,
+                    margin: 0,
+                    letterSpacing: '-0.01em',
+                  }}
+                >
+                  {product.name}
+                </h3>
+              </Link>
+            )}
           </div>
 
           {/* Card A Attribute Pills Row */}

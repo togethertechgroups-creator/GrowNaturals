@@ -84,10 +84,6 @@ export const Header: React.FC = () => {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      router.push(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchQuery('');
-    }
   };
 
   const handlePreviewClick = (e: React.MouseEvent, featureName?: string) => {
@@ -101,86 +97,86 @@ export const Header: React.FC = () => {
     {
       id: 'all-plants',
       label: 'ALL PLANTS',
-      href: '/products',
+      href: '#',
       icon: Box,
       subcategories: [
-        { name: 'Indoor Luxury Plants', href: '/products', description: 'Monstera, Fiddle Leaf Fig & Foliage', badge: 'Popular' },
-        { name: 'Exotic Flowering Plants', href: '/category/flowers', description: 'Orchids, Jasmine & Anthuriums', badge: 'Exotic' },
-        { name: 'Architectural Specimen Trees', href: '/category/landscaping', description: 'Mature Date Palms & Olive Trees' },
-        { name: 'Air-Purifying Botanicals', href: '/products', description: 'Peace Lilies, Areca Palm & Ferns' },
-        { name: 'Low-Maintenance Succulents', href: '/products', description: 'ZZ Plants, Sansevieria & Jade' },
+        { name: 'Indoor Luxury Plants', href: '#', description: 'Monstera, Fiddle Leaf Fig & Foliage', badge: 'Popular' },
+        { name: 'Exotic Flowering Plants', href: '#', description: 'Orchids, Jasmine & Anthuriums', badge: 'Exotic' },
+        { name: 'Architectural Specimen Trees', href: '#', description: 'Mature Date Palms & Olive Trees' },
+        { name: 'Air-Purifying Botanicals', href: '#', description: 'Peace Lilies, Areca Palm & Ferns' },
+        { name: 'Low-Maintenance Succulents', href: '#', description: 'ZZ Plants, Sansevieria & Jade' },
       ],
     },
     {
       id: 'flowers',
       label: 'FLOWERS & FLORA',
-      href: '/category/flowers',
+      href: '#',
       icon: Flower2,
       subcategories: [
-        { name: 'Phalaenopsis Orchids', href: '/category/flowers?subcategory=exotic-orchids', description: 'Royal Cascades & Orchidarium Blooms', badge: 'Flagship' },
-        { name: 'Fragrant Jasmines', href: '/category/flowers?subcategory=fragrant-plants', description: 'Night-blooming Mogra & Sambac' },
-        { name: 'Anthuriums & Bloomers', href: '/category/flowers?subcategory=indoor-flowering', description: 'Ruby Flamingo spathes & indoor blossoms' },
-        { name: 'Luxury Cut Floral Stems', href: '/category/flowers', description: 'Curated artisanal dining arrangements' },
+        { name: 'Phalaenopsis Orchids', href: '#', description: 'Royal Cascades & Orchidarium Blooms', badge: 'Flagship' },
+        { name: 'Fragrant Jasmines', href: '#', description: 'Night-blooming Mogra & Sambac' },
+        { name: 'Anthuriums & Bloomers', href: '#', description: 'Ruby Flamingo spathes & indoor blossoms' },
+        { name: 'Luxury Cut Floral Stems', href: '#', description: 'Curated artisanal dining arrangements' },
       ],
     },
     {
       id: 'pots',
       label: 'POTS & PLANTERS',
-      href: '/category/pots',
+      href: '#',
       icon: Box,
       subcategories: [
-        { name: 'Hand-Thrown Terracotta', href: '/category/pots?subcategory=terracotta-pots', description: 'Artisanal porous clay urns', badge: 'Artisanal' },
-        { name: 'Fiberstone Monoliths', href: '/category/pots?subcategory=fiberstone-planters', description: 'Matte Obsidian & Cement planters' },
-        { name: 'Glazed Ceramic Vessels', href: '/category/pots?subcategory=ceramic-planters', description: 'Deep Emerald & Pearl stoneware' },
-        { name: 'Smart Self-Watering Pots', href: '/category/pots', description: 'Hydro reservoirs with water meters' },
+        { name: 'Hand-Thrown Terracotta', href: '#', description: 'Artisanal porous clay urns', badge: 'Artisanal' },
+        { name: 'Fiberstone Monoliths', href: '#', description: 'Matte Obsidian & Cement planters' },
+        { name: 'Glazed Ceramic Vessels', href: '#', description: 'Deep Emerald & Pearl stoneware' },
+        { name: 'Smart Self-Watering Pots', href: '#', description: 'Hydro reservoirs with water meters' },
       ],
     },
     {
       id: 'landscaping',
       label: 'LANDSCAPING',
-      href: '/category/landscaping',
+      href: '#',
       icon: TreeDeciduous,
       subcategories: [
-        { name: '3D CAD Landscape Design', href: '/services', description: 'Photorealistic architectural modeling', badge: 'Bespoke' },
-        { name: 'Terrace & Balcony Gardens', href: '/category/landscaping?subcategory=vertical-greenery', description: 'Urban rooftop sanctuary setups' },
-        { name: 'Mature Specimen Logistics', href: '/category/landscaping?subcategory=specimen-trees', description: '12ft tree crane transport & planting' },
-        { name: 'Automated Drip Irrigation', href: '/services', description: 'Smart Wi-Fi watering systems' },
+        { name: '3D CAD Landscape Design', href: '#', description: 'Photorealistic architectural modeling', badge: 'Bespoke' },
+        { name: 'Terrace & Balcony Gardens', href: '#', description: 'Urban rooftop sanctuary setups' },
+        { name: 'Mature Specimen Logistics', href: '#', description: '12ft tree crane transport & planting' },
+        { name: 'Automated Drip Irrigation', href: '#', description: 'Smart Wi-Fi watering systems' },
       ],
     },
     {
       id: 'services',
       label: 'GARDEN SERVICES',
-      href: '/services',
+      href: '#',
       icon: Compass,
       subcategories: [
-        { name: 'Monthly Estate Concierge', href: '/services', description: 'Dedicated horticulturist visits', badge: 'Care' },
-        { name: 'Soil pH & Light Audit', href: '/services', description: 'Light mapping & fertility analysis' },
-        { name: 'Repotting & Root Aeration', href: '/services', description: 'Humus enrichment & root overhaul' },
-        { name: 'Biophilic Corporate Walls', href: '/services', description: 'Living green walls & indoor air design' },
+        { name: 'Monthly Estate Concierge', href: '#', description: 'Dedicated horticulturist visits', badge: 'Care' },
+        { name: 'Soil pH & Light Audit', href: '#', description: 'Light mapping & fertility analysis' },
+        { name: 'Repotting & Root Aeration', href: '#', description: 'Humus enrichment & root overhaul' },
+        { name: 'Biophilic Corporate Walls', href: '#', description: 'Living green walls & indoor air design' },
       ],
     },
     {
       id: 'quiz',
       label: 'PLANT QUIZ',
-      href: '/quiz',
+      href: '#',
       icon: Sparkles,
       highlight: true,
       subcategories: [
-        { name: '60-Second Plant Matcher', href: '/quiz', description: 'Matches plants to your exact room light', badge: 'AI Quiz' },
-        { name: 'Pet-Safe Non-Toxic Finder', href: '/quiz', description: 'Non-toxic indoor selections for pets' },
-        { name: 'Low-Light Office Matcher', href: '/quiz', description: 'Resilient botanical picks for low light' },
+        { name: '60-Second Plant Matcher', href: '#', description: 'Matches plants to your exact room light', badge: 'AI Quiz' },
+        { name: 'Pet-Safe Non-Toxic Finder', href: '#', description: 'Non-toxic indoor selections for pets' },
+        { name: 'Low-Light Office Matcher', href: '#', description: 'Resilient botanical picks for low light' },
       ],
     },
     {
       id: 'plant-doctor',
       label: 'AI PLANT DOCTOR',
-      href: '/plant-doctor',
+      href: '#',
       icon: Stethoscope,
       highlight: true,
       subcategories: [
-        { name: 'Instant Leaf Scanner', href: '/plant-doctor', description: 'Upload photo for disease diagnosis', badge: 'AI Scanner' },
-        { name: 'Water & Light Symptom Guide', href: '/plant-doctor', description: 'Diagnose yellowing & brown tips' },
-        { name: 'Botanist Chat Consultation', href: '/plant-doctor', description: 'Connect with nursery specialists' },
+        { name: 'Instant Leaf Scanner', href: '#', description: 'Upload photo for disease diagnosis', badge: 'AI Scanner' },
+        { name: 'Water & Light Symptom Guide', href: '#', description: 'Diagnose yellowing & brown tips' },
+        { name: 'Botanist Chat Consultation', href: '#', description: 'Connect with nursery specialists' },
       ],
     },
   ];
@@ -192,6 +188,7 @@ export const Header: React.FC = () => {
         top: 0,
         zIndex: 100,
         width: '100%',
+        fontFamily: 'var(--font-outfit), var(--font-header), var(--font-sans), sans-serif',
         backgroundColor: '#FFFFFF',
         boxShadow: isScrolled
           ? '0 8px 30px rgba(13, 40, 24, 0.08)'
@@ -236,14 +233,22 @@ export const Header: React.FC = () => {
               fontSize: '0.75rem',
             }}
           >
-            <Link href="/location" style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none', cursor: 'default' }}
+            >
               <MapPin size={12} color="#F4A261" />
               <span>Nursery Locator</span>
-            </Link>
-            <Link href="/track-order" style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+            </a>
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              style={{ color: '#DCE4E0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none', cursor: 'default' }}
+            >
               <Truck size={12} />
               <span>Track Order</span>
-            </Link>
+            </a>
             <a
               href="https://wa.me/919876543210"
               target="_blank"
@@ -253,8 +258,9 @@ export const Header: React.FC = () => {
               <MessageCircle size={12} color="#25D366" />
               <span>WhatsApp Concierge</span>
             </a>
-            <Link
-              href="/admin"
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
               style={{
                 color: '#F4A261',
                 fontWeight: 600,
@@ -262,11 +268,12 @@ export const Header: React.FC = () => {
                 alignItems: 'center',
                 gap: '4px',
                 textDecoration: 'none',
+                cursor: 'default',
               }}
             >
               <Lock size={11} />
               <span>Admin Portal</span>
-            </Link>
+            </a>
           </div>
         </div>
       </div>
@@ -423,8 +430,9 @@ export const Header: React.FC = () => {
 
           {/* User Controls */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Link
-              href="/plant-doctor"
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
               className="desktop-nav"
               style={{
                 display: 'inline-flex',
@@ -438,15 +446,17 @@ export const Header: React.FC = () => {
                 fontWeight: 700,
                 textDecoration: 'none',
                 border: '1px solid rgba(27, 67, 50, 0.15)',
+                cursor: 'default',
               }}
             >
               <Stethoscope size={13} color="#1B4332" />
               <span>Plant Doctor</span>
-            </Link>
+            </a>
 
             {/* Wishlist */}
-            <Link
-              href="/wishlist"
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
               aria-label="View Wishlist"
               style={{
                 position: 'relative',
@@ -460,6 +470,7 @@ export const Header: React.FC = () => {
                 justifyContent: 'center',
                 textDecoration: 'none',
                 transition: 'background-color 200ms ease',
+                cursor: 'default',
               }}
             >
               <Heart size={17} />
@@ -484,7 +495,7 @@ export const Header: React.FC = () => {
                   {wishlistCount}
                 </span>
               )}
-            </Link>
+            </a>
 
             {/* User Account */}
             <div style={{ position: 'relative' }}>
@@ -536,19 +547,23 @@ export const Header: React.FC = () => {
                           </p>
                           <p style={{ fontSize: '0.71875rem', color: '#647369', margin: 0 }}>{customer.email}</p>
                         </div>
-                        <Link
-                          href="/account"
-                          onClick={() => setAccountDropdownOpen(false)}
+                        <a
+                          href="#"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setAccountDropdownOpen(false);
+                          }}
                           style={{
                             display: 'block',
                             padding: '0.5rem 0.9rem',
                             fontSize: '0.8125rem',
                             color: '#181D1A',
                             textDecoration: 'none',
+                            cursor: 'default',
                           }}
                         >
                           My Profile & Orders
-                        </Link>
+                        </a>
                         <button
                           onClick={() => {
                             logout();
@@ -578,8 +593,9 @@ export const Header: React.FC = () => {
                   </AnimatePresence>
                 </div>
               ) : (
-                <Link
-                  href="/login"
+                <a
+                  href="#"
+                  onClick={(e) => e.preventDefault()}
                   aria-label="Sign In"
                   style={{
                     width: '38px',
@@ -591,10 +607,11 @@ export const Header: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     textDecoration: 'none',
+                    cursor: 'default',
                   }}
                 >
                   <User size={17} />
-                </Link>
+                </a>
               )}
             </div>
 
@@ -663,9 +680,12 @@ export const Header: React.FC = () => {
                   onMouseEnter={() => handleMouseEnterNav(cat.label)}
                   style={{ position: 'relative', padding: '0.25rem 0' }}
                 >
-                  <Link
-                    href={cat.href}
-                    onClick={() => setHoveredNav(null)}
+                  <a
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setHoveredNav(null);
+                    }}
                     style={{
                       fontFamily: 'var(--font-sans)',
                       fontSize: '0.8125rem',
@@ -685,6 +705,7 @@ export const Header: React.FC = () => {
                       backgroundColor: isHovered ? '#F4F7F5' : 'transparent',
                       transition: 'all 180ms ease',
                       whiteSpace: 'nowrap',
+                      cursor: 'default',
                     }}
                   >
                     <span>{cat.label}</span>
@@ -711,7 +732,7 @@ export const Header: React.FC = () => {
                         AI
                       </span>
                     )}
-                  </Link>
+                  </a>
 
                   {/* Active Link Indicator Line */}
                   {isHovered && (
@@ -758,10 +779,13 @@ export const Header: React.FC = () => {
                       >
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                           {cat.subcategories.map((sub, idx) => (
-                            <Link
+                            <a
                               key={idx}
-                              href={sub.href}
-                              onClick={() => setHoveredNav(null)}
+                              href="#"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setHoveredNav(null);
+                              }}
                               style={{
                                 display: 'flex',
                                 alignItems: 'center',
@@ -770,6 +794,7 @@ export const Header: React.FC = () => {
                                 borderRadius: '10px',
                                 textDecoration: 'none',
                                 transition: 'all 150ms ease',
+                                cursor: 'default',
                               }}
                               onMouseEnter={(e) => {
                                 e.currentTarget.style.backgroundColor = '#F4F7F5';
@@ -822,7 +847,7 @@ export const Header: React.FC = () => {
                               <div style={{ color: '#1B4332', opacity: 0.4, flexShrink: 0 }}>
                                 <ChevronRight size={14} />
                               </div>
-                            </Link>
+                            </a>
                           ))}
                         </div>
 
@@ -839,9 +864,12 @@ export const Header: React.FC = () => {
                             paddingBottom: '0.25rem',
                           }}
                         >
-                          <Link
-                            href={cat.href}
-                            onClick={() => setHoveredNav(null)}
+                          <a
+                            href="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setHoveredNav(null);
+                            }}
                             style={{
                               fontSize: '0.75rem',
                               fontWeight: 700,
@@ -850,11 +878,12 @@ export const Header: React.FC = () => {
                               alignItems: 'center',
                               gap: '4px',
                               textDecoration: 'none',
+                              cursor: 'default',
                             }}
                           >
                             <span>Explore {cat.label}</span>
                             <ArrowRight size={12} />
-                          </Link>
+                          </a>
                         </div>
                       </motion.div>
                     )}
@@ -914,10 +943,13 @@ export const Header: React.FC = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {navCategories.map((cat) => (
-                <Link
+                <a
                   key={cat.label}
-                  href={cat.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileMenuOpen(false);
+                  }}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -928,11 +960,12 @@ export const Header: React.FC = () => {
                     color: '#0D2818',
                     textDecoration: 'none',
                     borderBottom: '1px solid #F5F3ED',
+                    cursor: 'default',
                   }}
                 >
                   <span>{cat.label}</span>
                   <cat.icon size={16} color="#C86D51" />
-                </Link>
+                </a>
               ))}
             </div>
           </motion.div>

@@ -52,6 +52,8 @@ export function ScrollReplayVideo({ src, className, style, ...props }: ScrollRep
     <video
       ref={videoRef}
       src={src}
+      autoPlay
+      loop
       muted
       playsInline
       className={className}

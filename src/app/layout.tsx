@@ -3,7 +3,7 @@ import { ScrollProgressBar } from '@/components/ui/ScrollProgressBar';
 import { ScrollToTop } from '@/components/ui/ScrollToTop';
 
 import type { Metadata } from 'next';
-import { Playfair_Display, Plus_Jakarta_Sans, Cormorant_Garamond } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans, Cormorant_Garamond, Outfit } from 'next/font/google';
 import '../styles/tokens.css';
 import '../styles/globals.css';
 import { ToastProvider } from '@/context/ToastContext';
@@ -39,6 +39,13 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'Grow Naturals — Botanical Luxury Nursery, Pots & Landscaping',
   description:
@@ -71,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${jakarta.variable} ${cormorant.variable} ${outfit.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script

@@ -12,25 +12,21 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'plus.unsplash.com',
+        hostname: '**',
       },
     ],
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
-  // Prevent browser/proxy caching stale assets during development
   async headers() {
-    if (process.env.NODE_ENV !== 'development') return [];
     return [
       {
-        source: '/_next/static/(.*)',
+        source: '/:path*',
         headers: [
-          { key: 'Cache-Control', value: 'no-store, must-revalidate' },
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+          { key: 'Access-Control-Allow-Methods', value: 'GET,POST,OPTIONS' },
+          { key: 'Access-Control-Allow-Headers', value: '*' },
         ],
       },
     ];

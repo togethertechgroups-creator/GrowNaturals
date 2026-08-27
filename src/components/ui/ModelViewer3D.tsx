@@ -15,6 +15,7 @@ interface ModelViewer3DProps {
   accentColor?: string;
   bgGradient?: string;
   glowColor?: string;
+  disableRouting?: boolean;
 }
 
 declare global {
@@ -60,8 +61,11 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
   accentColor = '#C86D51',
   bgGradient,
   glowColor,
+  disableRouting = false,
 }) => {
   const [modelLoaded, setModelLoaded] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState(0);
+  const isLinkDisabled = disableRouting || href === '#' || !href;
 
   // Script injection to guarantee model-viewer web component is registered
   useEffect(() => {
@@ -78,7 +82,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
   const defaultPoster =
     accentColor === '#C86D51'
       ? 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80'
-      : 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80';
+      : 'https://images.unsplash.com/photo-1603436326446-74e2d65f3a68?auto=format&fit=crop&w=800&q=80';
 
   const finalPoster = poster || defaultPoster;
 
@@ -180,20 +184,26 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
           src={src}
           alt={alt}
           poster={finalPoster}
-          loading="eager"
+          loading="lazy"
           reveal="auto"
           auto-rotate
           rotation-per-second="28deg"
           camera-controls
+          disable-zoom
           touch-action="pan-y"
-          shadow-intensity="1.6"
-          exposure="1.25"
+          shadow-intensity="1.5"
+          exposure="1.2"
           shadow-softness="0.7"
-          interaction-prompt="auto"
+          interaction-prompt="none"
           environment-image="neutral"
           ar
           ar-modes="webxr scene-viewer quick-look"
           onLoad={() => setModelLoaded(true)}
+          onProgress={(e: any) => {
+            if (e.detail?.totalProgress) {
+              setLoadingProgress(Math.round(e.detail.totalProgress * 100));
+            }
+          }}
           style={{
             width: '100%',
             height: '100%',
@@ -201,7 +211,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
             ['--poster-color' as any]: 'transparent',
           }}
         >
-          {/* Instant High-Res Poster Image inside Slot (Visible instantly before 3D loads) */}
+          {/* Instant High-Res Botanical Poster Image inside Slot */}
           <div
             slot="poster"
             style={{
@@ -211,6 +221,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              transition: 'opacity 0.4s ease',
             }}
           >
             <img
@@ -221,6 +232,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
                 height: '75%',
                 objectFit: 'contain',
                 filter: 'drop-shadow(0 15px 30px rgba(0, 0, 0, 0.15))',
+                transition: 'transform 0.4s ease',
               }}
             />
           </div>
@@ -268,29 +280,61 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.15rem' }}>
           <span style={{ fontSize: '0.75rem', color: '#DCE4E0', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 600 }}>
-            <Sparkles size={14} color="#F4A261" /> {modelLoaded ? 'Drag to Rotate 360°' : '3D Interactive Specimen'}
+            <Sparkles size={14} color="#F4A261" />{' '}
+            {modelLoaded
+              ? 'Drag to Rotate 360°'
+              : loadingProgress > 0 && loadingProgress < 100
+              ? `Loading 3D Specimen (${loadingProgress}%)`
+              : '3D Interactive Specimen'}
           </span>
 
-          <Link
-            href={href}
-            style={{
-              backgroundColor: '#FFFFFF',
-              color: '#0D2818',
-              padding: '0.55rem 1.15rem',
-              borderRadius: '999px',
-              fontSize: '0.8125rem',
-              fontWeight: 700,
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
-              transition: 'all 200ms ease',
-            }}
-          >
-            <span>Explore Collection</span>
-            <ArrowRight size={14} />
-          </Link>
+          {isLinkDisabled ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: '#0D2818',
+                padding: '0.55rem 1.15rem',
+                borderRadius: '999px',
+                fontSize: '0.8125rem',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
+                border: 'none',
+                cursor: 'default',
+              }}
+            >
+              <span>Explore Collection</span>
+              <ArrowRight size={14} />
+            </button>
+          ) : (
+            <Link
+              href={href}
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: '#0D2818',
+                padding: '0.55rem 1.15rem',
+                borderRadius: '999px',
+                fontSize: '0.8125rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                boxShadow: '0 4px 16px rgba(0,0,0,0.25)',
+                transition: 'all 200ms ease',
+              }}
+            >
+              <span>Explore Collection</span>
+              <ArrowRight size={14} />
+            </Link>
+          )}
         </div>
       </div>
     </div>

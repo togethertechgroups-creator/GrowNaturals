@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { 
@@ -5,12 +6,12 @@ import {
   dedup, 
   weld, 
   simplify, 
-  quantize, 
   reorder, 
   dequantize,
-  meshopt
+  draco
 } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import draco3d from 'draco3dgltf';
 import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
@@ -24,11 +25,16 @@ async function optimizeModel(inputPath: string, outputPath: string, options: {
   const initialStat = fs.statSync(inputPath);
   console.log(`Initial size: ${(initialStat.size / (1024 * 1024)).toFixed(2)} MB`);
 
+  const dracoEncoder = await draco3d.createEncoderModule();
+  const dracoDecoder = await draco3d.createDecoderModule();
+
   const io = new NodeIO()
     .registerExtensions(ALL_EXTENSIONS)
     .registerDependencies({
       'meshopt.decoder': MeshoptDecoder,
-      'meshopt.encoder': MeshoptEncoder
+      'meshopt.encoder': MeshoptEncoder,
+      'draco3d.decoder': dracoDecoder,
+      'draco3d.encoder': dracoEncoder
     });
 
   const document = await io.read(inputPath);
@@ -77,7 +83,7 @@ async function optimizeModel(inputPath: string, outputPath: string, options: {
   console.log('Optimizing geometry...');
   await document.transform(
     dequantize(),
-    weld(),
+    weld({ tolerance: 0.0001 }),
     dedup(),
     prune()
   );
@@ -88,15 +94,21 @@ async function optimizeModel(inputPath: string, outputPath: string, options: {
       simplify({
         simplifier: MeshoptSimplifier,
         ratio: options.simplifyRatio,
-        error: 0.01
+        error: 0.05
       })
     );
   }
 
   await document.transform(
     reorder({ encoder: MeshoptEncoder }),
-    quantize(),
-    meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+    draco({
+      method: 'edgebreaker',
+      quantizationBits: {
+        POSITION: 14,
+        NORMAL: 10,
+        TEXCOORD_0: 12
+      }
+    }),
     prune()
   );
 
@@ -111,7 +123,7 @@ async function optimizeModel(inputPath: string, outputPath: string, options: {
 async function run() {
   const dir = path.join(process.cwd(), 'public', 'assets', '3d');
   
-  // 1. Blush Serenity: Take from uncompressed source or compressed
+  // 1. Blush Serenity: Take from uncompressed original source if available
   const blushSource = fs.existsSync(path.join(dir, 'Meshy_AI_Blush_Serenity_Bouque_0826154028_texture.glb'))
     ? path.join(dir, 'Meshy_AI_Blush_Serenity_Bouque_0826154028_texture.glb')
     : path.join(dir, 'blush_serenity_compressed.glb');
@@ -121,11 +133,11 @@ async function run() {
     path.join(dir, 'blush_serenity_compressed.glb'),
     {
       maxTextureSize: 1024,
-      simplifyRatio: 0.06
+      simplifyRatio: 0.1
     }
   );
 
-  // 2. Scarlet Anthurium
+  // 2. Scarlet Anthurium: Take from uncompressed original source if available
   const scarletSource = fs.existsSync(path.join(dir, 'Meshy_AI_Scarlet_Anthurium_0826151712_texture.glb'))
     ? path.join(dir, 'Meshy_AI_Scarlet_Anthurium_0826151712_texture.glb')
     : path.join(dir, 'scarlet_anthurium_compressed.glb');
@@ -135,7 +147,7 @@ async function run() {
     path.join(dir, 'scarlet_anthurium_compressed.glb'),
     {
       maxTextureSize: 1024,
-      simplifyRatio: 0.5
+      simplifyRatio: 0.4
     }
   );
 

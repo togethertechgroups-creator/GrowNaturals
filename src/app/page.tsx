@@ -25,49 +25,172 @@ import { ScrollReplayVideo } from '@/components/ui/ScrollReplayVideo';
 import { GradientCard } from '@/components/ui/GradientCard';
 import { ModelViewer3D } from '@/components/ui/ModelViewer3D';
 
-// Animation Variants for smooth unified transitions
+// Safe Animation Variants — ensure elements are visible by default
 const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 1, y: 0 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 const fadeInScale: Variants = {
-  hidden: { opacity: 0, scale: 0.92, y: 20 },
+  hidden: { opacity: 1, scale: 1, y: 0 },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 const staggerContainer: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.08,
+      staggerChildren: 0.08,
+      delayChildren: 0.04,
     },
   },
 };
 
 const slideInLeft: Variants = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 1, x: 0 },
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
+const INITIAL_BESTSELLERS: Product[] = [
+  {
+    id: 'prod-1',
+    name: 'Fiddle Leaf Fig Tree (Ficus Lyrata)',
+    slug: 'fiddle-leaf-fig-tree',
+    description: 'An architectural botanical masterpiece featuring large, violin-shaped leathery leaves that bring statuesque presence to well-lit interiors.',
+    shortDescription: 'Statuesque indoor statement tree with broad violin-shaped foliage.',
+    sku: 'FLF-6FT-01',
+    price: 3499,
+    mrp: 4499,
+    discount: 22,
+    stock: 15,
+    status: 'ACTIVE',
+    rating: 4.9,
+    reviewCount: 48,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    lightRequirement: 'Bright Indirect Light',
+    wateringNeed: 'Weekly when top 2 inches dry',
+    difficulty: 'Moderate Care',
+    petFriendly: false,
+    airPurifying: true,
+    heightRange: '4 - 5 Feet',
+    images: JSON.stringify([
+      'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    ]),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as any,
+  {
+    id: 'prod-2',
+    name: 'Phalaenopsis Royal Orchid Cascade',
+    slug: 'phalaenopsis-royal-orchid-cascade',
+    description: 'Double-stemmed royal cascading white orchid adorned with delicate blush veins. Grown in moisture-retaining sphagnum moss.',
+    shortDescription: 'Exquisite cascading white moth orchid in ceramic vessel.',
+    sku: 'ORC-PHAL-02',
+    price: 2899,
+    mrp: 3599,
+    discount: 19,
+    stock: 12,
+    status: 'ACTIVE',
+    rating: 5.0,
+    reviewCount: 36,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: true,
+    lightRequirement: 'Filtered Indirect Light',
+    wateringNeed: 'Fortnightly ice cube or misting',
+    difficulty: 'Easy Care',
+    petFriendly: true,
+    airPurifying: false,
+    heightRange: '20 - 24 Inches',
+    images: JSON.stringify([
+      'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    ]),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as any,
+  {
+    id: 'prod-3',
+    name: 'Monstera Deliciosa (Swiss Cheese Plant)',
+    slug: 'monstera-deliciosa',
+    description: 'Iconic split-leaf tropical philodendron with glossy, fenestrated foliage that purifies air and creates dramatic botanical silhouettes.',
+    shortDescription: 'Lush tropical icon with fenestrated split foliage.',
+    sku: 'MON-DEL-03',
+    price: 1999,
+    mrp: 2699,
+    discount: 25,
+    stock: 20,
+    status: 'ACTIVE',
+    rating: 4.8,
+    reviewCount: 62,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    lightRequirement: 'Moderate to Bright Light',
+    wateringNeed: 'Every 7-10 days',
+    difficulty: 'Beginner Friendly',
+    petFriendly: false,
+    airPurifying: true,
+    heightRange: '2.5 - 3.5 Feet',
+    images: JSON.stringify([
+      'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1598880940371-c756e015fea1?auto=format&fit=crop&w=800&q=80',
+    ]),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as any,
+  {
+    id: 'prod-4',
+    name: 'Hand-Thrown Tuscan Terracotta Planter',
+    slug: 'hand-thrown-tuscan-terracotta-planter',
+    description: 'Artisanal porous Italian terracotta planter crafted from high-fired natural clay for optimal root breathing and organic aged patina.',
+    shortDescription: 'Hand-thrown porous terracotta vessel with natural patina.',
+    sku: 'POT-TERRA-04',
+    price: 1599,
+    mrp: 2199,
+    discount: 27,
+    stock: 25,
+    status: 'ACTIVE',
+    rating: 4.9,
+    reviewCount: 29,
+    isFeatured: true,
+    isBestSeller: true,
+    isNewArrival: false,
+    lightRequirement: 'Indoor & Outdoor',
+    wateringNeed: 'Pre-drilled drainage with matching saucer',
+    difficulty: 'Weather Resistant',
+    petFriendly: true,
+    airPurifying: false,
+    heightRange: '12" Dia × 14" H',
+    images: JSON.stringify([
+      'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80',
+    ]),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as any,
+];
+
 export default function HomePage() {
-  const [bestsellers, setBestsellers] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [bestsellers, setBestsellers] = useState<Product[]>(INITIAL_BESTSELLERS);
+  const [isLoading, setIsLoading] = useState(false);
 
   // Parallax Scroll Tracking for Hero & Landscaping sections
   const heroRef = useRef<HTMLDivElement>(null);
@@ -91,11 +214,11 @@ export default function HomePage() {
         const prodRes = await fetch('/api/products?featured=true');
         const prodData = await prodRes.json();
 
-        if (prodData.success) {
+        if (prodData.success && prodData.products && prodData.products.length > 0) {
           setBestsellers(prodData.products.slice(0, 4));
         }
       } catch (err) {
-        console.error('Failed to load storefront data', err);
+        console.warn('Using default storefront bestsellers', err);
       } finally {
         setIsLoading(false);
       }
@@ -154,7 +277,7 @@ export default function HomePage() {
           >
             {/* Left: Asymmetric Editorial Typography with Staggered Entrance */}
             <motion.div
-              initial="hidden"
+              initial="visible"
               animate="visible"
               variants={staggerContainer}
             >
@@ -262,9 +385,9 @@ export default function HomePage() {
               style={{ position: 'relative', display: 'flex', justifyContent: 'center', y: heroVideoY }}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{ opacity: 1, scale: 1 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 style={{ width: '100%', maxWidth: '520px' }}
               >
                 <motion.div
@@ -358,7 +481,7 @@ export default function HomePage() {
         <div className="container">
           
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: false, amount: 0.35 }}
             style={{ textAlign: 'center', marginBottom: 'clamp(2.5rem, 5vw, 4rem)' }}
@@ -449,7 +572,7 @@ export default function HomePage() {
 
           {/* 4 Client Services Gradient Cards */}
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}
@@ -466,7 +589,7 @@ export default function HomePage() {
                 title: '3D Architectural CAD Landscape Design',
                 description: 'Photo-realistic 3D walkthroughs of canopy growth, lighting, pathways, and terrace garden designs before installation.',
                 ctaText: 'Inquire Service',
-                ctaHref: '/services',
+                ctaHref: '#',
                 imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
                 gradient: 'emerald' as const,
                 icon: Layers,
@@ -477,7 +600,7 @@ export default function HomePage() {
                 title: 'On-Site Micro-Climate & Soil Audit',
                 description: 'Light-meter trajectory mapping, structural weight assessments for rooftops, and soil pH & fertility analysis.',
                 ctaText: 'Inquire Service',
-                ctaHref: '/services',
+                ctaHref: '#',
                 imageUrl: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80',
                 gradient: 'terracotta' as const,
                 icon: Compass,
@@ -488,7 +611,7 @@ export default function HomePage() {
                 title: 'Mature Specimen Tree Crane Logistics',
                 description: 'Hand-selected 12-foot acclimatized palms and rare specimen foliage with certified crane lifts and installation.',
                 ctaText: 'Inquire Service',
-                ctaHref: '/services',
+                ctaHref: '#',
                 imageUrl: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80',
                 gradient: 'amber' as const,
                 icon: Trees,
@@ -499,7 +622,7 @@ export default function HomePage() {
                 title: 'White-Glove Estate Concierge Maintenance',
                 description: 'Fortnightly botanist visits, microbial organic feeding, irrigation sensor calibration, and plant replacement coverage.',
                 ctaText: 'Inquire Service',
-                ctaHref: '/services',
+                ctaHref: '#',
                 imageUrl: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=600&q=80',
                 gradient: 'green' as const,
                 icon: ShieldCheck,
@@ -516,6 +639,7 @@ export default function HomePage() {
                   imageUrl={card.imageUrl}
                   gradient={card.gradient}
                   icon={card.icon}
+                  disableRouting={true}
                 />
               </motion.div>
             ))}
@@ -557,7 +681,7 @@ export default function HomePage() {
           
           {/* Header */}
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
@@ -582,7 +706,7 @@ export default function HomePage() {
 
           {/* Interactive 3D Botanical Specimen Grid */}
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={staggerContainer}
@@ -601,10 +725,11 @@ export default function HomePage() {
                 badge="Flowers & Flora"
                 subtitle="Botanical Masterpiece"
                 title="Blush Serenity Floral Bouquet"
-                href="/category/flowers"
+                href="#"
                 accentColor="#C86D51"
                 bgGradient="linear-gradient(135deg, #FFF1EE 0%, #FAD9CE 50%, #F0B2A0 100%)"
                 glowColor="rgba(200, 109, 81, 0.45)"
+                disableRouting={true}
               />
             </motion.div>
 
@@ -616,10 +741,11 @@ export default function HomePage() {
                 badge="Exotic Specimen"
                 subtitle="Tropical Bloom"
                 title="Scarlet Flamingo Anthurium"
-                href="/category/flowers"
+                href="#"
                 accentColor="#1B4332"
                 bgGradient="linear-gradient(135deg, #EFF8F3 0%, #CDECDA 50%, #9BD5B3 100%)"
                 glowColor="rgba(27, 67, 50, 0.45)"
+                disableRouting={true}
               />
             </motion.div>
           </motion.div>
@@ -633,7 +759,7 @@ export default function HomePage() {
         <div className="container">
           
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
@@ -664,7 +790,7 @@ export default function HomePage() {
             </div>
           ) : (
             <motion.div
-              initial="hidden"
+              initial="visible"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
               variants={staggerContainer}
@@ -676,7 +802,7 @@ export default function HomePage() {
             >
               {bestsellers.map((product) => (
                 <motion.div key={product.id} variants={fadeInUp}>
-                  <ProductCard product={product} />
+                  <ProductCard product={product} disableRouting={true} />
                 </motion.div>
               ))}
             </motion.div>
@@ -734,7 +860,7 @@ export default function HomePage() {
           >
             {/* Left: Asymmetric Frame with Video & Parallax Scroll */}
             <motion.div
-              initial="hidden"
+              initial="visible"
               whileInView="visible"
               viewport={{ once: true }}
               variants={slideInLeft}
@@ -765,7 +891,7 @@ export default function HomePage() {
 
             {/* Right: Copy & Consultation Action */}
             <motion.div
-              initial="hidden"
+              initial="visible"
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerContainer}
@@ -785,13 +911,17 @@ export default function HomePage() {
 
               <motion.div variants={fadeInUp} style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                  <Link
-                    href="/services"
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
                     className="btn btn-accent btn-lg"
-                    style={{ backgroundColor: '#C86D51', border: 'none', boxShadow: '0 8px 24px rgba(200, 109, 81, 0.35)', textDecoration: 'none' }}
+                    style={{ backgroundColor: '#C86D51', border: 'none', boxShadow: '0 8px 24px rgba(200, 109, 81, 0.35)', cursor: 'default' }}
                   >
                     Explore Landscaping Services
-                  </Link>
+                  </button>
                 </motion.div>
               </motion.div>
             </motion.div>
@@ -805,7 +935,7 @@ export default function HomePage() {
       <section className="section-sm" style={{ backgroundColor: 'var(--color-background)', paddingTop: '1.5rem', paddingBottom: '4.5rem' }}>
         <div className="container">
           <motion.div
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
             variants={fadeInScale}

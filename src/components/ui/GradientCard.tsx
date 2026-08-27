@@ -27,6 +27,7 @@ export interface GradientCardProps extends React.HTMLAttributes<HTMLDivElement> 
   gradient?: GradientVariant;
   icon?: LucideIcon;
   accentColor?: string;
+  disableRouting?: boolean;
 }
 
 const gradientStyles: Record<GradientVariant, { background: string; border: string; accent: string }> = {
@@ -101,6 +102,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
       imageUrl,
       icon: Icon,
       accentColor,
+      disableRouting = false,
       style,
       ...props
     },
@@ -108,6 +110,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
   ) => {
     const theme = gradientStyles[gradient] || gradientStyles.gray;
     const finalAccent = accentColor || theme.accent;
+    const isLinkDisabled = disableRouting || ctaHref === '#' || !ctaHref;
 
     return (
       <motion.div
@@ -267,31 +270,63 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
 
             {/* Call to Action Link */}
             <div>
-              <Link
-                href={ctaHref}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '0.6rem 1.25rem',
-                  borderRadius: '999px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                  backdropFilter: 'blur(6px)',
-                  color: finalAccent,
-                  fontSize: '0.8125rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  textDecoration: 'none',
-                  border: `1px solid ${theme.border}`,
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.04)',
-                }}
-              >
-                <span>{ctaText}</span>
-                <motion.span variants={arrowAnimation} transition={{ duration: 0.2 }}>
-                  <ArrowRight size={14} color={finalAccent} />
-                </motion.span>
-              </Link>
+              {isLinkDisabled ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '0.6rem 1.25rem',
+                    borderRadius: '999px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    backdropFilter: 'blur(6px)',
+                    color: finalAccent,
+                    fontSize: '0.8125rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    border: `1px solid ${theme.border}`,
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.04)',
+                    cursor: 'default',
+                  }}
+                >
+                  <span>{ctaText}</span>
+                  <motion.span variants={arrowAnimation} transition={{ duration: 0.2 }}>
+                    <ArrowRight size={14} color={finalAccent} />
+                  </motion.span>
+                </button>
+              ) : (
+                <Link
+                  href={ctaHref}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '0.6rem 1.25rem',
+                    borderRadius: '999px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    backdropFilter: 'blur(6px)',
+                    color: finalAccent,
+                    fontSize: '0.8125rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    textDecoration: 'none',
+                    border: `1px solid ${theme.border}`,
+                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.04)',
+                  }}
+                >
+                  <span>{ctaText}</span>
+                  <motion.span variants={arrowAnimation} transition={{ duration: 0.2 }}>
+                    <ArrowRight size={14} color={finalAccent} />
+                  </motion.span>
+                </Link>
+              )}
             </div>
           </div>
         </div>
