@@ -18,29 +18,33 @@ interface ModelViewer3DProps {
 }
 
 declare global {
-  namespace JSX {
+  namespace React.JSX {
     interface IntrinsicElements {
       'model-viewer': React.DetailedHTMLProps<
         React.HTMLAttributes<HTMLElement> & {
           src?: string;
           alt?: string;
+          poster?: string;
           'auto-rotate'?: boolean | string;
-          'rotation-per-second'?: string;
           'camera-controls'?: boolean | string;
-          'touch-action'?: string;
-          'shadow-intensity'?: string;
-          exposure?: string;
-          'shadow-softness'?: string;
-          'interaction-prompt'?: string;
+          'shadow-intensity'?: string | number;
+          'shadow-softness'?: string | number;
+          exposure?: string | number;
+          loading?: 'auto' | 'lazy' | 'eager';
+          reveal?: 'auto' | 'interaction' | 'manual';
           ar?: boolean | string;
           'ar-modes'?: string;
-          poster?: string;
-          loading?: string;
-          reveal?: string;
-          'environment-image'?: string;
+          'touch-action'?: string;
+          style?: React.CSSProperties;
+          children?: React.ReactNode;
         },
         HTMLElement
       >;
+    }
+  }
+  namespace JSX {
+    interface IntrinsicElements {
+      'model-viewer': any;
     }
   }
 }

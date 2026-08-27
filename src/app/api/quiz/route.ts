@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       });
 
       // Merge unique
-      const existingIds = new Set(matchedProducts.map((p) => p.id));
+      const existingIds = new Set(matchedProducts.map((p: any) => p.id));
       for (const p of fallbackProducts) {
         if (!existingIds.has(p.id)) {
           matchedProducts.push(p);
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Save quiz response to DB
-    const productIds = matchedProducts.map((p) => p.id);
+    const productIds = matchedProducts.map((p: any) => p.id);
     await prisma.quizResponse.create({
       data: {
         location: location || null,

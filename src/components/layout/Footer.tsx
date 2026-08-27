@@ -11,7 +11,6 @@ import {
   Phone,
   Mail,
   ArrowRight,
-  Instagram,
   MessageCircle,
   Globe,
   CheckCircle2,
@@ -443,7 +442,7 @@ export const Footer: React.FC = () => {
               {/* Social Channels */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {[
-                  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com' },
+                  { icon: Camera, label: 'Instagram', href: 'https://instagram.com' },
                   { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/919876543210' },
                   { icon: Globe, label: 'Website', href: '#' },
                 ].map((social, idx) => {

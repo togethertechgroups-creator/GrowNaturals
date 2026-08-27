@@ -23,7 +23,7 @@ export function verifyCustomerToken(token: string): TokenPayload | null {
 }
 
 export async function getCurrentCustomer(): Promise<TokenPayload | null> {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get(TOKEN_NAME)?.value;
   if (!token) return null;
   return verifyCustomerToken(token);

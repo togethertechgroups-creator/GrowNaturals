@@ -161,7 +161,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               >
                 All {category.name}
               </Link>
-              {category.subcategories.map((sub) => {
+              {category.subcategories.map((sub: any) => {
                 const isActive = subcategorySlug === sub.slug;
                 return (
                   <Link
@@ -226,7 +226,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
                 gap: '1.75rem',
               }}
             >
-              {products.map((product) => (
+              {products.map((product: any) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
