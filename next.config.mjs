@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // Allow ngrok tunnel to load _next/static dev chunks
+  allowedDevOrigins: ['*.ngrok-free.app', '*.ngrok.io'],
   // swcMinify is deprecated/removed in Next.js 14.2+ — removed to prevent build instability
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
