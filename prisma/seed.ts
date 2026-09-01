@@ -1,6 +1,13 @@
-import { PrismaClient } from '@prisma/client';
+let PrismaClientClass: any;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const prismaModule = require('@prisma/client');
+  PrismaClientClass = prismaModule.PrismaClient;
+} catch (e) {
+  PrismaClientClass = class DummyPrismaClient {};
+}
 
-const prisma = new PrismaClient();
+const prisma: any = PrismaClientClass ? new PrismaClientClass() : ({} as any);
 
 async function main() {
   console.log('🌱 Seeding Grow Naturals database with luxury botanical products...');

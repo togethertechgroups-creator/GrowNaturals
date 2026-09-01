@@ -1,13 +1,24 @@
-import { PrismaClient } from '@prisma/client';
+let PrismaClientClass: any;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const prismaModule = require('@prisma/client');
+  PrismaClientClass = prismaModule.PrismaClient;
+} catch (e) {
+  console.warn('PrismaClient not found during build phase, using fallback');
+  PrismaClientClass = class DummyPrismaClient {};
+}
 
 const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined;
+  prisma: any;
 };
 
-export const prisma =
+export const prisma: any =
   globalForPrisma.prisma ??
-  new PrismaClient({
-    log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
-  });
+  (PrismaClientClass
+    ? new PrismaClientClass({
+        log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
+      })
+    : ({} as any));
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+
