@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams, notFound } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   Heart,
@@ -19,9 +19,13 @@ import {
   Stethoscope,
   Star,
   Check,
-  Layers,
   ChevronRight,
   Share2,
+  Award,
+  Gift,
+  Zap,
+  RefreshCw,
+  CheckCircle2,
 } from 'lucide-react';
 import { Product, ProductVariant } from '@/types';
 import { useCart } from '@/context/CartContext';
@@ -36,12 +40,17 @@ export default function ProductDetailPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
+  const [selectedPlanter, setSelectedPlanter] = useState<string>('Krish');
+  const [selectedColor, setSelectedColor] = useState<string>('Ivory');
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [pinCode, setPinCode] = useState('');
+  const [pinStatus, setPinStatus] = useState<string | null>(null);
+  const [isGift, setIsGift] = useState(false);
   const [activeTab, setActiveTab] = useState<'description' | 'care' | 'specs' | 'shipping'>('description');
   const [isLoading, setIsLoading] = useState(true);
 
-  const { addToCart } = useCart();
+  const { addToCart, openCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { showToast } = useToast();
 
@@ -70,10 +79,10 @@ export default function ProductDetailPage() {
 
   if (isLoading) {
     return (
-      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FAF8F5' }}>
         <div style={{ textAlign: 'center' }}>
           <div className="spinner" style={{ margin: '0 auto 1rem auto' }} />
-          <p style={{ color: 'var(--color-primary-dark)', fontFamily: 'var(--font-serif)', fontSize: '1.25rem' }}>
+          <p style={{ color: '#0D2818', fontFamily: "var(--font-serif), 'Playfair Display', serif", fontSize: '1.25rem', fontWeight: 600 }}>
             Nurturing Botanical Details...
           </p>
         </div>
@@ -83,11 +92,12 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div style={{ padding: '6rem 1rem', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-primary-dark)' }}>
+      <div style={{ padding: '6rem 1rem', textAlign: 'center', backgroundColor: '#FAF8F5', minHeight: '70vh' }}>
+        <h2 style={{ fontFamily: "var(--font-serif), 'Playfair Display', serif", fontSize: '2rem', color: '#0D2818' }}>
           Botanical Specimen Not Found
         </h2>
-        <Link href="/products" className="btn btn-primary btn-sm" style={{ marginTop: '1.5rem' }}>
+        <p style={{ color: '#64748B', marginTop: '0.5rem' }}>The requested plant or planter could not be located in our nursery catalog.</p>
+        <Link href="/products" className="btn btn-primary btn-sm" style={{ marginTop: '1.5rem', borderRadius: '999px', padding: '0.75rem 1.75rem' }}>
           Return to Catalog
         </Link>
       </div>
@@ -106,6 +116,22 @@ export default function ProductDetailPage() {
   const currentDiscount = currentMrp > currentPrice ? Math.round(((currentMrp - currentPrice) / currentMrp) * 100) : product.discount;
   const isWishlisted = isInWishlist(product.id);
 
+  const handlePinCheck = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pinCode || pinCode.length < 6) {
+      setPinStatus('Please enter a valid 6-digit PIN code');
+      return;
+    }
+    setPinStatus('✓ Express Nursery Delivery available (Delivered in 2-4 days)');
+  };
+
+  const handleBuyNow = () => {
+    if (product) {
+      addToCart(product, quantity, selectedVariant);
+      openCart();
+    }
+  };
+
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
@@ -119,41 +145,155 @@ export default function ProductDetailPage() {
     }
   };
 
+  // Professional SVG Vector Planter Icons
+  const planterOptions = [
+    {
+      name: 'GroPot',
+      price: 599,
+      icon: (color: string) => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 7z" />
+          <path d="M3 7h18" />
+          <path d="M7 7V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V7" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Krish',
+      price: 699,
+      isPopular: true,
+      icon: (color: string) => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 10h12l-1.2 9.5a2 2 0 0 1-2 1.7H9.2a2 2 0 0 1-2-1.7L6 10z" />
+          <path d="M4 10h16" />
+          <path d="M12 10V4" />
+          <path d="M12 5a3 3 0 0 1 3 3" />
+          <path d="M12 7a3 3 0 0 0-3 3" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Aurelius',
+      price: 1099,
+      icon: (color: string) => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 4h16v3H4z" />
+          <path d="M6 7v10" />
+          <path d="M10 7v10" />
+          <path d="M14 7v10" />
+          <path d="M18 7v10" />
+          <path d="M3 17h18v3H3z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Prism',
+      price: 1099,
+      icon: (color: string) => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3l7.5 5.5-2.8 11.5H7.3L4.5 8.5 12 3z" />
+          <path d="M12 3v17" />
+          <path d="M4.5 8.5h15" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Grail',
+      price: 999,
+      icon: (color: string) => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 4h14s-1 7.5-7 7.5S5 4 5 4z" />
+          <path d="M12 11.5v6.5" />
+          <path d="M7.5 20h9v-2h-9v2z" />
+        </svg>
+      ),
+    },
+  ];
+
+  const colorOptions = [
+    { name: 'Ivory', hex: '#FAF7F2' },
+    { name: 'White', hex: '#FFFFFF' },
+    { name: 'Red', hex: '#E11D48' },
+    { name: 'Yellow', hex: '#FACC15' },
+    { name: 'Green', hex: '#22C55E' },
+    { name: 'Terracotta', hex: '#C86D51' },
+  ];
+
   return (
-    <div style={{ backgroundColor: 'var(--color-background)', padding: 'clamp(1.5rem, 3vw, 3rem) 0 5rem 0' }}>
+    <div style={{ backgroundColor: '#FAF8F5', padding: '1.25rem 0 5rem 0', fontFamily: 'var(--font-sans)' }}>
       <div className="container">
         
-        {/* Breadcrumb Bar */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: 'var(--color-text-muted)', marginBottom: '2rem', flexWrap: 'wrap' }}>
-          <Link href="/">Home</Link>
-          <ChevronRight size={12} />
-          <Link href="/products">Botanicals</Link>
-          {product.category && (
-            <>
-              <ChevronRight size={12} />
-              <Link href={`/category/${product.category.slug}`}>{product.category.name}</Link>
-            </>
-          )}
-          <ChevronRight size={12} />
-          <span style={{ color: 'var(--color-primary-dark)', fontWeight: 600 }}>{product.name}</span>
+        {/* 1. CLEAN BREADCRUMB NAVIGATION */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8125rem', color: '#64748B', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+          <Link href="/" style={{ textDecoration: 'none', color: '#64748B' }}>Home</Link>
+          <span>/</span>
+          <Link href="/products" style={{ textDecoration: 'none', color: '#64748B' }}>Plants</Link>
+          <span>/</span>
+          <span style={{ color: '#0D2818', fontWeight: 600 }}>{product.name}</span>
         </div>
 
-        {/* Main Product Presentation (2-Col Editorial Layout) */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 'clamp(2rem, 5vw, 4.5rem)', alignItems: 'flex-start', marginBottom: '5rem' }}>
-          
-          {/* Left Column: Image Gallery */}
-          <div>
-            {/* Main Stage Image */}
+        {/* 2. MAIN 2-COLUMN PROFESSIONAL LAYOUT */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
+            gap: 'clamp(1.5rem, 3.5vw, 3.5rem)',
+            alignItems: 'flex-start',
+            marginBottom: '4rem',
+          }}
+        >
+          {/* LEFT COLUMN: VERTICAL THUMBNAIL STRIP + SMALLER MAIN IMAGE STAGE */}
+          <div style={{ display: 'flex', flexWrap: 'wrap-reverse', gap: '14px', alignItems: 'flex-start' }}>
+            
+            {/* Vertical Thumbnails Column */}
+            {images.length > 1 && (
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  maxHeight: '480px',
+                  overflowY: 'auto',
+                  scrollbarWidth: 'none',
+                  flexShrink: 0,
+                }}
+              >
+                {images.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImageIndex(idx)}
+                    style={{
+                      position: 'relative',
+                      width: '64px',
+                      height: '64px',
+                      borderRadius: '10px',
+                      overflow: 'hidden',
+                      border: selectedImageIndex === idx ? '2px solid #1B4332' : '1px solid #E2E8F0',
+                      flexShrink: 0,
+                      opacity: selectedImageIndex === idx ? 1 : 0.7,
+                      transition: 'all 150ms ease',
+                      cursor: 'pointer',
+                      boxShadow: selectedImageIndex === idx ? '0 2px 8px rgba(27, 67, 50, 0.25)' : 'none',
+                    }}
+                  >
+                    <Image src={img} alt={`${product.name} thumbnail ${idx + 1}`} fill sizes="64px" style={{ objectFit: 'cover' }} />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Main Stage Image Frame */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                paddingTop: '115%', // 4:5 editorial aspect ratio
-                backgroundColor: 'var(--color-surface-soft)',
-                borderRadius: 'var(--radius-lg)',
+                maxWidth: '460px',
+                aspectRatio: '1 / 1.05',
+                backgroundColor: '#F5F2EC',
+                borderRadius: '16px',
                 overflow: 'hidden',
-                boxShadow: 'var(--shadow-card)',
-                marginBottom: '1rem',
+                border: '1px solid #EAE6DF',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.04)',
               }}
             >
               <Image
@@ -161,420 +301,527 @@ export default function ProductDetailPage() {
                 alt={product.name}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 460px"
                 style={{ objectFit: 'cover' }}
               />
-
-              {/* Badges on main image */}
-              <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {product.isBestSeller && <span className="badge badge-gold">Best Seller</span>}
-                {currentDiscount > 0 && <span className="badge badge-accent">{currentDiscount}% OFF</span>}
-              </div>
             </div>
 
-            {/* Thumbnail Row */}
-            {images.length > 1 && (
-              <div style={{ display: 'flex', gap: '12px', overflowX: 'auto', paddingBottom: '6px' }}>
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedImageIndex(idx)}
-                    style={{
-                      position: 'relative',
-                      width: '80px',
-                      height: '80px',
-                      borderRadius: 'var(--radius-sm)',
-                      overflow: 'hidden',
-                      border: `2px solid ${selectedImageIndex === idx ? 'var(--color-primary)' : 'var(--color-border)'}`,
-                      flexShrink: 0,
-                      opacity: selectedImageIndex === idx ? 1 : 0.7,
-                      transition: 'all var(--transition-fast)',
-                    }}
-                  >
-                    <Image src={img} alt={`${product.name} view ${idx + 1}`} fill sizes="80px" style={{ objectFit: 'cover' }} />
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
-          {/* Right Column: Product Narrative, Specs & Purchase Controls */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          {/* RIGHT COLUMN: PROFESSIONAL PURCHASING CONTROLS */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
             
-            {/* Category / Subcategory & SKU */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-accent)', fontWeight: 600 }}>
-                {product.category?.name} {product.subcategory ? `• ${product.subcategory.name}` : ''}
-              </span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-subtle)' }}>
-                SKU: {selectedVariant ? selectedVariant.sku : product.sku}
-              </span>
+            {/* Header Proof Bar: Star Rating + Reviews + Happy Customers */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.825rem', color: '#1B4332', fontWeight: 600 }}>
+              <Star size={15} fill="#15803D" color="#15803D" />
+              <span>{product.rating.toFixed(1)}</span>
+              <span style={{ color: '#64748B' }}>({product.reviewCount} reviews)</span>
+              <span style={{ color: '#CBD5E1' }}>|</span>
+              <span style={{ color: '#15803D', fontWeight: 700 }}>1 Crore + Happy Customers</span>
             </div>
 
-            {/* Title & Ratings */}
+            {/* Product Title */}
             <div>
               <h1
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'var(--font-size-h1)',
-                  color: 'var(--color-primary-dark)',
-                  lineHeight: 1.2,
-                  marginBottom: '0.5rem',
+                  fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif",
+                  fontSize: 'clamp(1.8rem, 2.5vw, 2.3rem)',
+                  color: '#0D2818',
+                  fontWeight: 900,
+                  lineHeight: 1.15,
+                  margin: 0,
                 }}
               >
                 {product.name}
               </h1>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--color-accent-gold)', fontSize: '0.875rem', fontWeight: 600 }}>
-                  <Star size={16} fill="var(--color-accent-gold)" />
-                  <span>{product.rating.toFixed(1)}</span>
-                </div>
-                <span style={{ color: 'var(--color-text-muted)', fontSize: '0.8125rem' }}>
-                  ({product.reviewCount} Connoisseur Reviews)
-                </span>
-                <span style={{ color: 'var(--color-border)' }}>|</span>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--color-primary)', fontWeight: 600 }}>
-                  ✓ Nursery In Stock & Acclimatized
-                </span>
-              </div>
+              <p style={{ fontSize: '0.925rem', color: '#64748B', margin: '0.35rem 0 0 0', fontWeight: 500 }}>
+                {product.shortDescription || 'Long-lasting, air-purifying indoor botanical plant specimen'}
+              </p>
             </div>
 
-            {/* Price & Savings */}
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', padding: '1rem 0', borderTop: '1px solid var(--color-border-light)', borderBottom: '1px solid var(--color-border-light)' }}>
-              <span style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-primary-dark)', fontFamily: 'var(--font-serif)' }}>
-                ₹{currentPrice}
+            {/* Pricing Section */}
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+              <span style={{ fontSize: '1.85rem', fontWeight: 900, color: '#15803D', fontFamily: 'var(--font-sans)' }}>
+                ₹{currentPrice.toLocaleString('en-IN')}
               </span>
               {currentMrp > currentPrice && (
-                <span style={{ fontSize: '1.15rem', color: 'var(--color-text-subtle)', textDecoration: 'line-through' }}>
-                  ₹{currentMrp}
+                <span style={{ fontSize: '1.05rem', color: '#94A3B8', textDecoration: 'line-through' }}>
+                  ₹{currentMrp.toLocaleString('en-IN')}
                 </span>
               )}
-              {currentDiscount > 0 && (
-                <span className="badge badge-accent" style={{ fontSize: '0.75rem' }}>
-                  Save ₹{currentMrp - currentPrice} ({currentDiscount}%)
+              <span style={{ fontSize: '0.725rem', color: '#64748B' }}>Inclusive of all taxes</span>
+            </div>
+
+            {/* Select Plant Size */}
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#0D2818', fontFamily: "var(--font-serif), 'Playfair Display', serif" }}>
+                  Select Plant Size
                 </span>
-              )}
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', marginLeft: 'auto' }}>
-                Inclusive of all taxes
+                <button
+                  type="button"
+                  style={{ background: 'none', border: 'none', color: '#1B4332', fontSize: '0.78rem', textDecoration: 'underline', cursor: 'pointer', fontWeight: 600 }}
+                >
+                  Size Guide
+                </button>
+              </div>
+              <div style={{ display: 'flex', gap: '10px' }}>
+                {(product.variants && product.variants.length > 0
+                  ? product.variants
+                  : [
+                      { id: 'm', name: 'Medium', price: currentPrice, mrp: currentMrp, sku: 'M-01', stock: 10 },
+                      { id: 'l', name: 'Large', price: currentPrice + 400, mrp: currentMrp + 400, sku: 'L-01', stock: 10 },
+                    ]
+                ).map((v) => {
+                  const isSelected = selectedVariant?.id === v.id || (!selectedVariant && v.name === 'Medium');
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => setSelectedVariant(v as any)}
+                      style={{
+                        padding: '0.65rem 1.6rem',
+                        borderRadius: '8px',
+                        border: isSelected ? '1.5px solid #15803D' : '1px solid #CBD5E1',
+                        backgroundColor: isSelected ? '#15803D' : '#FFFFFF',
+                        color: isSelected ? '#FFFFFF' : '#0D2818',
+                        fontSize: '0.875rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        transition: 'all 150ms ease',
+                      }}
+                    >
+                      {v.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Select Planter Cards Grid */}
+            <div>
+              <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 800, color: '#0D2818', fontFamily: "var(--font-serif), 'Playfair Display', serif", marginBottom: '0.5rem' }}>
+                Select Planter
               </span>
-            </div>
-
-            {/* Short Narrative */}
-            {product.shortDescription && (
-              <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                {product.shortDescription}
-              </p>
-            )}
-
-            {/* Variants Selector (if any) */}
-            {product.variants && product.variants.length > 0 && (
-              <div>
-                <label style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-primary-dark)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.5rem' }}>
-                  Select Specification / Size:
-                </label>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                  {product.variants.map((v) => {
-                    const isSelected = selectedVariant?.id === v.id;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => setSelectedVariant(v)}
-                        style={{
-                          padding: '0.65rem 1rem',
-                          borderRadius: 'var(--radius-sm)',
-                          border: `2px solid ${isSelected ? 'var(--color-primary)' : 'var(--color-border)'}`,
-                          backgroundColor: isSelected ? 'var(--color-primary-subtle)' : 'var(--color-surface)',
-                          color: isSelected ? 'var(--color-primary)' : 'var(--color-text-primary)',
-                          fontSize: '0.85rem',
-                          fontWeight: isSelected ? 600 : 400,
-                          transition: 'all var(--transition-fast)',
-                        }}
-                      >
-                        <span>{v.name}</span>
-                        <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>₹{v.price}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Botanical Care Specs Pill Matrix */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.75rem', padding: '1rem', backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border-light)' }}>
-              {product.lightRequirement && (
-                <div>
-                  <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Sun size={12} color="var(--color-accent-gold)" /> Sunlight
-                  </span>
-                  <strong style={{ fontSize: '0.8125rem', color: 'var(--color-primary-dark)', display: 'block', marginTop: '2px' }}>
-                    {product.lightRequirement}
-                  </strong>
-                </div>
-              )}
-              {product.wateringNeed && (
-                <div>
-                  <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Droplets size={12} color="var(--color-primary-light)" /> Water
-                  </span>
-                  <strong style={{ fontSize: '0.8125rem', color: 'var(--color-primary-dark)', display: 'block', marginTop: '2px' }}>
-                    {product.wateringNeed}
-                  </strong>
-                </div>
-              )}
-              {product.difficulty && (
-                <div>
-                  <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Sparkles size={12} color="var(--color-accent)" /> Care Level
-                  </span>
-                  <strong style={{ fontSize: '0.8125rem', color: 'var(--color-primary-dark)', display: 'block', marginTop: '2px' }}>
-                    {product.difficulty}
-                  </strong>
-                </div>
-              )}
-              <div>
-                <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <ShieldCheck size={12} color="var(--color-primary)" /> Pet Safe
-                </span>
-                <strong style={{ fontSize: '0.8125rem', color: 'var(--color-primary-dark)', display: 'block', marginTop: '2px' }}>
-                  {product.petFriendly ? 'Yes (Safe)' : 'No (Elevate)'}
-                </strong>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: '8px' }}>
+                {planterOptions.map((p) => {
+                  const isSelected = selectedPlanter === p.name;
+                  return (
+                    <button
+                      key={p.name}
+                      type="button"
+                      onClick={() => setSelectedPlanter(p.name)}
+                      style={{
+                        position: 'relative',
+                        padding: '0.65rem 0.5rem',
+                        borderRadius: '8px',
+                        border: isSelected ? '1.5px solid #15803D' : '1px solid #CBD5E1',
+                        backgroundColor: isSelected ? '#15803D' : '#FFFFFF',
+                        color: isSelected ? '#FFFFFF' : '#0D2818',
+                        textAlign: 'center',
+                        cursor: 'pointer',
+                        transition: 'all 150ms ease',
+                      }}
+                    >
+                      {p.isPopular && (
+                        <div style={{ position: 'absolute', top: '-6px', right: '-4px', backgroundColor: '#E11D48', color: '#FFFFFF', borderRadius: '50%', width: '14px', height: '14px', fontSize: '0.6rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          ♥
+                        </div>
+                      )}
+                      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4px' }}>
+                        {p.icon(isSelected ? '#FFFFFF' : '#15803D')}
+                      </div>
+                      <span style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700 }}>{p.name}</span>
+                      <span style={{ display: 'block', fontSize: '0.675rem', opacity: 0.9 }}>₹{p.price}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Quantity Selector & Action CTAs */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', marginTop: '0.5rem' }}>
+            {/* Color Swatches */}
+            <div>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0D2818', display: 'block', marginBottom: '0.4rem' }}>
+                Color – <strong>{selectedColor}</strong>
+              </span>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                {colorOptions.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    onClick={() => setSelectedColor(c.name)}
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '50%',
+                      backgroundColor: c.hex,
+                      border: selectedColor === c.name ? '2px solid #15803D' : '1px solid #CBD5E1',
+                      cursor: 'pointer',
+                      outline: selectedColor === c.name ? '2px solid #15803D' : 'none',
+                      outlineOffset: '2px',
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* PIN Code Delivery Checker Box */}
+            <div style={{ backgroundColor: '#FFFFFF', padding: '0.85rem 1rem', borderRadius: '10px', border: '1px solid #E2E8F0' }}>
+              <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0D2818', marginBottom: '0.4rem' }}>
+                Delivery Estimate
+              </span>
+              <form onSubmit={handlePinCheck} style={{ display: 'flex', gap: '8px' }}>
+                <input
+                  type="text"
+                  maxLength={6}
+                  value={pinCode}
+                  onChange={(e) => setPinCode(e.target.value)}
+                  placeholder="Enter PIN code"
+                  style={{
+                    flex: 1,
+                    padding: '0.45rem 0.75rem',
+                    borderRadius: '6px',
+                    border: '1px solid #CBD5E1',
+                    fontSize: '0.85rem',
+                    outline: 'none',
+                  }}
+                />
+                <button
+                  type="submit"
+                  style={{
+                    backgroundColor: 'transparent',
+                    color: '#15803D',
+                    border: 'none',
+                    fontSize: '0.825rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Check
+                </button>
+              </form>
+              {pinStatus && (
+                <p style={{ fontSize: '0.75rem', color: pinStatus.includes('✓') ? '#15803D' : '#E11D48', margin: '0.35rem 0 0 0', fontWeight: 600 }}>
+                  {pinStatus}
+                </p>
+              )}
+            </div>
+
+            {/* Gift Option Checkbox */}
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.825rem', color: '#475569', cursor: 'pointer', fontWeight: 500 }}>
+              <input
+                type="checkbox"
+                checked={isGift}
+                onChange={(e) => setIsGift(e.target.checked)}
+                style={{ width: '16px', height: '16px', accentColor: '#15803D' }}
+              />
+              <span>Make this a gift · Add a hand-written note free</span>
+            </label>
+
+            {/* DUAL ACTION BUTTON BAR (ADD TO CART + BUY IT NOW) */}
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
               
-              {/* Quantity */}
+              {/* Stepper */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: 'var(--color-surface)',
+                  border: '1px solid #CBD5E1',
+                  borderRadius: '6px',
+                  backgroundColor: '#FFFFFF',
                 }}
               >
                 <button
+                  type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  style={{ padding: '0.75rem 1rem', color: 'var(--color-primary-dark)' }}
+                  style={{ padding: '0.55rem 0.75rem', color: '#0D2818', border: 'none', background: 'none', cursor: 'pointer' }}
                 >
-                  <Minus size={16} />
+                  <Minus size={14} />
                 </button>
-                <span style={{ fontSize: '1rem', fontWeight: 600, minWidth: '32px', textAlign: 'center' }}>
+                <span style={{ fontSize: '0.875rem', fontWeight: 800, minWidth: '24px', textAlign: 'center' }}>
                   {quantity}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  style={{ padding: '0.75rem 1rem', color: 'var(--color-primary-dark)' }}
+                  style={{ padding: '0.55rem 0.75rem', color: '#0D2818', border: 'none', background: 'none', cursor: 'pointer' }}
                 >
-                  <Plus size={16} />
+                  <Plus size={14} />
                 </button>
               </div>
 
-              {/* Add to Cart Button */}
+              {/* ADD TO CART */}
               <button
+                type="button"
                 onClick={() => addToCart(product, quantity, selectedVariant)}
-                className="btn btn-primary btn-lg"
-                style={{ flex: '1 1 200px', gap: '8px' }}
+                style={{
+                  flex: 1,
+                  backgroundColor: '#15803D',
+                  color: '#FFFFFF',
+                  padding: '0.65rem 1rem',
+                  borderRadius: '6px',
+                  fontSize: '0.85rem',
+                  fontWeight: 800,
+                  border: 'none',
+                  cursor: 'pointer',
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  boxShadow: '0 4px 12px rgba(21, 128, 61, 0.3)',
+                  transition: 'all 150ms ease',
+                }}
               >
-                <ShoppingBag size={18} />
-                <span>Add to Botanical Bag • ₹{currentPrice * quantity}</span>
+                ADD TO CART
               </button>
 
-              {/* Wishlist Button */}
+              {/* BUY IT NOW */}
               <button
+                type="button"
+                onClick={handleBuyNow}
+                style={{
+                  flex: 1,
+                  backgroundColor: '#FFFFFF',
+                  color: '#15803D',
+                  padding: '0.65rem 1rem',
+                  borderRadius: '6px',
+                  fontSize: '0.85rem',
+                  fontWeight: 800,
+                  border: '1.5px solid #15803D',
+                  cursor: 'pointer',
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  transition: 'all 150ms ease',
+                }}
+              >
+                BUY IT NOW
+              </button>
+
+              {/* Wishlist */}
+              <button
+                type="button"
                 onClick={() => toggleWishlist(product)}
                 aria-label="Save to Wishlist"
                 style={{
-                  width: '52px',
-                  height: '52px',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--color-border)',
-                  backgroundColor: isWishlisted ? 'var(--color-accent-light)' : 'var(--color-surface)',
-                  color: isWishlisted ? 'var(--color-accent)' : 'var(--color-primary-dark)',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '6px',
+                  border: '1px solid #CBD5E1',
+                  backgroundColor: isWishlisted ? '#F8ECE7' : '#FFFFFF',
+                  color: isWishlisted ? '#C86D51' : '#0D2818',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  transition: 'all var(--transition-fast)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
                 }}
               >
-                <Heart size={20} fill={isWishlisted ? 'var(--color-accent)' : 'none'} />
+                <Heart size={18} fill={isWishlisted ? '#C86D51' : 'none'} />
               </button>
-
-              {/* Share */}
-              <button
-                onClick={handleShare}
-                aria-label="Share product"
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  borderRadius: 'var(--radius-sm)',
-                  border: '1px solid var(--color-border)',
-                  backgroundColor: 'var(--color-surface)',
-                  color: 'var(--color-text-muted)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Share2 size={18} />
-              </button>
-
             </div>
 
-            {/* Value Guarantees Banner */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.8125rem', color: 'var(--color-text-secondary)', paddingTop: '0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Truck size={16} color="var(--color-primary)" />
-                <span>Complimentary White-Glove Nursery Delivery on orders over ₹999</span>
+            {/* Live Nursery Offer Banner */}
+            <div
+              style={{
+                background: 'linear-gradient(90deg, #0D2818 0%, #15803D 100%)',
+                color: '#FFFFFF',
+                borderRadius: '8px',
+                padding: '0.75rem 1rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                fontSize: '0.8rem',
+              }}
+            >
+              <div>
+                <strong style={{ display: 'block', color: '#F4A261' }}>🌿 Special Nursery Offer</strong>
+                <span style={{ fontSize: '0.725rem', opacity: 0.9 }}>Get instant ₹500 OFF when your cart reaches ₹2,500</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <RotateCcw size={16} color="var(--color-primary)" />
-                <span>14-Day Transit Health Guarantee with 100% complimentary replacement</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Stethoscope size={16} color="var(--color-accent)" />
-                <span>Free Plant Doctor AI diagnosis & lifetime horticultural concierge support</span>
-              </div>
+              <span style={{ backgroundColor: '#F4A261', color: '#0D2818', padding: '2px 8px', borderRadius: '4px', fontSize: '0.675rem', fontWeight: 800 }}>
+                ₹500 OFF
+              </span>
             </div>
 
           </div>
         </div>
 
-        {/* Detailed Tabs (Description, Care Guide, Specs, Shipping) */}
-        <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)', padding: 'clamp(1.5rem, 4vw, 3rem)', marginBottom: '5rem' }}>
-          
-          {/* Tab Navigation */}
-          <div style={{ display: 'flex', gap: '1.5rem', borderBottom: '1px solid var(--color-border-light)', paddingBottom: '1rem', overflowX: 'auto', marginBottom: '2rem' }}>
-            {[
-              { id: 'description', label: 'Botanical Narrative & Provenance' },
-              { id: 'care', label: 'Horticultural Care Guide' },
-              { id: 'specs', label: 'Specifications & Planter Fit' },
-              { id: 'shipping', label: 'White-Glove Delivery Guarantee' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                style={{
-                  fontSize: '0.95rem',
-                  fontWeight: activeTab === tab.id ? 600 : 400,
-                  color: activeTab === tab.id ? 'var(--color-primary)' : 'var(--color-text-muted)',
-                  paddingBottom: '0.5rem',
-                  borderBottom: activeTab === tab.id ? '2px solid var(--color-primary)' : '2px solid transparent',
-                  whiteSpace: 'nowrap',
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
+        {/* 3. EDITORIAL "ABOUT THE PRODUCT" & STEP-BY-STEP CARE SECTION (Replica of User Screenshot) */}
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderRadius: '24px',
+            border: '1px solid #EFECE5',
+            padding: 'clamp(1.5rem, 4vw, 3.5rem)',
+            marginBottom: '4.5rem',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
+          }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gap: 'clamp(2rem, 4vw, 3.5rem)',
+              alignItems: 'center',
+              marginBottom: '3rem',
+            }}
+          >
+            {/* Left Image Column */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                aspectRatio: '4 / 4.2',
+                borderRadius: '20px',
+                overflow: 'hidden',
+                border: '1px solid #EAE6DF',
+                boxShadow: '0 12px 32px rgba(13, 40, 24, 0.08)',
+              }}
+            >
+              <Image
+                src={images[1] || images[0]}
+                alt={`About ${product.name}`}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
+
+            {/* Right Narrative & Care Steps Column */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              
+              {/* About Section */}
+              <div>
+                <h2
+                  style={{
+                    fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif",
+                    fontSize: '1.65rem',
+                    color: '#0D2818',
+                    fontWeight: 800,
+                    marginBottom: '0.75rem',
+                  }}
+                >
+                  About The Product
+                </h2>
+                <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.7, margin: '0 0 1rem 0' }}>
+                  {product.description ||
+                    `${product.name} is a majestic botanical specimen nurtured under expert horticultural supervision. Designed to bring vibrant foliage and natural air purification to modern architectural interiors.`}
+                </p>
+                <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.7, margin: 0 }}>
+                  Every plant from Grow Naturals undergoes rigorous acclimatization before packaging, ensuring seamless transition to your living sanctuary.
+                </p>
+              </div>
+
+              {/* How to Care Step-by-Step Guide */}
+              <div>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-serif), 'Playfair Display', Georgia, serif",
+                    fontSize: '1.35rem',
+                    color: '#0D2818',
+                    fontWeight: 800,
+                    marginBottom: '1rem',
+                  }}
+                >
+                  How to care for {product.name}?
+                </h3>
+
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <li style={{ display: 'flex', gap: '10px', fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
+                    <span style={{ color: '#15803D', fontWeight: 800, fontSize: '1.1rem' }}>•</span>
+                    <div>
+                      <strong style={{ color: '#0D2818' }}>Set Up the Pot:</strong> Fill your nursery pot with well-drained organic potting mix. Grow Naturals Aroid Substrate blend works exceptionally well here.
+                    </div>
+                  </li>
+
+                  <li style={{ display: 'flex', gap: '10px', fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
+                    <span style={{ color: '#15803D', fontWeight: 800, fontSize: '1.1rem' }}>•</span>
+                    <div>
+                      <strong style={{ color: '#0D2818' }}>Positioning & Lighting:</strong> Place in bright indirect sunlight. Rotate the pot 90 degrees every month to ensure balanced canopy symmetry.
+                    </div>
+                  </li>
+
+                  <li style={{ display: 'flex', gap: '10px', fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
+                    <span style={{ color: '#15803D', fontWeight: 800, fontSize: '1.1rem' }}>•</span>
+                    <div>
+                      <strong style={{ color: '#0D2818' }}>Hydration & Moisten:</strong> Water gently when top 2 inches of potting medium feel dry to the touch. Avoid overwatering or standing stagnant water.
+                    </div>
+                  </li>
+
+                  <li style={{ display: 'flex', gap: '10px', fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>
+                    <span style={{ color: '#15803D', fontWeight: 800, fontSize: '1.1rem' }}>•</span>
+                    <div>
+                      <strong style={{ color: '#0D2818' }}>Sunlight & Ongoing Care:</strong> Maintain consistent warmth and humidity. Wipe foliage periodically with a soft damp cloth to maximize natural leaf gloss.
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
           </div>
 
-          {/* Tab Content */}
-          {activeTab === 'description' && (
-            <div style={{ maxWidth: '800px' }}>
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: 'var(--color-primary-dark)', marginBottom: '1rem' }}>
-                About {product.name}
-              </h3>
-              <p style={{ fontSize: '1rem', lineHeight: 1.7, color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>
-                {product.description}
-              </p>
-              {product.suitableFor && (
-                <div style={{ padding: '1rem', backgroundColor: 'var(--color-surface-soft)', borderRadius: 'var(--radius-sm)' }}>
-                  <strong style={{ fontSize: '0.875rem', color: 'var(--color-primary-dark)' }}>Ideal Architectural Sanctuary Placement:</strong>
-                  <span style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginLeft: '6px' }}>{product.suitableFor}</span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'care' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
-              <div style={{ padding: '1.25rem', backgroundColor: 'var(--color-background)', borderRadius: 'var(--radius-sm)' }}>
-                <Sun size={20} color="var(--color-accent-gold)" style={{ marginBottom: '0.5rem' }} />
-                <h4 style={{ fontSize: '1rem', fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>
-                  Sunlight & Orientation
-                </h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                  Thrives best in {product.lightRequirement || 'Bright Indirect'} light. Rotate 90 degrees every month to ensure balanced canopy symmetry.
-                </p>
+          {/* 30-Day Guaranteed Replacement Banner */}
+          <div
+            style={{
+              backgroundColor: '#ECFDF5',
+              border: '1.5px solid #A7F3D0',
+              borderRadius: '20px',
+              padding: '1.25rem 2rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.25rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+              <div
+                style={{
+                  width: '46px',
+                  height: '46px',
+                  borderRadius: '50%',
+                  backgroundColor: '#15803D',
+                  color: '#FFFFFF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  boxShadow: '0 4px 12px rgba(21, 128, 61, 0.3)',
+                }}
+              >
+                <ShieldCheck size={26} />
               </div>
 
-              <div style={{ padding: '1.25rem', backgroundColor: 'var(--color-background)', borderRadius: 'var(--radius-sm)' }}>
-                <Droplets size={20} color="var(--color-primary-light)" style={{ marginBottom: '0.5rem' }} />
-                <h4 style={{ fontSize: '1rem', fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>
-                  Hydration & Humidity
+              <div>
+                <h4 style={{ fontSize: '1.1rem', color: '#064E3B', margin: 0, fontWeight: 900, fontFamily: "var(--font-serif), 'Playfair Display', serif" }}>
+                  30 Days Guaranteed Replacement of Damaged Specimen
                 </h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                  Hydrate on a {product.wateringNeed || 'Weekly'} basis. Check the top two inches of potting medium with your finger before applying water.
-                </p>
-              </div>
-
-              <div style={{ padding: '1.25rem', backgroundColor: 'var(--color-background)', borderRadius: 'var(--radius-sm)' }}>
-                <Sparkles size={20} color="var(--color-accent)" style={{ marginBottom: '0.5rem' }} />
-                <h4 style={{ fontSize: '1rem', fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)', marginBottom: '0.4rem' }}>
-                  Organic Nutrition
-                </h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                  Supplement with cold marine kelp bio-tonic once every 3-4 weeks during active growth for vibrant foliage gloss.
+                <p style={{ fontSize: '0.825rem', color: '#047857', margin: '0.2rem 0 0 0', fontWeight: 500 }}>
+                  If your plant arrives stressed or damaged during transit, receive 100% complimentary nursery replacement.
                 </p>
               </div>
             </div>
-          )}
 
-          {activeTab === 'specs' && (
-            <div style={{ maxWidth: '640px' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
-                <tbody>
-                  <tr style={{ borderBottom: '1px solid var(--color-border-light)' }}>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-text-muted)', width: '40%' }}>Plant Height / Size</td>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-primary-dark)', fontWeight: 600 }}>{product.plantSize || 'Medium (14-18 inch)'}</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid var(--color-border-light)' }}>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-text-muted)' }}>Porous / Planter Material</td>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-primary-dark)', fontWeight: 600 }}>{product.potMaterial || 'Ceramic / Terracotta compatible'}</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid var(--color-border-light)' }}>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-text-muted)' }}>Pet Safety Status</td>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-primary-dark)', fontWeight: 600 }}>{product.petFriendly ? 'Pet Safe & Non-Toxic' : 'Non Pet-Friendly (Elevate on stands)'}</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid var(--color-border-light)' }}>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-text-muted)' }}>Potting Medium</td>
-                    <td style={{ padding: '0.75rem 0', color: 'var(--color-primary-dark)', fontWeight: 600 }}>Organic Aroid Blend (Pine Bark, Perlite, Worm Castings)</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          {activeTab === 'shipping' && (
-            <div style={{ maxWidth: '800px', fontSize: '0.925rem', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
-              <p>
-                Every botanical specimen from Grow Naturals undergoes a 48-hour conditioning and hydration process before dispatch. Plants are secured in custom shock-absorbing ventilated wooden crates to prevent soil displacement and leaf bruising during transit.
-              </p>
-              <p>
-                <strong>14-Day Guarantee:</strong> If your plant experiences stress during transit, simply snap a photo and submit it to our Plant Doctor or WhatsApp concierge for a 100% complimentary replacement.
-              </p>
-            </div>
-          )}
-
+            <span
+              style={{
+                backgroundColor: '#15803D',
+                color: '#FFFFFF',
+                padding: '0.5rem 1.25rem',
+                borderRadius: '999px',
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+              }}
+            >
+              100% COVERED
+            </span>
+          </div>
         </div>
 
-        {/* Related Botanicals Section */}
+        {/* 4. HARMONIOUS PAIRINGS */}
         {relatedProducts.length > 0 && (
           <div>
-            <div style={{ marginBottom: '2rem' }}>
-              <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-accent)', fontWeight: 600 }}>
-                Harmonious Pairings
-              </span>
-              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--font-size-h2)', color: 'var(--color-primary-dark)', marginTop: '0.25rem' }}>
-                You May Also Admire
-              </h2>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.75rem' }}>
+            <h2 style={{ fontFamily: "var(--font-serif), 'Playfair Display', serif", fontSize: '1.5rem', color: '#0D2818', marginBottom: '1.25rem', fontWeight: 800 }}>
+              You May Also Admire
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '1.5rem' }}>
               {relatedProducts.map((rel) => (
                 <ProductCard key={rel.id} product={rel} />
               ))}

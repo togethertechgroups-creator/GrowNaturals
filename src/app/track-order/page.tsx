@@ -83,7 +83,7 @@ function TrackOrderContent() {
             marginBottom: '2.5rem',
           }}
         >
-          <form onSubmit={handleTrack} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr)) 140px', gap: '1rem', alignItems: 'flex-end' }}>
+          <form onSubmit={handleTrack} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem', alignItems: 'flex-end' }}>
             <div>
               <label className="form-label">Order Number *</label>
               <input
@@ -108,7 +108,7 @@ function TrackOrderContent() {
               />
             </div>
 
-            <button type="submit" disabled={isLoading} className="btn btn-primary" style={{ height: '48px', gap: '6px' }}>
+            <button type="submit" disabled={isLoading} className="btn btn-primary btn-full" style={{ height: '48px', gap: '6px' }}>
               {isLoading ? 'Locating...' : 'Track Order'}
             </button>
           </form>

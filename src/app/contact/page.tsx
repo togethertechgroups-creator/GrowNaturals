@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/context/ToastContext';
+import { PageHero } from '@/components/ui/PageHero';
+import spaceLivingRoomImg from '@/assets/spaces/living_room.png';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -42,24 +44,53 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ backgroundColor: 'var(--color-background)', minHeight: '90vh', padding: 'clamp(2.5rem, 5vw, 5rem) 0' }}>
-      <div className="container">
-        
-        {/* Page Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-accent)', fontWeight: 600 }}>
-            Concierge & Support
-          </span>
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--font-size-h1)', color: 'var(--color-primary-dark)', marginTop: '0.25rem', marginBottom: '0.75rem' }}>
-            Connect with Grow Naturals
-          </h1>
-          <p style={{ fontSize: '1.05rem', color: 'var(--color-text-secondary)', maxWidth: '620px', margin: '0 auto' }}>
-            Whether inquiring about architectural landscaping, rare orchid availability, or botanical care, our team is at your service.
-          </p>
+    <div style={{ backgroundColor: 'var(--color-background)', minHeight: '90vh' }}>
+      {/* Contact Custom Nursery Studio Hero Banner */}
+      <PageHero
+        badge="BOTANICAL CONCIERGE & SUPPORT"
+        badgeIcon={<MessageCircle size={14} color="#E76F51" />}
+        title="Connect with"
+        titleHighlight="Grow Naturals"
+        subtitle="Whether inquiring about architectural landscaping, rare orchid availability, or botanical care, our team is at your service."
+        bgImage="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=80"
+        bgColor="#2D140F"
+        accentColor="#E76F51"
+        gradientOverlay="linear-gradient(135deg, rgba(45, 20, 15, 0.94) 0%, rgba(30, 50, 40, 0.88) 55%, rgba(15, 30, 20, 0.92) 100%)"
+        stats={[
+          { val: '24 Hours', label: 'Response Guarantee' },
+          { val: '7 Days', label: 'Concierge Support' },
+          { val: 'Live', label: 'Nursery Visits' },
+        ]}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <Link
+            href="https://wa.me/919876543210?text=Hi%20Grow%20Naturals,%20I%20would%20like%20to%20speak%20with%20your%20concierge."
+            target="_blank"
+            style={{
+              borderRadius: '999px',
+              padding: '0.65rem 1.6rem',
+              backgroundColor: '#E76F51',
+              color: '#FFFFFF',
+              border: 'none',
+              boxShadow: '0 8px 24px rgba(231, 111, 81, 0.45)',
+              fontSize: '0.85rem',
+              fontWeight: 800,
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <MessageCircle size={15} />
+            <span>Open WhatsApp Concierge</span>
+          </Link>
         </div>
+      </PageHero>
+
+      <div className="container" style={{ padding: 'clamp(2rem, 4vw, 4rem) 0' }}>
 
         {/* 2-Column Contact Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'flex-start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '3rem', alignItems: 'flex-start' }}>
           
           {/* Left Column: Form */}
           <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)', padding: 'clamp(1.75rem, 4vw, 2.5rem)', boxShadow: 'var(--shadow-card)' }}>
@@ -91,7 +122,7 @@ export default function ContactPage() {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                   <div>
                     <label className="form-label">Email Address *</label>
                     <input
@@ -190,8 +221,8 @@ export default function ContactPage() {
                 <MapPin size={18} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
                   <strong>Grow Naturals Mother Nursery & Sanctuary</strong><br />
-                  Green Valley Boulevard, Sector 14, Whitefield<br />
-                  Bengaluru, Karnataka 560066, India
+                  19/7, 80 FEET ROAD, Anna Salai, KK Nagar<br />
+                  Tamil Nadu 625020, India
                 </div>
               </div>
 

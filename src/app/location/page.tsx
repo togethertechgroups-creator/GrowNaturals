@@ -25,12 +25,12 @@ export default function LocationPage() {
         </div>
 
         {/* 2-Column Location Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'flex-start', marginBottom: '4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '3rem', alignItems: 'flex-start', marginBottom: '4rem' }}>
           
           {/* Left Column: Location Details */}
           <div style={{ backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-border)', padding: 'clamp(1.75rem, 4vw, 2.5rem)', boxShadow: 'var(--shadow-card)' }}>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--color-primary-dark)', marginBottom: '1.25rem' }}>
-              Bengaluru Flagship Nursery
+              Grow Naturals Flagship Sanctuary
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', fontSize: '0.925rem', color: 'var(--color-text-secondary)' }}>
@@ -39,8 +39,8 @@ export default function LocationPage() {
                 <div>
                   <strong>Address:</strong><br />
                   Grow Naturals Mother Nursery & Sanctuary<br />
-                  Plot 14, Green Valley Boulevard, Whitefield<br />
-                  Bengaluru, Karnataka 560066
+                  19/7, 80 FEET ROAD, Anna Salai, KK Nagar<br />
+                  Tamil Nadu 625020, India
                 </div>
               </div>
 
@@ -57,7 +57,7 @@ export default function LocationPage() {
                 <Phone size={20} color="var(--color-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
                   <strong>Studio Desk:</strong><br />
-                  +91 98765 43210 / +91 80 4567 8900
+                  +91 98765 43210 / +91 452 4567 890
                 </div>
               </div>
 
@@ -72,7 +72,7 @@ export default function LocationPage() {
 
             <div style={{ marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <a
-                href="https://maps.google.com/?q=Whitefield+Bengaluru"
+                href="https://www.google.com/maps/place/Grow+Naturals/@9.9291056,78.1433851,17z/data=!3m1!4b1!4m6!3m5!1s0x3b00c536dc0bf44b:0x1ebdc90f7ce485e1!8m2!3d9.9291056!4d78.1433851!16s%2Fg%2F11tt89qnh2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary btn-sm"
@@ -101,7 +101,7 @@ export default function LocationPage() {
           >
             <iframe
               title="Grow Naturals Nursery Location Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62208.6835151522!2d77.70014022067755!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae114757134df3%3A0x7d60ff3f69b827e!2sWhitefield%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.988188151!2d78.1433851!3d9.9291056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c536dc0bf44b%3A0x1ebdc90f7ce485e1!2sGrow%20Naturals!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"
               height="100%"
               style={{ border: 0 }}

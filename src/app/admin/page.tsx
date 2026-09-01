@@ -100,7 +100,7 @@ export default function AdminComingSoonPage() {
         </p>
 
         {/* Teaser of Planned ERP Modules */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', textAlign: 'left', marginBottom: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.25rem', textAlign: 'left', marginBottom: '2.5rem' }}>
           {upcomingModules.map((mod, idx) => {
             const Icon = mod.icon;
             return (

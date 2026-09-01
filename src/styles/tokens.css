@@ -108,9 +108,9 @@
   --space-4xl: 6rem;     /* 96px */
 
   /* Container Widths */
-  --container-max: 1320px;
-  --container-narrow: 960px;
-  --container-padding: clamp(1rem, 3vw, 2.5rem);
+  --container-max: 1560px;
+  --container-narrow: 1080px;
+  --container-padding: clamp(1rem, 2vw, 2rem);
 
   /* ==========================================================================
      BORDER RADIUS

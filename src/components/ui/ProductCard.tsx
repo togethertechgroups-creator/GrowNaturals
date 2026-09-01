@@ -7,6 +7,7 @@ import { Heart, Sun, Droplets, Shield, Plus, ArrowUpRight, Star } from 'lucide-r
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
+import { SmoothImage } from '@/components/ui/SmoothImage';
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +22,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
+
+  const [imgError, setImgError] = React.useState(false);
 
   let images: string[] = [];
   try {
@@ -66,7 +69,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         }}
       >
         {/* Product Image Link */}
-        {disableRouting ? (
+        {imgError ? (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(135deg, #1B4332 0%, #2D6A4F 60%, #0D2818 100%)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#EAF4EE',
+              padding: '1rem',
+              textAlign: 'center',
+            }}
+          >
+            <span style={{ fontSize: '2.5rem', marginBottom: '0.4rem' }}>🌱</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.02em', lineHeight: 1.25 }}>
+              {product.name}
+            </span>
+          </div>
+        ) : disableRouting ? (
           <div
             style={{
               position: 'absolute',
@@ -77,7 +100,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               cursor: 'default',
             }}
           >
-            <Image
+            <SmoothImage
               src={primaryImage}
               alt={product.name}
               fill
@@ -85,14 +108,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               style={{
                 objectFit: 'cover',
-                transition: 'transform 500ms ease',
               }}
               className="product-card-img group-hover:scale-105"
             />
           </div>
         ) : (
           <Link href={`/products/${product.slug}`} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, cursor: 'pointer' }}>
-            <Image
+            <SmoothImage
               src={primaryImage}
               alt={product.name}
               fill
@@ -100,7 +122,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               style={{
                 objectFit: 'cover',
-                transition: 'transform 500ms ease',
               }}
               className="product-card-img group-hover:scale-105"
             />

@@ -1,4 +1,17 @@
-/* Mitshuka — Local OTF Font */
+@keyframes animatedProgressShimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+.animated-progress-bar {
+  background: linear-gradient(90deg, #F4A261 0%, #34D399 50%, #22C55E 100%);
+  background-size: 200px 100%;
+  animation: animatedProgressShimmer 2s infinite linear;
+}
 @font-face {
   font-family: 'Mitshuka';
   src: url('/fonts/Mitshuka_PERSONAL_USE_ONLY.otf') format('opentype');
@@ -12,6 +25,24 @@
   font-family: 'Nature';
   src: url('/fonts/Nature.ttf') format('truetype');
   font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* GooperDeck-semibold — Custom Font */
+@font-face {
+  font-family: 'GooperDeck-semibold';
+  src: url('/fonts/GooperDeck7-SemiBold-Trial.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* GooperDeck7-SemiBold-Trial — Custom Font */
+@font-face {
+  font-family: 'GooperDeck7-SemiBold-Trial';
+  src: url('/fonts/GooperDeck7-SemiBold-Trial.otf') format('opentype');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -126,9 +157,9 @@
   --space-4xl: 6rem;
 
   /* Container Widths */
-  --container-max: 1320px;
-  --container-narrow: 960px;
-  --container-padding: clamp(1.25rem, 3.5vw, 2.75rem);
+  --container-max: 1560px;
+  --container-narrow: 1080px;
+  --container-padding: clamp(1rem, 2vw, 2rem);
 
   /* Border Radius */
   --radius-xs: 4px;
@@ -169,15 +200,15 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scrollbar-width: thin;
   scrollbar-color: var(--color-accent) rgba(0, 0, 0, 0.2);
 }
 
-/* Lenis Smooth Scroll Utilities */
+/* Lenis Smooth Scroll Engine Utilities */
 html.lenis, html.lenis body {
   height: auto;
+  scroll-behavior: auto !important;
 }
 
 .lenis.lenis-smooth {
@@ -194,6 +225,78 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+/* ==========================================================================
+   SCROLL ANIMATIONS & SMOOTH LOADING REVEALS
+   ========================================================================== */
+@keyframes scrollFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scrollScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollBlurIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmerLoading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(27, 67, 50, 0.04) 25%,
+    rgba(27, 67, 50, 0.09) 37%,
+    rgba(27, 67, 50, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmerLoading 1.8s ease-in-out infinite;
+}
+
+.will-change-transform {
+  will-change: transform, opacity;
+  transform: translateZ(0);
 }
 
 /* Micro-Animation Smooth Scaling & Transition Helpers */
@@ -259,6 +362,25 @@ html.lenis, html.lenis body {
   background-color: var(--color-accent-gold);
 }
 
+/* Universal scrollbar hiding for categories, plant size selectors, tabs & horizontal containers */
+.categories-scroll-container,
+.beginner-scroll-container,
+.no-scrollbar,
+.no-scrollbar * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.categories-scroll-container::-webkit-scrollbar,
+.beginner-scroll-container::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html,
 body {
   font-family: var(--font-sans);
   font-size: var(--font-size-body);
@@ -792,7 +914,7 @@ button {
 }
 
 /* ==========================================================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE MEDIA QUERIES & MOBILE UTILITIES
    ========================================================================== */
 
 @media (max-width: 1024px) {
@@ -832,6 +954,48 @@ button {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --container-padding: 1rem;
+    --font-size-display: clamp(2rem, 8vw, 3rem);
+    --font-size-h1: clamp(1.75rem, 6vw, 2.4rem);
+    --font-size-h2: clamp(1.4rem, 4.5vw, 1.85rem);
+    --font-size-h3: clamp(1.15rem, 3.5vw, 1.4rem);
+  }
+
+  /* Section Bounds & Strict Overflow Prevention */
+  section,
+  .section,
+  main {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .container,
+  .container-narrow {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: var(--container-padding) !important;
+    padding-right: var(--container-padding) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fixed responsive media containment */
+  img,
+  video,
+  iframe,
+  canvas,
+  svg {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile section vertical padding */
+  .section {
+    padding-top: clamp(2rem, 5vw, 3.5rem) !important;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem) !important;
+  }
+
   .quick-add-overlay {
     opacity: 1 !important;
     transform: translateY(0) !important;
@@ -841,4 +1005,36 @@ button {
     border-bottom: 1px solid var(--color-border-light);
     padding-bottom: 1.25rem !important;
   }
+  .mobile-hide-chevron {
+    display: none !important;
+  }
+  .mobile-full-width {
+    width: 100% !important;
+  }
+  .mobile-stack {
+    flex-direction: column !important;
+  }
 }
+
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 0.75rem;
+  }
+
+  html,
+  body {
+    font-size: 15px;
+    overflow-x: hidden !important;
+  }
+
+  .btn {
+    padding: 0.8rem 1.25rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .btn-lg {
+    padding: 0.95rem 1.5rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -42,12 +42,14 @@ export const Header: React.FC = () => {
   const { showToast } = useToast();
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
 
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
-  const [navTimer, setNavTimer] = useState<NodeJS.Timeout | null>(null);
+  const navTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Typewriter placeholder animation for Search bar
   const [placeholderText, setPlaceholderText] = useState('');
@@ -92,28 +94,46 @@ export const Header: React.FC = () => {
   }, [placeholderText, isDeletingPlaceholder, placeholderIndex]);
 
   const handleMouseEnterNav = (label: string) => {
-    if (navTimer) clearTimeout(navTimer);
+    if (navTimerRef.current) {
+      clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
     setHoveredNav(label);
   };
 
   const handleMouseLeaveNav = () => {
-    const timer = setTimeout(() => {
+    if (navTimerRef.current) {
+      clearTimeout(navTimerRef.current);
+    }
+    navTimerRef.current = setTimeout(() => {
       setHoveredNav(null);
-    }, 180);
-    setNavTimer(timer);
+    }, 280);
   };
 
   useEffect(() => {
-    let ticking = false;
+    lastScrollY.current = typeof window !== 'undefined' ? window.scrollY : 0;
+
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 15);
-          ticking = false;
-        });
-        ticking = true;
+      const currentScrollY = window.scrollY;
+      const scrollDifference = currentScrollY - lastScrollY.current;
+
+      setIsScrolled(currentScrollY > 20);
+
+      // Hide header when scrolling DOWN past 60px; reveal when scrolling UP
+      if (currentScrollY <= 60) {
+        setIsVisible(true);
+      } else if (scrollDifference > 6) {
+        // Scrolling DOWN -> vanish
+        setIsVisible(false);
+        setHoveredNav(null);
+      } else if (scrollDifference < -6) {
+        // Scrolling UP -> show
+        setIsVisible(true);
       }
+
+      lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -126,100 +146,222 @@ export const Header: React.FC = () => {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchQuery('');
+      setMobileMenuOpen(false);
+    }
+  };
+
+  const subcategoryFilterMap: Record<string, { type: string; value: string }> = {
+    'Indoor Luxury Foliage': { type: 'special', value: 'Indoor Plants' },
+    'Exotic Flowering Plants': { type: 'flower', value: 'Exotic Blooms' },
+    'Architectural Specimen Trees': { type: 'special', value: 'Specimen Trees' },
+    'Air-Purifying Botanicals': { type: 'special', value: 'Air Purifying' },
+    'Low-Maintenance Succulents': { type: 'special', value: 'Low Maintenance' },
+    'Rare Variegated Collector': { type: 'special', value: 'Indoor Plants' },
+    'Pet-Safe Non-Toxic Plants': { type: 'special', value: 'Air Purifying' },
+    'Bonsai & Mini Forests': { type: 'special', value: 'Specimen Trees' },
+    'Terrarium & Glass Flora': { type: 'special', value: 'Low Maintenance' },
+    'Curated Plant Bundles': { type: 'special', value: 'Popular' },
+    'New Nursery Arrivals': { type: 'special', value: 'Popular' },
+    'Shop by Room Light': { type: 'special', value: 'Indoor Plants' },
+    'Care Level Selector': { type: 'special', value: 'Low Maintenance' },
+  };
+
+  const navCategorySlugMap: Record<string, string> = {
+    'all-plants': 'all',
+    'flowers': 'flowers',
+    'pots': 'pots',
+    'seeds': 'seeds',
+    'care': 'care',
+    'gifting': 'all',
+    'landscaping': 'services',
+    'plant-doctor': 'services',
+  };
+
+  const handleCategoryNavClick = (
+    e: React.MouseEvent,
+    navId: string,
+    subName?: string
+  ) => {
+    e.preventDefault();
+    setHoveredNav(null);
+    setMobileMenuOpen(false);
+
+    if (navId === 'plant-doctor') {
+      router.push('/plant-doctor');
+      return;
+    }
+
+    if (navId === 'quiz') {
+      router.push('/quiz');
+      return;
+    }
+
+    if (navId === 'services' || navId === 'landscaping') {
+      router.push('/services');
+      return;
+    }
+
+    const categorySlug = navCategorySlugMap[navId] || 'all';
+
+    if (categorySlug && categorySlug !== 'all') {
+      router.push(`/products?category=${categorySlug}`);
+    } else {
+      router.push('/products');
+    }
   };
 
   const handlePreviewClick = (e: React.MouseEvent, featureName?: string) => {
-    e.preventDefault();
-    if (featureName) {
-      showToast(`${featureName} is locked in preview mode.`, 'info');
-    }
+    // Live mode enabled for all features
   };
 
   const navCategories = [
     {
       id: 'all-plants',
       label: 'ALL PLANTS',
-      href: '#',
-      icon: Box,
-      subcategories: [
-        { name: 'Indoor Luxury Plants', href: '#', description: 'Monstera, Fiddle Leaf Fig & Foliage', badge: 'Popular' },
-        { name: 'Exotic Flowering Plants', href: '#', description: 'Orchids, Jasmine & Anthuriums', badge: 'Exotic' },
-        { name: 'Architectural Specimen Trees', href: '#', description: 'Mature Date Palms & Olive Trees' },
-        { name: 'Air-Purifying Botanicals', href: '#', description: 'Peace Lilies, Areca Palm & Ferns' },
-        { name: 'Low-Maintenance Succulents', href: '#', description: 'ZZ Plants, Sansevieria & Jade' },
+      col1Title: 'Categories & Specimens',
+      col1Items: [
+        { name: 'Indoor Luxury Foliage', href: '/products?category=indoor', badge: 'POPULAR' },
+        { name: 'Exotic Flowering Plants', href: '/products?category=flowers' },
+        { name: 'Architectural Specimen Trees', href: '/products?category=outdoor' },
+        { name: 'Air-Purifying Botanicals', href: '/products?category=indoor' },
+        { name: 'Low-Maintenance Succulents', href: '/products?category=indoor' },
+        { name: 'Rare Variegated Collector', href: '/products?category=indoor', badge: 'RARE' },
+        { name: 'Pet-Safe Non-Toxic Plants', href: '/products?category=indoor' },
+        { name: 'Bonsai & Mini Forests', href: '/products?category=outdoor' },
       ],
+      col2Title: 'Shop By Living Space',
+      col2Items: [
+        { name: 'Living Room Statements', href: '/products?category=indoor' },
+        { name: 'Bedroom Air Purifiers', href: '/products?category=indoor' },
+        { name: 'Low-Light Office Desk', href: '/products?category=indoor' },
+        { name: 'Balcony Sun Seekers', href: '/products?category=outdoor' },
+        { name: '3D Room Size Visualizer', href: '/#plant-size-section', badge: 'INTERACTIVE' },
+        { name: 'AI Leaf Health Doctor', href: '/plant-doctor', badge: 'FREE AI' },
+      ],
+      promo: {
+        tag: 'SPECIMEN OF THE MONTH',
+        title: 'Monstera Deliciosa Variegata',
+        desc: 'Rare white marbled foliage in porous terracotta urn.',
+        price: '₹1,299',
+        oldPrice: '₹1,699',
+        image: 'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=400&q=80',
+        href: '/products?category=indoor',
+      },
     },
     {
       id: 'flowers',
       label: 'FLOWERS & FLORA',
-      href: '#',
-      icon: Flower2,
-      subcategories: [
-        { name: 'Phalaenopsis Orchids', href: '#', description: 'Royal Cascades & Orchidarium Blooms', badge: 'Flagship' },
-        { name: 'Fragrant Jasmines', href: '#', description: 'Night-blooming Mogra & Sambac' },
-        { name: 'Anthuriums & Bloomers', href: '#', description: 'Ruby Flamingo spathes & indoor blossoms' },
-        { name: 'Luxury Cut Floral Stems', href: '#', description: 'Curated artisanal dining arrangements' },
+      col1Title: 'Exotic Floral Collections',
+      col1Items: [
+        { name: 'Phalaenopsis Orchids', href: '/products?category=flowers', badge: 'BESTSELLER' },
+        { name: 'Fragrant Night Jasmines', href: '/products?category=flowers' },
+        { name: 'Anthuriums & Spathes', href: '/products/scarlet-flamingo-anthurium' },
+        { name: 'Bougainvillea & Climbers', href: '/products?category=flowers' },
+        { name: 'Artisanal Cut Stems', href: '/products/blush-serenity-floral-bouquet' },
+        { name: 'Orchidarium Masterpieces', href: '/products?category=flowers' },
       ],
+      col2Title: 'Floral Curations',
+      col2Items: [
+        { name: 'Blush Serenity Bouquet 3D', href: '/products/blush-serenity-floral-bouquet', badge: '3D PREVIEW' },
+        { name: 'Scarlet Flamingo Anthurium 3D', href: '/products/scarlet-flamingo-anthurium', badge: '3D PREVIEW' },
+        { name: 'Luxury Gifting Hampers', href: '/contact' },
+        { name: 'Corporate Event Florals', href: '/services' },
+      ],
+      promo: {
+        tag: 'BOTANICAL MASTERPIECE',
+        title: 'Blush Serenity Floral Bouquet',
+        desc: 'Curated arrangement of exotic orchids and garden roses.',
+        price: '₹1,499',
+        oldPrice: '₹1,999',
+        image: 'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=400&q=80',
+        href: '/products/blush-serenity-floral-bouquet',
+      },
     },
     {
       id: 'pots',
       label: 'POTS & PLANTERS',
-      href: '#',
-      icon: Box,
-      subcategories: [
-        { name: 'Hand-Thrown Terracotta', href: '#', description: 'Artisanal porous clay urns', badge: 'Artisanal' },
-        { name: 'Fiberstone Monoliths', href: '#', description: 'Matte Obsidian & Cement planters' },
-        { name: 'Glazed Ceramic Vessels', href: '#', description: 'Deep Emerald & Pearl stoneware' },
-        { name: 'Smart Self-Watering Pots', href: '#', description: 'Hydro reservoirs with water meters' },
+      col1Title: 'Handcrafted Pottery',
+      col1Items: [
+        { name: 'Hand-Thrown Terracotta Urns', href: '/products?category=pots', badge: 'POPULAR' },
+        { name: 'Fiberstone Monoliths', href: '/products?category=pots' },
+        { name: 'Glazed Ceramic Stoneware', href: '/products?category=pots' },
+        { name: 'Smart Self-Watering Pots', href: '/products?category=pots' },
+        { name: 'Hanging Metal Cradles', href: '/products?category=pots' },
+        { name: 'Teakwood & Marble Stands', href: '/products?category=pots' },
       ],
+      col2Title: 'Finishes & Materials',
+      col2Items: [
+        { name: 'Porous Tuscan Clay', href: '/products?category=pots' },
+        { name: 'Matte Obsidian Black', href: '/products?category=pots' },
+        { name: 'Sage Green Glazed Ceramica', href: '/products?category=pots' },
+        { name: 'Brass & Gold Rimmed Pots', href: '/products?category=pots' },
+      ],
+      promo: {
+        tag: 'HANDCRAFTED',
+        title: 'Tuscan Terracotta Urn Set',
+        desc: 'Artisanal porous clay pots designed for optimal root aeration.',
+        price: '₹899',
+        oldPrice: '₹1,199',
+        image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=400&q=80',
+        href: '/products?category=pots',
+      },
+    },
+    {
+      id: 'seeds',
+      label: 'SEEDS & SPROUTS',
+      col1Title: 'Heirloom Organic Seeds',
+      col1Items: [
+        { name: 'Heirloom Flower Seeds', href: '/products?category=seeds' },
+        { name: 'Organic Veggie & Tomato Seeds', href: '/products?category=seeds' },
+        { name: 'Culinary Herb & Spice Seeds', href: '/products?category=seeds' },
+        { name: 'Exotic Microgreen Trays', href: '/products?category=seeds', badge: 'EASY' },
+        { name: 'Aromatic Herbal Tea Seeds', href: '/products?category=seeds' },
+      ],
+      col2Title: 'Germination & Care',
+      col2Items: [
+        { name: 'Bio-Humus Soil Mix', href: '/products?category=care' },
+        { name: 'Organic Plant Food & Fertilizer', href: '/products?category=care' },
+        { name: 'Self-Sowing Seed Pods', href: '/products?category=seeds' },
+      ],
+      promo: {
+        tag: 'HEIRLOOM SEEDS',
+        title: 'Exotic Culinary Herb Kit',
+        desc: '5 organic seed varieties with coco peat discs & terracotta pots.',
+        price: '₹499',
+        oldPrice: '₹699',
+        image: 'https://images.unsplash.com/photo-1592417817098-8f3d6ef23a9b?auto=format&fit=crop&w=400&q=80',
+        href: '/products?category=seeds',
+      },
     },
     {
       id: 'landscaping',
-      label: 'LANDSCAPING',
-      href: '#',
-      icon: TreeDeciduous,
-      subcategories: [
-        { name: '3D CAD Landscape Design', href: '#', description: 'Photorealistic architectural modeling', badge: 'Bespoke' },
-        { name: 'Terrace & Balcony Gardens', href: '#', description: 'Urban rooftop sanctuary setups' },
-        { name: 'Mature Specimen Logistics', href: '#', description: '12ft tree crane transport & planting' },
-        { name: 'Automated Drip Irrigation', href: '#', description: 'Smart Wi-Fi watering systems' },
-      ],
-    },
-    {
-      id: 'services',
       label: 'GARDEN SERVICES',
-      href: '#',
-      icon: Compass,
-      subcategories: [
-        { name: 'Monthly Estate Concierge', href: '#', description: 'Dedicated horticulturist visits', badge: 'Care' },
-        { name: 'Soil pH & Light Audit', href: '#', description: 'Light mapping & fertility analysis' },
-        { name: 'Repotting & Root Aeration', href: '#', description: 'Humus enrichment & root overhaul' },
-        { name: 'Biophilic Corporate Walls', href: '#', description: 'Living green walls & indoor air design' },
+      col1Title: 'Bespoke Estate Services',
+      col1Items: [
+        { name: '3D CAD Landscape Architectural Design', href: '/services', badge: 'WHITE-GLOVE' },
+        { name: 'Terrace & Balcony Sanctuary Setup', href: '/services' },
+        { name: 'Corporate Living Moss Walls', href: '/services' },
+        { name: 'Estate White-Glove Maintenance', href: '/services' },
       ],
-    },
-    {
-      id: 'quiz',
-      label: 'PLANT QUIZ',
-      href: '#',
-      icon: Sparkles,
-      highlight: true,
-      subcategories: [
-        { name: '60-Second Plant Matcher', href: '#', description: 'Matches plants to your exact room light', badge: 'AI Quiz' },
-        { name: 'Pet-Safe Non-Toxic Finder', href: '#', description: 'Non-toxic indoor selections for pets' },
-        { name: 'Low-Light Office Matcher', href: '#', description: 'Resilient botanical picks for low light' },
+      col2Title: 'Botanical Concierge',
+      col2Items: [
+        { name: '24/7 AI Leaf Health Scanner', href: '/plant-doctor', badge: 'FREE AI' },
+        { name: 'WhatsApp Senior Horticulturist', href: '/plant-doctor' },
+        { name: 'Soil & Micro-Climate Audits', href: '/services' },
+        { name: 'Plant Matchmaker Quiz', href: '/quiz', badge: 'QUIZ' },
       ],
-    },
-    {
-      id: 'plant-doctor',
-      label: 'AI PLANT DOCTOR',
-      href: '#',
-      icon: Stethoscope,
-      highlight: true,
-      subcategories: [
-        { name: 'Instant Leaf Scanner', href: '#', description: 'Upload photo for disease diagnosis', badge: 'AI Scanner' },
-        { name: 'Water & Light Symptom Guide', href: '#', description: 'Diagnose yellowing & brown tips' },
-        { name: 'Botanist Chat Consultation', href: '#', description: 'Connect with nursery specialists' },
-      ],
+      promo: {
+        tag: 'WHITE-GLOVE SERVICE',
+        title: 'Bespoke Terrace Landscape',
+        desc: 'Complete white-glove design, soil setup, and white-glove installation.',
+        price: 'Custom Quote',
+        oldPrice: '',
+        image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=400&q=80',
+        href: '/services',
+      },
     },
   ];
 
@@ -235,7 +377,8 @@ export const Header: React.FC = () => {
         boxShadow: isScrolled
           ? '0 8px 30px rgba(13, 40, 24, 0.08)'
           : '0 2px 10px rgba(0, 0, 0, 0.03)',
-        transition: 'box-shadow 300ms ease',
+        transform: isVisible ? 'translateY(0)' : 'translateY(-100%)',
+        transition: 'transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease',
       }}
     >
       {/* 1. TOP ANNOUNCEMENT BAR (Infinite Marquee Ticker) */}
@@ -295,11 +438,11 @@ export const Header: React.FC = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1.5rem',
+            gap: 'clamp(0.4rem, 2vw, 1.5rem)',
           }}
         >
           {/* Brand Logo & Name */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <button
               className="mobile-menu-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -315,11 +458,11 @@ export const Header: React.FC = () => {
               {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
 
-            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: isScrolled ? '0.65rem' : '0.85rem', textDecoration: 'none', transition: 'gap 300ms ease' }}>
+            <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: isScrolled ? '0.4rem' : '0.6rem', textDecoration: 'none', transition: 'gap 300ms ease' }}>
               <div
                 style={{
-                  width: isScrolled ? '46px' : '58px',
-                  height: isScrolled ? '46px' : '58px',
+                  width: isScrolled ? '40px' : '48px',
+                  height: isScrolled ? '40px' : '48px',
                   flexShrink: 0,
                   display: 'flex',
                   alignItems: 'center',
@@ -330,14 +473,14 @@ export const Header: React.FC = () => {
                 <Image
                   src={logoImg}
                   alt="Grow Naturals Logo"
-                  width={58}
-                  height={58}
+                  width={48}
+                  height={48}
                   priority
                   unoptimized
                   style={{
                     objectFit: 'contain',
-                    width: isScrolled ? '46px' : '58px',
-                    height: isScrolled ? '46px' : '58px',
+                    width: isScrolled ? '40px' : '48px',
+                    height: isScrolled ? '40px' : '48px',
                     transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
                   }}
                 />
@@ -346,18 +489,20 @@ export const Header: React.FC = () => {
                 <span
                   style={{
                     fontFamily: 'var(--font-serif)',
-                    fontSize: isScrolled ? '1.3rem' : '1.5rem',
+                    fontSize: isScrolled ? '1.15rem' : '1.3rem',
                     fontWeight: 700,
                     color: '#0D2818',
                     lineHeight: 1.1,
                     letterSpacing: '-0.01em',
                     transition: 'font-size 300ms ease',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   Grow Naturals
                 </span>
                 {!isScrolled && (
                   <span
+                    className="desktop-nav"
                     style={{
                       fontSize: '0.625rem',
                       textTransform: 'uppercase',
@@ -438,10 +583,9 @@ export const Header: React.FC = () => {
           </div>
 
           {/* User Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.35rem, 1.5vw, 0.75rem)' }}>
+            <Link
+              href="/plant-doctor"
               className="desktop-nav"
               style={{
                 display: 'inline-flex',
@@ -455,22 +599,21 @@ export const Header: React.FC = () => {
                 fontWeight: 700,
                 textDecoration: 'none',
                 border: '1px solid rgba(27, 67, 50, 0.15)',
-                cursor: 'default',
+                cursor: 'pointer',
               }}
             >
               <Stethoscope size={13} color="#1B4332" />
               <span>Plant Doctor</span>
-            </a>
+            </Link>
 
             {/* Wishlist */}
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+            <Link
+              href="/wishlist"
               aria-label="View Wishlist"
               style={{
                 position: 'relative',
-                width: '38px',
-                height: '38px',
+                width: '36px',
+                height: '36px',
                 borderRadius: '50%',
                 backgroundColor: '#F7F6F1',
                 color: '#0D2818',
@@ -479,10 +622,11 @@ export const Header: React.FC = () => {
                 justifyContent: 'center',
                 textDecoration: 'none',
                 transition: 'background-color 200ms ease',
-                cursor: 'default',
+                cursor: 'pointer',
+                flexShrink: 0,
               }}
             >
-              <Heart size={17} />
+              <Heart size={16} />
               {wishlistCount > 0 && (
                 <span
                   style={{
@@ -504,7 +648,7 @@ export const Header: React.FC = () => {
                   {wishlistCount}
                 </span>
               )}
-            </a>
+            </Link>
 
             {/* User Account */}
             <div style={{ position: 'relative' }}>
@@ -556,10 +700,9 @@ export const Header: React.FC = () => {
                           </p>
                           <p style={{ fontSize: '0.71875rem', color: '#647369', margin: 0 }}>{customer.email}</p>
                         </div>
-                        <a
-                          href="#"
-                          onClick={(e) => {
-                            e.preventDefault();
+                        <Link
+                          href="/account"
+                          onClick={() => {
                             setAccountDropdownOpen(false);
                           }}
                           style={{
@@ -568,11 +711,11 @@ export const Header: React.FC = () => {
                             fontSize: '0.8125rem',
                             color: '#181D1A',
                             textDecoration: 'none',
-                            cursor: 'default',
+                            cursor: 'pointer',
                           }}
                         >
                           My Profile & Orders
-                        </a>
+                        </Link>
                         <button
                           onClick={() => {
                             logout();
@@ -602,13 +745,12 @@ export const Header: React.FC = () => {
                   </AnimatePresence>
                 </div>
               ) : (
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
+                <Link
+                  href="/account"
                   aria-label="Sign In"
                   style={{
-                    width: '38px',
-                    height: '38px',
+                    width: '36px',
+                    height: '36px',
                     borderRadius: '50%',
                     backgroundColor: '#F7F6F1',
                     color: '#0D2818',
@@ -616,23 +758,29 @@ export const Header: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     textDecoration: 'none',
-                    cursor: 'default',
+                    cursor: 'pointer',
+                    flexShrink: 0,
                   }}
                 >
-                  <User size={17} />
-                </a>
+                  <User size={16} />
+                </Link>
               )}
             </div>
 
             {/* Cart Drawer Trigger */}
             <button
-              onClick={openCart}
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                openCart();
+              }}
               aria-label={`Open shopping cart (${itemCount} items)`}
               style={{
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '7px',
-                padding: '0.5rem 1.15rem',
+                gap: '5px',
+                padding: '0.45rem 0.85rem',
                 backgroundColor: '#1B4332',
                 color: '#FFFFFF',
                 borderRadius: '999px',
@@ -642,6 +790,9 @@ export const Header: React.FC = () => {
                 cursor: 'pointer',
                 boxShadow: '0 4px 14px rgba(27, 67, 50, 0.25)',
                 transition: 'all 200ms ease',
+                position: 'relative',
+                zIndex: 10,
+                flexShrink: 0,
               }}
             >
               <ShoppingBag size={15} />
@@ -654,6 +805,8 @@ export const Header: React.FC = () => {
                   fontWeight: 700,
                   padding: '2px 6px',
                   borderRadius: '999px',
+                  minWidth: '18px',
+                  textAlign: 'center',
                 }}
               >
                 {itemCount}
@@ -663,13 +816,13 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* 3. CATEGORY NAVIGATION WITH LOCALIZED POPOVER DROPDOWNS (STAY ON HOME) */}
+      {/* 3. CATEGORY NAVIGATION WITH STRAIGHT-ALIGNED MEGA MENU DROPDOWN */}
       <div
         className="desktop-nav"
         style={{ position: 'relative', backgroundColor: '#FFFFFF', borderTop: '1px solid #F0ECE1' }}
         onMouseLeave={handleMouseLeaveNav}
       >
-        <div className="container">
+        <div className="container" style={{ position: 'relative' }}>
           <nav
             style={{
               display: 'flex',
@@ -680,8 +833,21 @@ export const Header: React.FC = () => {
               transition: 'padding 300ms ease',
             }}
           >
-            {navCategories.map((cat) => {
+            {navCategories.map((cat, catIdx) => {
               const isHovered = hoveredNav === cat.label;
+              const isRightSide = catIdx >= 3; // Align to right edge for last items so it stays on-screen
+
+              const categorySlug = navCategorySlugMap[cat.id] || 'all';
+              const categoryHref =
+                cat.id === 'landscaping' || cat.id === 'services'
+                  ? '/services'
+                  : cat.id === 'plant-doctor'
+                  ? '/plant-doctor'
+                  : cat.id === 'quiz'
+                  ? '/quiz'
+                  : categorySlug && categorySlug !== 'all'
+                  ? `/products?category=${categorySlug}`
+                  : '/products';
 
               return (
                 <div
@@ -689,18 +855,18 @@ export const Header: React.FC = () => {
                   onMouseEnter={() => handleMouseEnterNav(cat.label)}
                   style={{ position: 'relative', padding: '0.25rem 0' }}
                 >
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
+                  <Link
+                    href={categoryHref}
+                    onClick={() => {
                       setHoveredNav(null);
+                      setMobileMenuOpen(false);
                     }}
                     style={{
-                      fontFamily: 'var(--font-sans)',
+                      fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                       fontSize: '0.8125rem',
                       fontWeight: isHovered ? 700 : 600,
                       letterSpacing: '0.05em',
-                      color: cat.highlight
+                      color: (cat as any).highlight
                         ? '#C86D51'
                         : isHovered
                         ? '#1B4332'
@@ -714,7 +880,7 @@ export const Header: React.FC = () => {
                       backgroundColor: isHovered ? '#F4F7F5' : 'transparent',
                       transition: 'all 180ms ease',
                       whiteSpace: 'nowrap',
-                      cursor: 'default',
+                      cursor: 'pointer',
                     }}
                   >
                     <span>{cat.label}</span>
@@ -723,25 +889,10 @@ export const Header: React.FC = () => {
                       style={{
                         transform: isHovered ? 'rotate(180deg)' : 'rotate(0deg)',
                         transition: 'transform 200ms ease',
-                        color: cat.highlight ? '#C86D51' : isHovered ? '#1B4332' : '#8E9E94',
+                        color: (cat as any).highlight ? '#C86D51' : isHovered ? '#1B4332' : '#8E9E94',
                       }}
                     />
-                    {cat.highlight && (
-                      <span
-                        style={{
-                          backgroundColor: '#F8ECE7',
-                          color: '#C86D51',
-                          fontSize: '0.58rem',
-                          fontWeight: 800,
-                          padding: '1px 5px',
-                          borderRadius: '4px',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        AI
-                      </span>
-                    )}
-                  </a>
+                  </Link>
 
                   {/* Active Link Indicator Line */}
                   {isHovered && (
@@ -753,146 +904,297 @@ export const Header: React.FC = () => {
                         left: '0.6rem',
                         right: '0.6rem',
                         height: '2px',
-                        backgroundColor: cat.highlight ? '#C86D51' : '#1B4332',
+                        backgroundColor: (cat as any).highlight ? '#C86D51' : '#1B4332',
                         borderRadius: '2px',
                       }}
                     />
                   )}
 
-                  {/* Compact Popover Dropdown */}
+                  {/* Mega Menu Overlay - Aligned Directly Below This Hovered Button */}
                   <AnimatePresence>
-                    {isHovered && cat.subcategories && cat.subcategories.length > 0 && (
+                    {isHovered && (
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        initial={{ opacity: 0, y: 6, scale: 0.99 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        exit={{ opacity: 0, y: 4, scale: 0.99 }}
+                        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                         onMouseEnter={() => {
-                          if (navTimer) clearTimeout(navTimer);
+                          if (navTimerRef.current) {
+                            clearTimeout(navTimerRef.current);
+                            navTimerRef.current = null;
+                          }
                         }}
                         onMouseLeave={handleMouseLeaveNav}
                         style={{
                           position: 'absolute',
                           top: '100%',
-                          left: '50%',
-                          transform: 'translateX(-50%)',
-                          width: '320px',
+                          left: isRightSide ? 'auto' : 0,
+                          right: isRightSide ? 0 : 'auto',
+                          width: 'min(720px, 90vw)',
                           backgroundColor: '#FFFFFF',
                           borderRadius: '16px',
-                          border: '1px solid #EAE6DC',
-                          boxShadow: '0 18px 42px -10px rgba(13, 40, 24, 0.14)',
-                          zIndex: 200,
-                          padding: '0.5rem',
+                          border: '1px solid #EAE5DC',
+                          boxShadow: '0 20px 50px rgba(13, 40, 24, 0.14)',
+                          zIndex: 9999,
+                          padding: '1.25rem 1.5rem',
                           marginTop: '4px',
+                          fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                         }}
                       >
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          {cat.subcategories.map((sub, idx) => (
-                            <a
-                              key={idx}
-                              href="#"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                setHoveredNav(null);
-                              }}
+                        <div
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: '1.05fr 1.05fr 1.25fr',
+                            gap: '1.25rem',
+                            alignItems: 'start',
+                          }}
+                        >
+                          {/* Column 1: Subcategories */}
+                          <div>
+                            <h4
                               style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'space-between',
-                                padding: '0.6rem 0.75rem',
-                                borderRadius: '10px',
-                                textDecoration: 'none',
-                                transition: 'all 150ms ease',
-                                cursor: 'default',
-                              }}
-                              onMouseEnter={(e) => {
-                                e.currentTarget.style.backgroundColor = '#F4F7F5';
-                              }}
-                              onMouseLeave={(e) => {
-                                e.currentTarget.style.backgroundColor = 'transparent';
+                                fontFamily: "'Inter', -apple-system, sans-serif",
+                                fontSize: '0.725rem',
+                                fontWeight: 700,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.08em',
+                                color: '#C86D51',
+                                margin: '0 0 0.75rem 0',
+                                paddingBottom: '0.4rem',
+                                borderBottom: '1px solid #F0ECE1',
                               }}
                             >
-                              <div style={{ flex: 1, minWidth: 0, paddingRight: '6px' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                                  <span
-                                    style={{
-                                      fontSize: '0.85rem',
-                                      fontWeight: 700,
-                                      color: '#0D2818',
-                                    }}
-                                  >
-                                    {sub.name}
-                                  </span>
-                                  {sub.badge && (
+                              {cat.col1Title}
+                            </h4>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                              {cat.col1Items?.map((item, idx) => (
+                                <Link
+                                  key={idx}
+                                  href={item.href}
+                                  onClick={() => setHoveredNav(null)}
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '0.38rem 0.5rem',
+                                    borderRadius: '6px',
+                                    fontSize: '0.8125rem',
+                                    fontWeight: 500,
+                                    color: '#334155',
+                                    textDecoration: 'none',
+                                    fontFamily: "'Inter', -apple-system, sans-serif",
+                                    transition: 'all 140ms ease',
+                                  }}
+                                  onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = '#F1F5F9';
+                                    e.currentTarget.style.color = '#0F172A';
+                                    e.currentTarget.style.paddingLeft = '0.7rem';
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                    e.currentTarget.style.color = '#334155';
+                                    e.currentTarget.style.paddingLeft = '0.5rem';
+                                  }}
+                                >
+                                  <span>{item.name}</span>
+                                  {item.badge && (
                                     <span
                                       style={{
-                                        fontSize: '0.56rem',
-                                        fontWeight: 800,
-                                        padding: '1px 5px',
-                                        borderRadius: '4px',
-                                        backgroundColor: sub.badge === 'Flagship' || sub.badge === 'Bespoke' ? '#F8ECE7' : '#EAF4EE',
-                                        color: sub.badge === 'Flagship' || sub.badge === 'Bespoke' ? '#C86D51' : '#1B4332',
-                                        textTransform: 'uppercase',
+                                        fontSize: '0.58rem',
+                                        fontWeight: 700,
+                                        padding: '2px 6px',
+                                        borderRadius: '999px',
+                                        backgroundColor:
+                                          item.badge === 'RARE' ? 'rgba(200, 109, 81, 0.12)' : 'rgba(27, 67, 50, 0.1)',
+                                        color: item.badge === 'RARE' ? '#C86D51' : '#1B4332',
                                       }}
                                     >
-                                      {sub.badge}
+                                      {item.badge}
+                                    </span>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Column 2: Curated Spaces */}
+                          <div>
+                            <h4
+                              style={{
+                                fontFamily: "'Inter', -apple-system, sans-serif",
+                                fontSize: '0.725rem',
+                                fontWeight: 700,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.08em',
+                                color: '#05472A',
+                                margin: '0 0 0.75rem 0',
+                                paddingBottom: '0.4rem',
+                                borderBottom: '1px solid #F0ECE1',
+                              }}
+                            >
+                              {cat.col2Title}
+                            </h4>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                              {cat.col2Items?.map((item, idx) => (
+                                <Link
+                                  key={idx}
+                                  href={item.href}
+                                  onClick={() => setHoveredNav(null)}
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    padding: '0.38rem 0.5rem',
+                                    borderRadius: '6px',
+                                    fontSize: '0.8125rem',
+                                    fontWeight: 500,
+                                    color: '#334155',
+                                    textDecoration: 'none',
+                                    fontFamily: "'Inter', -apple-system, sans-serif",
+                                    transition: 'all 140ms ease',
+                                  }}
+                                  onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = '#F1F5F9';
+                                    e.currentTarget.style.color = '#0F172A';
+                                    e.currentTarget.style.paddingLeft = '0.7rem';
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                    e.currentTarget.style.color = '#334155';
+                                    e.currentTarget.style.paddingLeft = '0.5rem';
+                                  }}
+                                >
+                                  <span>{item.name}</span>
+                                  {item.badge && (
+                                    <span
+                                      style={{
+                                        fontSize: '0.58rem',
+                                        fontWeight: 700,
+                                        padding: '2px 6px',
+                                        borderRadius: '999px',
+                                        backgroundColor: 'rgba(244, 162, 97, 0.18)',
+                                        color: '#B87A00',
+                                      }}
+                                    >
+                                      {item.badge}
+                                    </span>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Column 3: Promo Card */}
+                          {cat.promo && (
+                            <div
+                              style={{
+                                backgroundColor: '#F8FAFC',
+                                borderRadius: '14px',
+                                padding: '1rem',
+                                border: '1px solid #E2E8F0',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                justifyContent: 'space-between',
+                                height: '100%',
+                                boxSizing: 'border-box',
+                              }}
+                            >
+                              <div>
+                                <div
+                                  style={{
+                                    position: 'relative',
+                                    width: '100%',
+                                    height: '105px',
+                                    borderRadius: '10px',
+                                    overflow: 'hidden',
+                                    marginBottom: '0.65rem',
+                                  }}
+                                >
+                                  <Image
+                                    src={cat.promo.image}
+                                    alt={cat.promo.title}
+                                    fill
+                                    sizes="260px"
+                                    style={{ objectFit: 'cover' }}
+                                  />
+                                  <span
+                                    style={{
+                                      position: 'absolute',
+                                      top: '6px',
+                                      left: '6px',
+                                      backgroundColor: '#0F172A',
+                                      color: '#FFFFFF',
+                                      fontSize: '0.58rem',
+                                      fontWeight: 700,
+                                      letterSpacing: '0.06em',
+                                      padding: '2px 7px',
+                                      borderRadius: '999px',
+                                      fontFamily: "'Inter', sans-serif",
+                                    }}
+                                  >
+                                    {cat.promo.tag}
+                                  </span>
+                                </div>
+
+                                <h5
+                                  style={{
+                                    fontFamily: "'Inter', -apple-system, sans-serif",
+                                    fontSize: '0.875rem',
+                                    fontWeight: 700,
+                                    color: '#0F172A',
+                                    margin: '0 0 0.15rem 0',
+                                  }}
+                                >
+                                  {cat.promo.title}
+                                </h5>
+                                <p
+                                  style={{
+                                    fontSize: '0.72rem',
+                                    color: '#64748B',
+                                    margin: '0 0 0.6rem 0',
+                                    lineHeight: 1.35,
+                                    fontFamily: "'Inter', sans-serif",
+                                  }}
+                                >
+                                  {cat.promo.desc}
+                                </p>
+                              </div>
+
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.35rem' }}>
+                                <div>
+                                  <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0F172A', fontFamily: "'Inter', sans-serif" }}>
+                                    {cat.promo.price}
+                                  </span>
+                                  {cat.promo.oldPrice && (
+                                    <span style={{ fontSize: '0.72rem', color: '#94A3B8', textDecoration: 'line-through', marginLeft: '5px', fontFamily: "'Inter', sans-serif" }}>
+                                      {cat.promo.oldPrice}
                                     </span>
                                   )}
                                 </div>
-                                <span
+                                <Link
+                                  href={cat.promo.href}
+                                  onClick={() => setHoveredNav(null)}
                                   style={{
-                                    fontSize: '0.725rem',
-                                    color: '#647369',
-                                    lineHeight: 1.25,
-                                    display: 'block',
-                                    whiteSpace: 'nowrap',
-                                    overflow: 'hidden',
-                                    textOverflow: 'ellipsis',
+                                    backgroundColor: '#05472A',
+                                    color: '#FFFFFF',
+                                    padding: '0.38rem 0.8rem',
+                                    borderRadius: '999px',
+                                    fontSize: '0.72rem',
+                                    fontWeight: 600,
+                                    textDecoration: 'none',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '4px',
+                                    fontFamily: "'Inter', sans-serif",
+                                    transition: 'background-color 200ms ease',
                                   }}
                                 >
-                                  {sub.description}
-                                </span>
+                                  <span>Shop Now</span>
+                                  <ArrowRight size={11} />
+                                </Link>
                               </div>
-                              <div style={{ color: '#1B4332', opacity: 0.4, flexShrink: 0 }}>
-                                <ChevronRight size={14} />
-                              </div>
-                            </a>
-                          ))}
-                        </div>
-
-                        <div
-                          style={{
-                            marginTop: '4px',
-                            paddingTop: '6px',
-                            borderTop: '1px solid #F0ECE1',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            paddingLeft: '0.75rem',
-                            paddingRight: '0.75rem',
-                            paddingBottom: '0.25rem',
-                          }}
-                        >
-                          <a
-                            href="#"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              setHoveredNav(null);
-                            }}
-                            style={{
-                              fontSize: '0.75rem',
-                              fontWeight: 700,
-                              color: '#1B4332',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              textDecoration: 'none',
-                              cursor: 'default',
-                            }}
-                          >
-                            <span>Explore {cat.label}</span>
-                            <ArrowRight size={12} />
-                          </a>
+                            </div>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -955,10 +1257,7 @@ export const Header: React.FC = () => {
                 <a
                   key={cat.label}
                   href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                  }}
+                  onClick={(e) => handleCategoryNavClick(e, cat.id)}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -969,11 +1268,11 @@ export const Header: React.FC = () => {
                     color: '#0D2818',
                     textDecoration: 'none',
                     borderBottom: '1px solid #F5F3ED',
-                    cursor: 'default',
+                    cursor: 'pointer',
                   }}
                 >
                   <span>{cat.label}</span>
-                  <cat.icon size={16} color="#C86D51" />
+                  <ChevronRight size={16} color="#C86D51" />
                 </a>
               ))}
             </div>

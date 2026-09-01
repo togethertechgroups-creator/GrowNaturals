@@ -110,7 +110,8 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
   ) => {
     const theme = gradientStyles[gradient] || gradientStyles.gray;
     const finalAccent = accentColor || theme.accent;
-    const isLinkDisabled = disableRouting || ctaHref === '#' || !ctaHref;
+    const resolvedHref = !ctaHref || ctaHref === '#' ? '/services' : ctaHref;
+    const isLinkDisabled = disableRouting;
 
     return (
       <motion.div
@@ -124,94 +125,86 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
       >
         <div
           className={cn(
-            'relative flex flex-col justify-between h-full w-full overflow-hidden rounded-2xl p-7 transition-all duration-300',
+            'relative flex flex-col justify-between h-full w-full overflow-hidden rounded-2xl transition-all duration-300',
             className
           )}
           style={{
-            background: theme.background,
-            border: `1.5px solid ${theme.border}`,
+            background: '#FFFFFF',
+            border: `1px solid ${theme.border}`,
             position: 'relative',
             borderRadius: '24px',
-            padding: '2rem 1.75rem',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            height: '100%',
             overflow: 'hidden',
             boxSizing: 'border-box',
+            boxShadow: '0 6px 20px rgba(13, 40, 24, 0.05)',
             ...style,
           }}
           {...props}
         >
-          {/* Decorative background image with spring motion animation */}
+          {/* Top Accent Line */}
           <div
             style={{
-              position: 'absolute',
-              right: '-15%',
-              bottom: '-15%',
-              width: '68%',
-              height: '68%',
-              pointerEvents: 'none',
-              zIndex: 1,
+              height: '4px',
+              backgroundColor: finalAccent,
+              width: '100%',
+            }}
+          />
+
+          {/* Top Image Banner */}
+          <div
+            style={{
+              width: '100%',
+              height: '160px',
+              position: 'relative',
+              overflow: 'hidden',
+              backgroundColor: theme.background,
             }}
           >
             <motion.img
               src={imageUrl}
-              alt={`${title} graphic`}
+              alt={title}
               variants={imageAnimation}
-              transition={{ type: 'spring', stiffness: 350, damping: 18 }}
+              transition={{ duration: 0.4 }}
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                borderRadius: '50%',
-                maskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)',
-                WebkitMaskImage: 'radial-gradient(circle at center, black 40%, transparent 80%)',
-                filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.1))',
               }}
             />
-          </div>
 
-          {/* Top Accent Stripe */}
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '4px',
-              backgroundColor: finalAccent,
-            }}
-          />
-
-          {/* Card Main Content */}
-          <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', height: '100%' }}>
-            {/* Header Badge */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+            {/* Overlay Badge & Icon */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '12px',
+                left: '12px',
+                right: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '8px',
+                  gap: '6px',
                   borderRadius: '999px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                  backgroundColor: 'rgba(255, 255, 255, 0.92)',
                   backdropFilter: 'blur(8px)',
-                  padding: '0.35rem 0.85rem',
-                  fontSize: '0.78125rem',
+                  padding: '0.3rem 0.75rem',
+                  fontSize: '0.75rem',
                   fontWeight: 700,
                   color: '#181D1A',
-                  border: '1px solid rgba(0, 0, 0, 0.06)',
-                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
                 }}
               >
                 <span
                   style={{
-                    height: '8px',
-                    width: '8px',
+                    height: '7px',
+                    width: '7px',
                     borderRadius: '50%',
                     backgroundColor: badgeColor,
                     display: 'inline-block',
-                    boxShadow: `0 0 6px ${badgeColor}`,
                   }}
                 />
                 <span>{badgeText}</span>
@@ -220,35 +213,43 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
               {Icon && (
                 <div
                   style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '12px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(255, 255, 255, 0.92)',
                     backdropFilter: 'blur(8px)',
                     color: finalAccent,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.05)',
-                    border: '1px solid rgba(0, 0, 0, 0.05)',
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
                   }}
                 >
-                  <Icon size={20} color={finalAccent} />
+                  <Icon size={18} color={finalAccent} />
                 </div>
               )}
             </div>
+          </div>
 
-            {/* Title and Description */}
-            <div style={{ flexGrow: 1, marginBottom: '1.5rem' }}>
+          {/* Card Main Body Content */}
+          <div
+            style={{
+              padding: '1.4rem 1.35rem 1.35rem 1.35rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              flex: 1,
+            }}
+          >
+            <div>
               <h3
                 style={{
-                  fontFamily: 'var(--font-mitshuka), var(--font-serif)',
-                  fontSize: '1.35rem',
+                  fontFamily: "'Outfit', var(--font-outfit), var(--font-sans), sans-serif",
+                  fontSize: '1.15rem',
                   fontWeight: 700,
                   color: '#0D2818',
-                  lineHeight: 1.25,
-                  marginBottom: '0.65rem',
-                  letterSpacing: '-0.01em',
+                  lineHeight: 1.3,
+                  marginBottom: '0.5rem',
                 }}
               >
                 {title}
@@ -256,12 +257,11 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
               <p
                 style={{
                   fontFamily: 'var(--font-sans)',
-                  fontSize: '0.9rem',
-                  color: '#374151',
-                  lineHeight: 1.6,
+                  fontSize: '0.85rem',
+                  color: '#555555',
+                  lineHeight: 1.55,
                   margin: 0,
                   fontWeight: 400,
-                  maxWidth: '320px',
                 }}
               >
                 {description}
@@ -269,7 +269,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
             </div>
 
             {/* Call to Action Link */}
-            <div>
+            <div style={{ marginTop: '1.25rem' }}>
               {isLinkDisabled ? (
                 <button
                   type="button"
@@ -281,17 +281,15 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '0.6rem 1.25rem',
+                    padding: '0.55rem 1.15rem',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    backdropFilter: 'blur(6px)',
+                    backgroundColor: '#EAF4EE',
                     color: finalAccent,
-                    fontSize: '0.8125rem',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    border: `1px solid ${theme.border}`,
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.04)',
+                    letterSpacing: '0.05em',
+                    border: '1px solid #D2E7DA',
                     cursor: 'default',
                   }}
                 >
@@ -302,23 +300,21 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
                 </button>
               ) : (
                 <Link
-                  href={ctaHref}
+                  href={resolvedHref}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '0.6rem 1.25rem',
+                    padding: '0.55rem 1.15rem',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                    backdropFilter: 'blur(6px)',
+                    backgroundColor: '#EAF4EE',
                     color: finalAccent,
-                    fontSize: '0.8125rem',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
+                    letterSpacing: '0.05em',
                     textDecoration: 'none',
-                    border: `1px solid ${theme.border}`,
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.04)',
+                    border: '1px solid #D2E7DA',
                   }}
                 >
                   <span>{ctaText}</span>

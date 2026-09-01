@@ -1,418 +1,233 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ProductCard } from '@/components/ui/ProductCard';
-import { Product, Category } from '@/types';
-import {
-  Filter,
-  X,
-  ChevronDown,
-  SlidersHorizontal,
-  Search,
-  Sparkles,
-} from 'lucide-react';
+import { CategoryFilteredProducts } from '@/components/ui/CategoryFilteredProducts';
+import { PageHero } from '@/components/ui/PageHero';
+import { ArrowRight, Sparkles, Flower2, Box, TreeDeciduous, Leaf } from 'lucide-react';
+import farmCultivationImg from '@/assets/farm/cultivation.png';
+import plantsHeroImg from '@/assets/plants-hero.png';
+import potsHeroImg from '@/assets/pots-hero.png';
+import flowersHeroImg from '@/assets/flowers-hero.png';
+import seedsHeroImg from '@/assets/seeds-hero.png';
+
+interface HeroConfig {
+  badge: string;
+  badgeIcon: React.ReactNode;
+  title: string;
+  titleHighlight: string;
+  subtitle: string;
+  bgImage: any;
+  bgColor: string;
+  accentColor: string;
+  gradientOverlay: string;
+  ctaText: string;
+  ctaHref: string;
+  stats: { val: string; label: string }[];
+}
+
+const HERO_CONFIGS: Record<string, HeroConfig> = {
+  all: {
+    badge: 'BOTANICAL CATALOGUE & SPECIMENS',
+    badgeIcon: <Sparkles size={13} color="#F4A261" />,
+    title: 'Curated Flora &',
+    titleHighlight: 'Architectural Pottery',
+    subtitle: 'Explore hand-nurtured nursery plants, rare variegated specimens, organic seed mixes, and Tuscan clay pottery.',
+    bgImage: plantsHeroImg,
+    bgColor: '#28100A',
+    accentColor: '#F4A261',
+    gradientOverlay: 'linear-gradient(135deg, rgba(61, 26, 18, 0.92) 0%, rgba(27, 67, 50, 0.82) 60%, rgba(13, 40, 24, 0.94) 100%)',
+    ctaText: 'Take 60s Plant Quiz',
+    ctaHref: '/quiz',
+    stats: [
+      { val: '500+', label: 'Curated Varieties' },
+      { val: '100%', label: 'Transit Safe' },
+      { val: '4.9 ★', label: 'Verified Reviews' },
+    ],
+  },
+  flowers: {
+    badge: 'EXOTIC BLOOMS & FLOWERING FLORA',
+    badgeIcon: <Flower2 size={14} color="#E85D04" />,
+    title: 'Royal Orchids &',
+    titleHighlight: 'Fragrant Blooms',
+    subtitle: 'Hand-nurtured blooming perennials, double-stemmed Phalaenopsis orchids, and scarlet anthuriums for lasting floral elegance.',
+    bgImage: flowersHeroImg,
+    bgColor: '#300C1C',
+    accentColor: '#E85D04',
+    gradientOverlay: 'linear-gradient(135deg, rgba(48, 12, 28, 0.82) 0%, rgba(85, 25, 45, 0.72) 55%, rgba(20, 35, 25, 0.85) 100%)',
+    ctaText: 'Explore Blooming Orchids',
+    ctaHref: '/category/flowers',
+    stats: [
+      { val: '200+', label: 'Blooming Varieties' },
+      { val: '100%', label: 'Bud Guarantee' },
+      { val: 'Year-Round', label: 'Floral Blooms' },
+    ],
+  },
+  pots: {
+    badge: 'ARTISANAL CLAY & STONEWARE POTTERY',
+    badgeIcon: <Box size={14} color="#D97706" />,
+    title: 'Tuscan Terracotta &',
+    titleHighlight: 'Glazed Ceramic Pots',
+    subtitle: 'Artisanal porous Italian terracotta planters, matte sage ceramic urns, and stone-composite planters crafted for root health.',
+    bgImage: potsHeroImg,
+    bgColor: '#32190C',
+    accentColor: '#D97706',
+    gradientOverlay: 'linear-gradient(135deg, rgba(50, 25, 12, 0.82) 0%, rgba(70, 38, 18, 0.72) 55%, rgba(20, 35, 20, 0.85) 100%)',
+    ctaText: 'Browse Terracotta Planters',
+    ctaHref: '/category/pots',
+    stats: [
+      { val: 'High-Fired', label: 'Italian Clay' },
+      { val: '100%', label: 'Drainage Safe' },
+      { val: 'Frost-Proof', label: 'Weather Resistant' },
+    ],
+  },
+  seeds: {
+    badge: 'HEIRLOOM SEEDS & ORGANIC SPROUTING',
+    badgeIcon: <TreeDeciduous size={14} color="#10B981" />,
+    title: 'Microgreens, Veggies &',
+    titleHighlight: 'Flower Seed Bundles',
+    subtitle: 'High-germination fenugreek, sweet bell pepper, zinnia lilliput mix, and organic microgreen sprouting kits for balcony gardens.',
+    bgImage: seedsHeroImg,
+    bgColor: '#0A2A19',
+    accentColor: '#10B981',
+    gradientOverlay: 'linear-gradient(135deg, rgba(10, 42, 25, 0.82) 0%, rgba(20, 68, 40, 0.72) 55%, rgba(12, 32, 20, 0.85) 100%)',
+    ctaText: 'Shop Seed Bundles',
+    ctaHref: '/category/seeds',
+    stats: [
+      { val: '98%', label: 'Germination Rate' },
+      { val: 'Non-GMO', label: '100% Organic' },
+      { val: 'Fast Harvest', label: 'Kitchen Ready' },
+    ],
+  },
+  plants: {
+    badge: 'ARCHITECTURAL INDOOR PLANTS & TREES',
+    badgeIcon: <Leaf size={14} color="#52B788" />,
+    title: 'Statement Palms &',
+    titleHighlight: 'Air-Purifying Greens',
+    subtitle: 'Acclimatized fiddle leaf figs, split-leaf monsteras, and gold-striped snake plants nurtured for healthy indoor living.',
+    bgImage: plantsHeroImg,
+    bgColor: '#0C2618',
+    accentColor: '#52B788',
+    gradientOverlay: 'linear-gradient(135deg, rgba(12, 38, 24, 0.82) 0%, rgba(25, 68, 45, 0.72) 55%, rgba(10, 25, 18, 0.85) 100%)',
+    ctaText: 'Explore Indoor Foliage',
+    ctaHref: '/category/indoor-plants',
+    stats: [
+      { val: '100%', label: 'Acclimatized' },
+      { val: 'NASA Clean', label: 'Air Filtering' },
+      { val: '14 Days', label: 'Transit Guarantee' },
+    ],
+  },
+  care: {
+    badge: 'ORGANIC SOILS, FOOD & PRUNING TOOLS',
+    badgeIcon: <Sparkles size={14} color="#F59E0B" />,
+    title: 'Bio-Active Elixirs &',
+    titleHighlight: 'Precision Care Tools',
+    subtitle: 'Enriched organic potting mix, cold-pressed seaweed foliage spray, and Japanese steel bypass pruning shears for plant wellness.',
+    bgImage: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1800&q=80',
+    bgColor: '#28190A',
+    accentColor: '#F59E0B',
+    gradientOverlay: 'linear-gradient(135deg, rgba(40, 25, 10, 0.94) 0%, rgba(60, 42, 18, 0.86) 55%, rgba(15, 30, 20, 0.92) 100%)',
+    ctaText: 'Shop Plant Care Essentials',
+    ctaHref: '/products?category=care',
+    stats: [
+      { val: '100%', label: 'Organic Bio-Nutrients' },
+      { val: 'Cold-Pressed', label: 'Kelp Spray' },
+      { val: 'Forged Steel', label: 'Japanese Pruners' },
+    ],
+  },
+};
 
 function ProductsCatalogContent() {
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get('category') || '';
-  const initialSearch = searchParams.get('search') || '';
-
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // Filters State
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [selectedLight, setSelectedLight] = useState<string>('');
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>('');
-  const [selectedPetFriendly, setSelectedPetFriendly] = useState<boolean>(false);
-  const [priceRange, setPriceRange] = useState<string>('');
-  const [sortBy, setSortBy] = useState<string>('featured');
-  const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const initialCat = searchParams.get('category') || 'all';
+  const [activeCategory, setActiveCategory] = useState<string>(initialCat);
 
   useEffect(() => {
-    fetchCategories();
-  }, []);
+    const catFromUrl = searchParams.get('category') || 'all';
+    setActiveCategory(catFromUrl);
+    window.scrollTo(0, 0);
+  }, [searchParams]);
 
-  useEffect(() => {
-    fetchProducts();
-  }, [selectedCategory, selectedLight, selectedDifficulty, selectedPetFriendly, priceRange, sortBy, searchQuery]);
+  // Alias maps for categories
+  const currentKey =
+    activeCategory === 'indoor' || activeCategory === 'outdoor'
+      ? 'plants'
+      : activeCategory === 'soils' || activeCategory === 'fertilizers' || activeCategory === 'tools'
+      ? 'care'
+      : HERO_CONFIGS[activeCategory]
+      ? activeCategory
+      : 'all';
 
-  const fetchCategories = async () => {
-    try {
-      const res = await fetch('/api/categories');
-      const data = await res.json();
-      if (data.success) {
-        setCategories(data.categories);
-      }
-    } catch (e) {
-      console.error('Error loading categories:', e);
-    }
-  };
-
-  const fetchProducts = async () => {
-    setIsLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (selectedCategory) params.set('category', selectedCategory);
-      if (selectedLight) params.set('light', selectedLight);
-      if (selectedDifficulty) params.set('difficulty', selectedDifficulty);
-      if (selectedPetFriendly) params.set('petFriendly', 'true');
-      if (searchQuery) params.set('search', searchQuery);
-      if (sortBy) params.set('sort', sortBy);
-
-      if (priceRange === 'under1500') {
-        params.set('maxPrice', '1500');
-      } else if (priceRange === '1500to3000') {
-        params.set('minPrice', '1500');
-        params.set('maxPrice', '3000');
-      } else if (priceRange === 'above3000') {
-        params.set('minPrice', '3000');
-      }
-
-      const res = await fetch(`/api/products?${params.toString()}`);
-      const data = await res.json();
-      if (data.success) {
-        setProducts(data.products);
-      }
-    } catch (e) {
-      console.error('Error fetching products:', e);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const clearAllFilters = () => {
-    setSelectedCategory('');
-    setSelectedLight('');
-    setSelectedDifficulty('');
-    setSelectedPetFriendly(false);
-    setPriceRange('');
-    setSearchQuery('');
-  };
-
-  const activeFiltersCount =
-    (selectedCategory ? 1 : 0) +
-    (selectedLight ? 1 : 0) +
-    (selectedDifficulty ? 1 : 0) +
-    (selectedPetFriendly ? 1 : 0) +
-    (priceRange ? 1 : 0) +
-    (searchQuery ? 1 : 0);
+  const currentHero = HERO_CONFIGS[currentKey];
 
   return (
-    <div style={{ backgroundColor: 'var(--color-background)', minHeight: '90vh', padding: 'clamp(2rem, 4vw, 3.5rem) 0' }}>
-      <div className="container">
-        
-        {/* Catalog Banner Header */}
-        <div style={{ marginBottom: '2.5rem' }}>
-          <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-accent)', fontWeight: 600 }}>
-            Nursery Catalog
-          </span>
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--font-size-h1)', color: 'var(--color-primary-dark)', marginTop: '0.25rem', marginBottom: '0.5rem' }}>
-            Living Botanicals & Architectural Pots
-          </h1>
-          <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', maxWidth: '640px', margin: 0 }}>
-            Explore hand-nurtured blooming orchids, specimen trees, and hand-thrown planters curated for discerning sanctuaries.
-          </p>
+    <>
+      {/* Category-Specific Dedicated Hero Banner */}
+      <PageHero
+        badge={currentHero.badge}
+        badgeIcon={currentHero.badgeIcon}
+        title={currentHero.title}
+        titleHighlight={currentHero.titleHighlight}
+        subtitle={currentHero.subtitle}
+        bgImage={currentHero.bgImage}
+        bgColor={currentHero.bgColor}
+        accentColor={currentHero.accentColor}
+        gradientOverlay={currentHero.gradientOverlay}
+        stats={currentHero.stats}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <Link
+            href={currentHero.ctaHref}
+            style={{
+              borderRadius: '999px',
+              padding: '0.65rem 1.6rem',
+              backgroundColor: currentHero.accentColor,
+              color: '#FFFFFF',
+              border: 'none',
+              boxShadow: `0 8px 24px ${currentHero.accentColor}66`,
+              textDecoration: 'none',
+              fontSize: '0.85rem',
+              fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span>{currentHero.ctaText}</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
+      </PageHero>
 
-        {/* Top Control Bar (Search, Active filter count, Sort & Mobile toggle) */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            padding: '1rem 1.25rem',
-            backgroundColor: 'var(--color-surface)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            marginBottom: '2rem',
-          }}
-        >
-          {/* Search in catalog */}
-          <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '380px' }}>
-            <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-subtle)' }} />
-            <input
-              type="text"
-              placeholder="Search botanical catalog..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '0.55rem 0.75rem 0.55rem 2.25rem',
-                fontSize: '0.875rem',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'var(--color-background)',
-              }}
-            />
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            {/* Mobile Filter Trigger */}
-            <button
-              onClick={() => setMobileFiltersOpen(true)}
-              className="btn btn-secondary btn-sm mobile-filter-btn"
-              style={{ gap: '6px' }}
-            >
-              <SlidersHorizontal size={14} />
-              <span>Filters {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
-            </button>
-
-            {/* Sort Select */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>Sort:</span>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                style={{
-                  padding: '0.5rem 0.85rem',
-                  fontSize: '0.8125rem',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: 'var(--color-surface)',
-                  color: 'var(--color-text-primary)',
-                  fontWeight: 500,
-                }}
-              >
-                <option value="featured">Featured Curations</option>
-                <option value="rating">Highest Rated</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Main 2-Column Layout (Sidebar + Product Grid) */}
-        <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: '2.5rem' }} className="catalog-grid-layout">
-          
-          {/* DESKTOP FILTER SIDEBAR */}
-          <aside className="desktop-sidebar" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-            
-            {/* Active Filters Clear Bar */}
-            {activeFiltersCount > 0 && (
-              <div style={{ padding: '0.85rem 1rem', backgroundColor: 'var(--color-surface-soft)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>
-                  {activeFiltersCount} Active Filter{activeFiltersCount > 1 ? 's' : ''}
-                </span>
-                <button
-                  onClick={clearAllFilters}
-                  style={{ fontSize: '0.75rem', color: 'var(--color-accent)', fontWeight: 600, textDecoration: 'underline' }}
-                >
-                  Clear All
-                </button>
-              </div>
-            )}
-
-            {/* Category Filter */}
-            <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
-                Category
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <button
-                  onClick={() => setSelectedCategory('')}
-                  style={{
-                    textAlign: 'left',
-                    fontSize: '0.875rem',
-                    fontWeight: selectedCategory === '' ? 600 : 400,
-                    color: selectedCategory === '' ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                    padding: '4px 0',
-                  }}
-                >
-                  All Botanicals
-                </button>
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.slug)}
-                    style={{
-                      textAlign: 'left',
-                      fontSize: '0.875rem',
-                      fontWeight: selectedCategory === cat.slug ? 600 : 400,
-                      color: selectedCategory === cat.slug ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                      padding: '4px 0',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                    }}
-                  >
-                    <span>{cat.name}</span>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-text-subtle)' }}>({cat._count?.products || 0})</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Sunlight Filter */}
-            <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
-                Light Requirement
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {['', 'Low', 'Medium', 'Bright', 'Sun'].map((l) => (
-                  <button
-                    key={l}
-                    onClick={() => setSelectedLight(l)}
-                    style={{
-                      textAlign: 'left',
-                      fontSize: '0.875rem',
-                      fontWeight: selectedLight === l ? 600 : 400,
-                      color: selectedLight === l ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                      padding: '4px 0',
-                    }}
-                  >
-                    {l === '' ? 'Any Sunlight' : l === 'Bright' ? 'Bright Indirect Light' : l === 'Sun' ? 'Direct Full Sun' : `${l} Light`}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Maintenance Comfort */}
-            <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
-                Maintenance Level
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {[
-                  { value: '', label: 'All Levels' },
-                  { value: 'Beginner', label: 'Beginner / Low Care' },
-                  { value: 'Moderate', label: 'Moderate Routine' },
-                ].map((item) => (
-                  <button
-                    key={item.value}
-                    onClick={() => setSelectedDifficulty(item.value)}
-                    style={{
-                      textAlign: 'left',
-                      fontSize: '0.875rem',
-                      fontWeight: selectedDifficulty === item.value ? 600 : 400,
-                      color: selectedDifficulty === item.value ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                      padding: '4px 0',
-                    }}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Pet Friendly */}
-            <div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.875rem', color: 'var(--color-text-primary)' }}>
-                <input
-                  type="checkbox"
-                  checked={selectedPetFriendly}
-                  onChange={(e) => setSelectedPetFriendly(e.target.checked)}
-                  style={{ width: '16px', height: '16px', accentColor: 'var(--color-primary)' }}
-                />
-                <span>🐾 Pet-Safe Only</span>
-              </label>
-            </div>
-
-            {/* Price Range */}
-            <div>
-              <h4 style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
-                Price Range
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {[
-                  { value: '', label: 'All Prices' },
-                  { value: 'under1500', label: 'Under ₹1,500' },
-                  { value: '1500to3000', label: '₹1,500 – ₹3,000' },
-                  { value: 'above3000', label: '₹3,000 & Above' },
-                ].map((p) => (
-                  <button
-                    key={p.value}
-                    onClick={() => setPriceRange(p.value)}
-                    style={{
-                      textAlign: 'left',
-                      fontSize: '0.875rem',
-                      fontWeight: priceRange === p.value ? 600 : 400,
-                      color: priceRange === p.value ? 'var(--color-primary)' : 'var(--color-text-secondary)',
-                      padding: '4px 0',
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-          </aside>
-
-          {/* PRODUCT LISTING SECTION */}
-          <main>
-            {isLoading ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.75rem' }}>
-                {[1, 2, 3, 4, 5, 6].map((n) => (
-                  <div
-                    key={n}
-                    style={{
-                      height: '380px',
-                      backgroundColor: 'var(--color-surface)',
-                      borderRadius: 'var(--radius-md)',
-                      animation: 'pulse 1.5s infinite ease-in-out',
-                    }}
-                  />
-                ))}
-              </div>
-            ) : products.length === 0 ? (
-              <div
-                style={{
-                  textAlign: 'center',
-                  padding: '4rem 1.5rem',
-                  backgroundColor: 'var(--color-surface)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <p style={{ fontSize: '1.15rem', fontFamily: 'var(--font-serif)', color: 'var(--color-primary-dark)', marginBottom: '0.5rem' }}>
-                  No botanicals matched your current filter criteria.
-                </p>
-                <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
-                  Try relaxing your price range or sunlight requirements.
-                </p>
-                <button onClick={clearAllFilters} className="btn btn-primary btn-sm">
-                  Reset All Filters
-                </button>
-              </div>
-            ) : (
-              <div>
-                <div style={{ marginBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--color-text-muted)' }}>
-                    Showing <strong>{products.length}</strong> botanical specimens
-                  </span>
-                </div>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                    gap: '1.75rem',
-                  }}
-                >
-                  {products.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </main>
-
-        </div>
-
+      <div style={{ backgroundColor: '#F9F8F3', minHeight: '85vh', padding: '1rem 0 3rem 0' }}>
+        <CategoryFilteredProducts
+          activeCategory={activeCategory}
+          onCategoryChange={(newCat) => setActiveCategory(newCat)}
+        />
       </div>
-    </div>
+    </>
   );
 }
 
 export default function ProductsPage() {
   return (
-    <Suspense fallback={<div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>Loading botanical catalog...</div>}>
+    <Suspense
+      fallback={
+        <div
+          style={{
+            minHeight: '60vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <p style={{ fontFamily: 'var(--font-sans)', color: '#666666', fontSize: '0.95rem' }}>
+            Loading Botanical Catalog...
+          </p>
+        </div>
+      }
+    >
       <ProductsCatalogContent />
     </Suspense>
   );

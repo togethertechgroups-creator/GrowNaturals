@@ -65,7 +65,8 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
 }) => {
   const [modelLoaded, setModelLoaded] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
-  const isLinkDisabled = disableRouting || href === '#' || !href;
+  const resolvedHref = !href || href === '#' ? '/category/flowers' : href;
+  const isLinkDisabled = disableRouting;
 
   // Script injection to guarantee model-viewer web component is registered
   useEffect(() => {
@@ -96,6 +97,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
 
   const finalGradient = bgGradient || defaultGradient;
   const finalGlow = glowColor || defaultGlow;
+  const isTransparent = bgGradient === 'transparent' || finalGradient === 'transparent';
 
   return (
     <div
@@ -104,32 +106,34 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
         width: '100%',
         height: '100%',
         minHeight: '530px',
-        borderRadius: '36px',
-        background: finalGradient,
-        border: '1.5px solid rgba(255, 255, 255, 0.6)',
+        borderRadius: isTransparent ? '24px' : '36px',
+        background: isTransparent ? 'transparent' : finalGradient,
+        border: isTransparent ? 'none' : '1.5px solid rgba(255, 255, 255, 0.6)',
         overflow: 'hidden',
-        boxShadow: '0 20px 48px -12px rgba(13, 40, 24, 0.15)',
+        boxShadow: isTransparent ? 'none' : '0 20px 48px -12px rgba(13, 40, 24, 0.15)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
       }}
     >
       {/* Vibrant Radial Ambient Glow behind 3D Model */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '38%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '340px',
-          height: '340px',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${finalGlow} 0%, transparent 75%)`,
-          filter: 'blur(35px)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
+      {!isTransparent && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '38%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '340px',
+            height: '340px',
+            borderRadius: '50%',
+            background: `radial-gradient(circle, ${finalGlow} 0%, transparent 75%)`,
+            filter: 'blur(35px)',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        />
+      )}
 
       {/* Top Floating Glassmorphic Badge */}
       <div
@@ -315,7 +319,7 @@ export const ModelViewer3D: React.FC<ModelViewer3DProps> = ({
             </button>
           ) : (
             <Link
-              href={href}
+              href={resolvedHref}
               style={{
                 backgroundColor: '#FFFFFF',
                 color: '#0D2818',

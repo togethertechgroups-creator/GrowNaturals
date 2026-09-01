@@ -20,6 +20,7 @@ import {
   Building,
 } from 'lucide-react';
 import { ProductCard } from '@/components/ui/ProductCard';
+import { PageHero } from '@/components/ui/PageHero';
 import { Product } from '@/types';
 
 interface QuizAnswers {
@@ -145,8 +146,26 @@ export default function PlantQuizPage() {
   const progressPercent = ((currentStep + 1) / questions.length) * 100;
 
   return (
-    <div style={{ minHeight: '90vh', backgroundColor: 'var(--color-background)', padding: 'clamp(2rem, 5vw, 4rem) 0' }}>
-      <div className="container-narrow">
+    <div style={{ minHeight: '90vh', backgroundColor: 'var(--color-background)' }}>
+      {/* Plant Quiz Custom Lavender Gold Finder Hero Banner */}
+      <PageHero
+        badge="60-SECOND PLANT FINDER QUIZ"
+        badgeIcon={<Sparkles size={14} color="#C084FC" />}
+        title="Find Your Perfect"
+        titleHighlight="Botanical Match"
+        subtitle="Answer 5 quick lifestyle questions. Our master horticulturists match air-purifying, sun-loving, or indoor flora tailored to your space."
+        bgImage="https://images.unsplash.com/photo-1592417817098-8f3d6ef23a85?auto=format&fit=crop&w=1800&q=80"
+        bgColor="#230F2D"
+        accentColor="#C084FC"
+        gradientOverlay="linear-gradient(135deg, rgba(35, 15, 45, 0.94) 0%, rgba(20, 45, 35, 0.88) 55%, rgba(10, 25, 18, 0.92) 100%)"
+        stats={[
+          { val: '60 Secs', label: 'Match Time' },
+          { val: '100%', label: 'Custom Fit' },
+          { val: 'Botanical', label: 'AI Curation' },
+        ]}
+      />
+
+      <div className="container-narrow" style={{ padding: 'clamp(2rem, 4vw, 3.5rem) 0' }}>
         
         {/* Results View */}
         {results ? (
@@ -227,7 +246,7 @@ export default function PlantQuizPage() {
                 </h3>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '2rem' }}>
                 {results.products.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -325,7 +344,7 @@ export default function PlantQuizPage() {
                   </div>
 
                   {/* Options List */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1rem' }}>
                     {currentQ.options.map((opt) => {
                       const isSelected = answers[currentQ.id as keyof QuizAnswers] === opt.value;
                       return (

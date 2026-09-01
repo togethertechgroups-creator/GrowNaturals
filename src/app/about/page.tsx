@@ -2,7 +2,9 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Leaf, Award, HeartHandshake, Sparkles, ShieldCheck, ArrowRight } from 'lucide-react';
+import { PageHero } from '@/components/ui/PageHero';
+import { Leaf, Award, Sparkles, ArrowRight } from 'lucide-react';
+import farmCultivationImg from '@/assets/farm/cultivation.png';
 
 export const metadata = {
   title: 'About Grow Naturals — Botanical Heritage & Philosophy',
@@ -13,54 +15,27 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div style={{ backgroundColor: 'var(--color-background)', minHeight: '90vh' }}>
-      
-      {/* Hero Section */}
-      <section
-        style={{
-          position: 'relative',
-          padding: 'clamp(4.5rem, 8vw, 7rem) 0',
-          backgroundColor: 'var(--color-primary-dark)',
-          color: '#FFFFFF',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 }}>
-          <Image
-            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=80"
-            alt="Grow Naturals Nursery Sanctuary"
-            fill
-            priority
-            style={{ objectFit: 'cover', opacity: 0.35 }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: 'linear-gradient(135deg, rgba(13,40,24,0.92) 0%, rgba(27,67,50,0.7) 100%)',
-            }}
-          />
-        </div>
-
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <span style={{ fontSize: '0.8125rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-accent-gold)', fontWeight: 600, display: 'block', marginBottom: '1rem' }}>
-            Our Heritage & Philosophy
-          </span>
-          <h1 className="display-title" style={{ color: '#FFFFFF', maxWidth: '840px', marginBottom: '1.5rem' }}>
-            Rooted in Nature. Sculpted for Architectural Living.
-          </h1>
-          <p style={{ fontSize: '1.15rem', color: '#D8E3DC', maxWidth: '680px', lineHeight: 1.65, fontWeight: 300 }}>
-            Grow Naturals was founded on a singular conviction: plants are not mere decorative accessories — they are living architectural masterpieces that ground our modern sanctuaries in tranquility.
-          </p>
-        </div>
-      </section>
+      {/* About Custom Heritage Greenhouse Hero Banner */}
+      <PageHero
+        badge="BOTANICAL HERITAGE & PHILOSOPHY"
+        title="Rooted in Nature."
+        titleHighlight="Sculpted for Living."
+        subtitle="Grow Naturals was founded on a singular conviction: plants are not mere decorative accessories — they are living architectural masterpieces."
+        bgImage="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=80"
+        bgColor="#142D1E"
+        accentColor="#F4A261"
+        gradientOverlay="linear-gradient(135deg, rgba(20, 45, 30, 0.94) 0%, rgba(35, 75, 50, 0.88) 55%, rgba(15, 38, 25, 0.92) 100%)"
+        stats={[
+          { val: '5th Gen', label: 'Nursery Legacy' },
+          { val: '100%', label: 'Organic Bio Soils' },
+          { val: '14 Days', label: 'Transit Guarantee' },
+        ]}
+      />
 
       {/* Brand Narrative Section */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'clamp(2rem, 5vw, 4.5rem)', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'clamp(2rem, 5vw, 4.5rem)', alignItems: 'center' }}>
             <div>
               <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-accent)', fontWeight: 600 }}>
                 The Nursery Craft
@@ -109,7 +84,7 @@ export default function AboutPage() {
             align="center"
           />
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '2rem' }}>
             
             <div style={{ padding: '2rem', backgroundColor: 'var(--color-background)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border-light)' }}>
               <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--color-primary-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary)', marginBottom: '1.25rem' }}>

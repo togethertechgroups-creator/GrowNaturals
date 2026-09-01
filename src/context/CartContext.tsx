@@ -4,6 +4,9 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Product, ProductVariant, CartItem } from '@/types';
 import { useToast } from './ToastContext';
 
+export const OFFER_THRESHOLD = 2500;
+export const OFFER_DISCOUNT = 500;
+
 interface CartContextType {
   items: CartItem[];
   isOpen: boolean;
@@ -12,9 +15,17 @@ interface CartContextType {
   shippingFee: number;
   freeShippingThreshold: number;
   discountAmount: number;
+  offerThreshold: number;
+  offerDiscount: number;
+  isOfferUnlocked: boolean;
+  offerDiscountAmount: number;
+  amountNeededForOffer: number;
+  offerProgress: number;
   couponCode: string;
   appliedCoupon: string | null;
   total: number;
+  hasShownOfferModal: boolean;
+  markOfferModalShown: () => void;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
@@ -37,6 +48,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
+  const [hasShownOfferModal, setHasShownOfferModal] = useState(false);
   const { showToast } = useToast();
 
   // Load from localStorage on mount
@@ -62,6 +74,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
   const toggleCart = () => setIsOpen((prev) => !prev);
+  const markOfferModalShown = () => setHasShownOfferModal(true);
 
   const addToCart = (product: Product, quantity = 1, variant: ProductVariant | null = null) => {
     const itemPrice = variant ? variant.price : product.price;
@@ -91,7 +104,6 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     showToast(`Added ${product.name} to cart`, 'success');
-    openCart();
   };
 
   const removeFromCart = (itemId: string) => {
@@ -113,6 +125,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setItems([]);
     setAppliedCoupon(null);
     setCouponCode('');
+    setHasShownOfferModal(false);
   };
 
   const applyCoupon = (code: string): boolean => {
@@ -139,12 +152,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const itemCount = items.reduce((acc, item) => acc + item.quantity, 0);
-  
-  const discountRate = appliedCoupon === 'GROW20' ? 0.20 : appliedCoupon ? 0.10 : 0;
-  const discountAmount = Math.round(subtotal * discountRate);
+
+  // ₹500 OFF Offer Calculations
+  const isOfferUnlocked = subtotal >= OFFER_THRESHOLD;
+  const offerDiscountAmount = isOfferUnlocked ? OFFER_DISCOUNT : 0;
+  const amountNeededForOffer = Math.max(0, OFFER_THRESHOLD - subtotal);
+  const offerProgress = Math.min(100, Math.round((subtotal / OFFER_THRESHOLD) * 100));
+
+  const couponDiscountRate = appliedCoupon === 'GROW20' ? 0.20 : appliedCoupon ? 0.10 : 0;
+  const couponDiscountAmount = Math.round(subtotal * couponDiscountRate);
+  const totalDiscountAmount = couponDiscountAmount + offerDiscountAmount;
 
   const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING_FEE;
-  const total = Math.max(0, subtotal - discountAmount + shippingFee);
+  const total = Math.max(0, subtotal - totalDiscountAmount + shippingFee);
 
   return (
     <CartContext.Provider
@@ -155,10 +175,18 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         subtotal,
         shippingFee,
         freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
-        discountAmount,
+        discountAmount: totalDiscountAmount,
+        offerThreshold: OFFER_THRESHOLD,
+        offerDiscount: OFFER_DISCOUNT,
+        isOfferUnlocked,
+        offerDiscountAmount,
+        amountNeededForOffer,
+        offerProgress,
         couponCode,
         appliedCoupon,
         total,
+        hasShownOfferModal,
+        markOfferModalShown,
         openCart,
         closeCart,
         toggleCart,

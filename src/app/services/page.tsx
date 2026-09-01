@@ -4,17 +4,14 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Compass,
-  Layers,
-  Trees,
-  ShieldCheck,
   ArrowRight,
   MessageCircle,
   CheckCircle2,
-  Calendar,
+  Leaf,
 } from 'lucide-react';
-import logoImg from '@/assets/grownaturalslogo.jpeg';
 import { useToast } from '@/context/ToastContext';
+import { PageHero } from '@/components/ui/PageHero';
+import spaceLivingRoomImg from '@/assets/spaces/living_room.png';
 
 export default function ServicesPage() {
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
@@ -101,94 +98,49 @@ export default function ServicesPage() {
 
   return (
     <div style={{ backgroundColor: 'var(--color-background)', minHeight: '90vh' }}>
-      
-      {/* Hero Section */}
-      <section
-        style={{
-          position: 'relative',
-          padding: 'clamp(5.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6rem)',
-          background: 'linear-gradient(135deg, #2A6449 0%, #1E4D36 45%, #163E2B 80%, #0F3020 100%)',
-          color: '#FFFFFF',
-          overflow: 'hidden',
-        }}
+      {/* Services Custom Emerald Architectural Hero Banner */}
+      <PageHero
+        badge="ARCHITECTURAL BOTANICAL SERVICES"
+        badgeIcon={<Leaf size={14} color="#52B788" />}
+        title="Transforming Spaces into"
+        titleHighlight="Living Sanctuaries"
+        subtitle="From penthouse terrace gardens to multi-acre residential estate grounds, our master landscape architects curate timeless environments."
+        bgImage={spaceLivingRoomImg}
+        bgColor="#0D2818"
+        accentColor="#52B788"
+        gradientOverlay="linear-gradient(135deg, rgba(13, 40, 24, 0.94) 0%, rgba(30, 77, 54, 0.84) 55%, rgba(45, 106, 79, 0.9) 100%)"
+        stats={[
+          { val: '250+', label: 'Estates Landscaped' },
+          { val: '3D CAD', label: 'Walkthrough Visuals' },
+          { val: '100%', label: 'White-Glove Care' },
+        ]}
       >
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1 }}>
-          <Image
-            src="https://images.unsplash.com/photo-1558904541-efa8c4a08931?auto=format&fit=crop&w=2000&q=80"
-            alt="Estate Landscaping Design"
-            fill
-            priority
-            style={{ objectFit: 'cover', opacity: 0.25 }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: 'linear-gradient(135deg, rgba(31,83,56,0.85) 0%, rgba(9,32,20,0.78) 100%)',
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => {
+              setSelectedService('General Consultation');
+              setInquiryModalOpen(true);
             }}
-          />
+            style={{
+              borderRadius: '999px',
+              padding: '0.65rem 1.6rem',
+              backgroundColor: '#52B788',
+              color: '#0D2818',
+              border: 'none',
+              boxShadow: '0 8px 24px rgba(82, 183, 136, 0.45)',
+              fontSize: '0.85rem',
+              fontWeight: 800,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+          >
+            <span>Request Landscape Consultation</span>
+            <ArrowRight size={14} />
+          </button>
         </div>
-
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          {/* Logo - Left Header Row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
-            <div
-              style={{
-                width: '52px',
-                height: '52px',
-                flexShrink: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Image
-                src={logoImg}
-                alt="Grow Naturals Logo"
-                width={52}
-                height={52}
-                priority
-                unoptimized
-                style={{ objectFit: 'contain', width: '52px', height: '52px' }}
-              />
-            </div>
-            <span style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#F4A261', fontWeight: 600 }}>
-              Grow Naturals — Architectural Botanical Services
-            </span>
-          </div>
-
-          <h1 className="display-title" style={{ color: '#FFFFFF', maxWidth: '840px', marginBottom: '1.25rem', fontWeight: 300 }}>
-            Transforming Spaces into Living Sanctuaries.
-          </h1>
-          <p style={{ fontSize: '1.15rem', color: 'rgba(255, 255, 255, 0.88)', maxWidth: '680px', lineHeight: 1.65, marginBottom: '2.5rem', fontWeight: 300 }}>
-            From luxury penthouse terrace gardens to multi-acre residential estate grounds, our master landscape architects curate timeless botanical environments.
-          </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-            <button
-              onClick={() => {
-                setSelectedService('General Consultation');
-                setInquiryModalOpen(true);
-              }}
-              className="btn btn-accent btn-lg"
-            >
-              Request Landscape Consultation
-            </button>
-            <Link
-              href="https://wa.me/919876543210?text=Hi%20Grow%20Naturals,%20I%20would%20like%20to%20discuss%20a%20landscaping%20project."
-              target="_blank"
-              className="btn btn-outline-white btn-lg"
-              style={{ gap: '8px' }}
-            >
-              <MessageCircle size={18} />
-              <span>WhatsApp Concierge</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      </PageHero>
 
       {/* Services Breakdown Sections */}
       <section className="section">
@@ -201,7 +153,7 @@ export default function ServicesPage() {
                   key={service.id}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                     gap: 'clamp(2rem, 5vw, 4.5rem)',
                     alignItems: 'center',
                   }}
@@ -314,7 +266,7 @@ export default function ServicesPage() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                 <div>
                   <label className="form-label">Email Address *</label>
                   <input
@@ -363,7 +315,6 @@ export default function ServicesPage() {
           </div>
         </div>
       )}
-
     </div>
   );
 }

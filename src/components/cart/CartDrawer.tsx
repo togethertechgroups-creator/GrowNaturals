@@ -35,6 +35,10 @@ export const CartDrawer: React.FC = () => {
     removeCoupon,
     total,
     itemCount,
+    isOfferUnlocked,
+    amountNeededForOffer,
+    offerProgress,
+    offerDiscountAmount,
   } = useCart();
 
   const [inputCoupon, setInputCoupon] = useState('');
@@ -72,8 +76,9 @@ export const CartDrawer: React.FC = () => {
               left: 0,
               right: 0,
               bottom: 0,
-              backgroundColor: 'var(--color-overlay)',
-              zIndex: 'var(--z-drawer, 200)' as unknown as number,
+              backgroundColor: 'rgba(8, 28, 17, 0.65)',
+              backdropFilter: 'blur(4px)',
+              zIndex: 9998,
             }}
           />
 
@@ -91,8 +96,8 @@ export const CartDrawer: React.FC = () => {
               width: '100%',
               maxWidth: '460px',
               backgroundColor: 'var(--color-surface)',
-              boxShadow: 'var(--shadow-drawer)',
-              zIndex: ('var(--z-drawer, 200)' as unknown as number) + 1,
+              boxShadow: '-10px 0 30px rgba(0,0,0,0.2)',
+              zIndex: 9999,
               display: 'flex',
               flexDirection: 'column',
             }}
@@ -140,29 +145,29 @@ export const CartDrawer: React.FC = () => {
               </button>
             </div>
 
-            {/* Free Shipping Progress Indicator */}
+            {/* ₹500 OFF Offer Progress Indicator */}
             <div
               style={{
                 padding: '0.85rem 1.5rem',
-                backgroundColor: subtotal >= freeShippingThreshold ? '#F0F9F4' : 'var(--color-surface-soft)',
+                backgroundColor: isOfferUnlocked ? '#ECFDF5' : 'var(--color-surface-soft)',
                 borderBottom: '1px solid var(--color-border-light)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', fontSize: '0.8125rem' }}>
-                <Truck size={15} color={subtotal >= freeShippingThreshold ? 'var(--color-primary)' : 'var(--color-accent)'} />
-                {subtotal >= freeShippingThreshold ? (
-                  <span style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
-                    🎉 Unlocked: Complimentary White-Glove Nursery Delivery!
+                <Sparkles size={15} color={isOfferUnlocked ? '#059669' : '#E11D48'} />
+                {isOfferUnlocked ? (
+                  <span style={{ color: '#059669', fontWeight: 700 }}>
+                    🎉 Unlocked: ₹500 Instant Discount Applied to Your Bag!
                   </span>
                 ) : (
                   <span style={{ color: 'var(--color-text-secondary)' }}>
-                    Add <strong>₹{amountNeededForFreeShipping}</strong> more for Complimentary Delivery
+                    Add <strong style={{ color: '#E11D48' }}>₹{amountNeededForOffer.toLocaleString('en-IN')}</strong> more to unlock <strong>₹500 OFF</strong>
                   </span>
                 )}
               </div>
               <div
                 style={{
-                  height: '5px',
+                  height: '6px',
                   width: '100%',
                   backgroundColor: 'var(--color-border)',
                   borderRadius: 'var(--radius-full)',
@@ -172,8 +177,8 @@ export const CartDrawer: React.FC = () => {
                 <div
                   style={{
                     height: '100%',
-                    width: `${freeShippingProgress}%`,
-                    backgroundColor: subtotal >= freeShippingThreshold ? 'var(--color-primary)' : 'var(--color-accent)',
+                    width: `${offerProgress}%`,
+                    backgroundColor: isOfferUnlocked ? '#059669' : '#E11D48',
                     transition: 'width 0.4s ease',
                   }}
                 />

@@ -47,7 +47,7 @@ export default function WishlistPage() {
           </h1>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.75rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.75rem' }}>
           {wishlistItems.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

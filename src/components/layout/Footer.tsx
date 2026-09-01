@@ -11,11 +11,15 @@ import {
   Phone,
   Mail,
   ArrowRight,
+  Camera,
   MessageCircle,
   Globe,
   CheckCircle2,
   Truck,
-  Camera,
+  Compass,
+  Zap,
+  ShieldCheck,
+  ChevronRight,
 } from 'lucide-react';
 import logoImg from '@/assets/grownaturalslogo.jpeg';
 import { useToast } from '@/context/ToastContext';
@@ -23,6 +27,7 @@ import { useToast } from '@/context/ToastContext';
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const { showToast } = useToast();
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -32,275 +37,220 @@ export const Footer: React.FC = () => {
       return;
     }
     setSubscribed(true);
-    showToast('Welcome to the Grow Naturals Botanical Society! Check your inbox for your 10% welcome privilege.', 'success');
+    showToast('Welcome to the Botanical Society! Check your inbox for your welcome privilege.', 'success');
     setEmail('');
   };
-
-  const handlePreviewClick = (e: React.MouseEvent, featureName?: string) => {
-    e.preventDefault();
-    if (featureName) {
-      showToast(`${featureName} is locked in preview mode.`, 'info');
-    }
-  };
-
-  const tickerItems = [
-    { text: 'PLANTS GROW PEOPLE • PEOPLE GROW PLANTS', icon: '🌿' },
-    { text: '500+ NURSERY ACCLIMATIZED SPECIES', icon: '🌺' },
-    { text: '24/7 AI PLANT DISEASE SCANNER', icon: '🩺' },
-    { text: '100% TRANSIT GUARANTEE', icon: '🛡️' },
-    { text: '3D CAD LANDSCAPE ARCHITECTURE', icon: '🏛️' },
-    { text: 'ARTISANAL TUSCAN POTTERY', icon: '🏺' },
-    { text: 'COMPLIMENTARY DELIVERY ABOVE ₹999', icon: '🚚' },
-  ];
 
   return (
     <footer
       style={{
         position: 'relative',
         zIndex: 10,
-        backgroundColor: '#091F13',
+        backgroundColor: '#070D09',
         color: '#FFFFFF',
         width: '100%',
-        marginTop: 'clamp(2rem, 4vw, 3.5rem)',
+        marginTop: 'clamp(3rem, 6vw, 5rem)',
         overflow: 'hidden',
+        fontFamily: "'Outfit', var(--font-outfit), var(--font-sans), sans-serif",
       }}
     >
-      {/* 🌊 1. CURVED ORGANIC TRANSITION WAVE */}
+      {/* 🌈 1. VIBRANT GRADIENT GLOW TOP BAR */}
       <div
         style={{
-          lineHeight: 0,
-          overflow: 'hidden',
+          height: '4px',
           width: '100%',
-          backgroundColor: 'var(--color-background, #F9F8F3)',
+          background: 'linear-gradient(90deg, #C86D51 0%, #F4A261 35%, #52B788 70%, #C86D51 100%)',
+          boxShadow: '0 0 20px rgba(244, 162, 97, 0.6)',
         }}
-      >
-        <svg
-          viewBox="0 0 1440 80"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ display: 'block', width: '100%', height: 'auto', minHeight: '36px' }}
-        >
-          <path
-            d="M0,32 C280,75 520,10 800,45 C1080,80 1280,18 1440,48 L1440,80 L0,80 Z"
-            fill="#091F13"
-          />
-        </svg>
-      </div>
+      />
 
-      {/* 🎡 2. CONTINUOUS INFINITE BOTANICAL MARQUEE TICKER */}
+      {/* 🌟 Background Multi-Point Glowing Radial Aura */}
       <div
         style={{
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          backgroundColor: 'rgba(27, 67, 50, 0.45)',
-          padding: '0.75rem 0',
-          overflow: 'hidden',
-          whiteSpace: 'nowrap',
-          position: 'relative',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          pointerEvents: 'none',
+          zIndex: 0,
+          background: `
+            radial-gradient(circle at 10% 20%, rgba(200, 109, 81, 0.18) 0%, transparent 40%),
+            radial-gradient(circle at 90% 40%, rgba(82, 183, 136, 0.22) 0%, transparent 45%),
+            radial-gradient(circle at 50% 90%, rgba(244, 162, 97, 0.15) 0%, transparent 50%)
+          `,
         }}
-      >
-        <motion.div
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '3rem',
-          }}
-        >
-          {[...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems].map((item, idx) => (
-            <div
-              key={idx}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                letterSpacing: '0.12em',
-                color: '#EAF4EE',
-                textTransform: 'uppercase',
-              }}
-            >
-              <span>{item.icon}</span>
-              <span>{item.text}</span>
-              <span style={{ color: '#F4A261', opacity: 0.6 }}>✦</span>
-            </div>
-          ))}
-        </motion.div>
-      </div>
+      />
 
-      {/* 🌿 3. DYNAMIC CARE & INNOVATION BANNER */}
+      {/* 🌿 2. BOLD & HIGH-CONTRAST HERO CARE & DIAGNOSTIC CARD (COMPACT) */}
       <div
         style={{
-          background: 'radial-gradient(ellipse at 85% 20%, rgba(45, 106, 79, 0.4) 0%, rgba(9, 31, 19, 0.95) 75%)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          padding: 'clamp(2rem, 4vw, 3rem) 0',
+          padding: '1.75rem 0 1.25rem 0',
           position: 'relative',
+          zIndex: 1,
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
         }}
       >
         <div className="container">
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '1.75rem',
+              padding: '1rem 1.5rem',
+              borderRadius: '16px',
+              background: 'linear-gradient(135deg, rgba(20, 38, 27, 0.9) 0%, rgba(12, 24, 17, 0.95) 100%)',
+              backdropFilter: 'blur(20px)',
+              border: '1px solid rgba(244, 162, 97, 0.35)',
+              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+              display: 'flex',
               alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1.25rem',
             }}
           >
-            {/* Left Kicker & Pitch */}
+            {/* Left Header */}
             <div>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '0.3rem 0.75rem',
-                  borderRadius: '999px',
-                  backgroundColor: 'rgba(82, 183, 136, 0.15)',
-                  border: '1px solid rgba(82, 183, 136, 0.3)',
-                  color: '#52B788',
-                  fontSize: '0.71875rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.75rem',
-                }}
-              >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.35rem' }}>
                 <span
                   style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '50%',
-                    backgroundColor: '#52B788',
-                    display: 'inline-block',
-                    boxShadow: '0 0 8px #52B788',
+                    padding: '0.2rem 0.6rem',
+                    borderRadius: '999px',
+                    backgroundColor: 'rgba(244, 162, 97, 0.15)',
+                    border: '1px solid rgba(244, 162, 97, 0.4)',
+                    color: '#F4A261',
+                    fontSize: '0.65rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    boxShadow: '0 0 10px rgba(244, 162, 97, 0.15)',
                   }}
-                />
-                <span>Live Botanical Concierge</span>
+                >
+                  <Zap size={10} color="#F4A261" />
+                  <span>24/7 Botanical Concierge</span>
+                </span>
               </div>
+
               <h3
                 style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.6rem, 2.8vw, 2.25rem)',
+                  fontSize: 'clamp(1.1rem, 1.8vw, 1.4rem)',
                   fontWeight: 700,
                   color: '#FFFFFF',
                   lineHeight: 1.2,
                   margin: 0,
-                  marginBottom: '0.5rem',
+                  marginBottom: '0.25rem',
                 }}
               >
-                Stuck with Plant Care? We&apos;re Here to Help.
+                Instant Plant Care &amp; AI Disease Doctor
               </h3>
-              <p style={{ fontSize: '0.875rem', color: 'rgba(255, 255, 255, 0.82)', margin: 0, lineHeight: 1.55, maxWidth: '500px' }}>
-                Instant AI leaf disease diagnosis with cure guides, plus direct WhatsApp access to certified senior horticulturists.
+              <p style={{ fontSize: '0.8125rem', color: '#CBD5E1', margin: 0, lineHeight: 1.4, maxWidth: '440px' }}>
+                Snap a leaf photo for instant AI diagnosis or talk directly with certified senior horticulturists on WhatsApp.
               </p>
             </div>
 
             {/* Right Action Cards */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'flex-start' }}>
-              <Link
-                href="/plant-doctor"
-                style={{
-                  flex: '1 1 220px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '1rem 1.15rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '14px',
-                  textDecoration: 'none',
-                  transition: 'all 200ms ease',
-                }}
-              >
-                <div
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', width: '100%', maxWidth: '500px' }}>
+              {/* Button 1: AI Scan */}
+              <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }} style={{ flex: 1, minWidth: '180px' }}>
+                <Link
+                  href="/plant-doctor"
                   style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    backgroundColor: '#1B4332',
-                    color: '#52B788',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                    border: '1px solid rgba(82, 183, 136, 0.4)',
-                  }}
-                >
-                  <Camera size={18} />
-                </div>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#FFFFFF' }}>Scan Leaf Photo</span>
-                    <span style={{ fontSize: '0.58rem', padding: '1px 5px', borderRadius: '4px', backgroundColor: '#F8ECE7', color: '#C86D51', fontWeight: 800 }}>AI</span>
-                  </div>
-                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', display: 'block' }}>Instant disease & care cure</span>
-                </div>
-              </Link>
-
-              <Link
-                href="/quiz"
-                style={{
-                  flex: '1 1 220px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  padding: '1rem 1.15rem',
-                  backgroundColor: 'rgba(200, 109, 81, 0.12)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(200, 109, 81, 0.35)',
-                  borderRadius: '14px',
-                  textDecoration: 'none',
-                  transition: 'all 200ms ease',
-                }}
-              >
-                <div
-                  style={{
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '10px',
-                    backgroundColor: '#C86D51',
+                    gap: '10px',
+                    padding: '0.65rem 1rem',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, rgba(82, 183, 136, 0.2) 0%, rgba(27, 67, 50, 0.4) 100%)',
+                    border: '1px solid #52B788',
                     color: '#FFFFFF',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    textDecoration: 'none',
+                    boxShadow: '0 6px 18px rgba(82, 183, 136, 0.2)',
                   }}
                 >
-                  <Sparkles size={18} />
-                </div>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontSize: '0.875rem', fontWeight: 700, color: '#FFFFFF' }}>Plant Finder Quiz</span>
-                    <span style={{ fontSize: '0.58rem', padding: '1px 5px', borderRadius: '4px', backgroundColor: 'rgba(255,255,255,0.2)', color: '#FFFFFF', fontWeight: 800 }}>60s</span>
+                  <div
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: '#52B788',
+                      color: '#070D09',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Stethoscope size={16} />
                   </div>
-                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.72)', display: 'block' }}>Match room light & pets</span>
-                </div>
-              </Link>
+                  <div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>AI Leaf Scanner</div>
+                    <div style={{ fontSize: '0.7rem', color: '#A7F3D0' }}>Instant diagnosis &amp; cure</div>
+                  </div>
+                </Link>
+              </motion.div>
+
+              {/* Button 2: Plant Quiz */}
+              <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }} style={{ flex: 1, minWidth: '180px' }}>
+                <Link
+                  href="/quiz"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '0.65rem 1rem',
+                    borderRadius: '12px',
+                    background: 'linear-gradient(135deg, #C86D51 0%, #F4A261 100%)',
+                    border: '1px solid #F4A261',
+                    color: '#FFFFFF',
+                    textDecoration: 'none',
+                    boxShadow: '0 6px 18px rgba(200, 109, 81, 0.35)',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.25)',
+                      color: '#FFFFFF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Sparkles size={16} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.8125rem', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.2 }}>Plant Finder Quiz</div>
+                    <div style={{ fontSize: '0.7rem', color: 'rgba(255, 255, 255, 0.9)' }}>Match light, pets &amp; space</div>
+                  </div>
+                </Link>
+              </motion.div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 🏛️ 4. MAIN INTEGRATED FOOTER CONTENT GRID */}
-      <div style={{ padding: 'clamp(2.5rem, 4vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.25rem) 0' }}>
+      {/* 🏛️ 3. HIGH-CONTRAST MAIN 4-COLUMN GRID */}
+      <div style={{ padding: 'clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 3vw, 2.5rem) 0', position: 'relative', zIndex: 1 }}>
         <div className="container">
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-              gap: '2.5rem 2rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+              gap: '2.5rem 2.25rem',
               alignItems: 'start',
             }}
           >
-            {/* Column 1: Brand Identity & Interactive Subscription */}
-            <div style={{ maxWidth: '340px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.15rem' }}>
+            {/* Column 1: Brand & Vibrant Newsletter */}
+            <div style={{ width: '100%', maxWidth: '340px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.15rem' }}>
                 <div
                   style={{
-                    width: '44px',
-                    height: '44px',
+                    width: '46px',
+                    height: '46px',
                     borderRadius: '50%',
                     overflow: 'hidden',
                     backgroundColor: '#FFFFFF',
@@ -308,14 +258,15 @@ export const Footer: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.3)',
+                    border: '2px solid #F4A261',
+                    boxShadow: '0 0 18px rgba(244, 162, 97, 0.4)',
                   }}
                 >
                   <Image
                     src={logoImg}
                     alt="Grow Naturals"
-                    width={44}
-                    height={44}
+                    width={46}
+                    height={46}
                     unoptimized
                     style={{ objectFit: 'cover' }}
                   />
@@ -323,7 +274,7 @@ export const Footer: React.FC = () => {
                 <div>
                   <span
                     style={{
-                      fontFamily: 'var(--font-serif)',
+                      fontFamily: "'Outfit', var(--font-outfit), sans-serif",
                       fontSize: '1.35rem',
                       fontWeight: 700,
                       color: '#FFFFFF',
@@ -336,11 +287,13 @@ export const Footer: React.FC = () => {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.6rem',
+                      fontSize: '0.625rem',
                       textTransform: 'uppercase',
-                      letterSpacing: '0.16em',
+                      letterSpacing: '0.18em',
                       color: '#F4A261',
-                      fontWeight: 700,
+                      fontWeight: 800,
+                      display: 'block',
+                      marginTop: '3px',
                     }}
                   >
                     Botanical Luxury Nursery
@@ -348,70 +301,54 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
 
-              <p
-                style={{
-                  color: 'rgba(255, 255, 255, 0.72)',
-                  fontSize: '0.85rem',
-                  lineHeight: 1.6,
-                  marginBottom: '1.25rem',
-                }}
-              >
-                Purveyors of elevated botanical living, rare blooming orchids, artisanal Tuscan terracotta, and bespoke estate landscape masteries.
+              <p style={{ color: '#94A3B8', fontSize: '0.865rem', lineHeight: 1.65, marginBottom: '1.35rem' }}>
+                Purveyors of elevated botanical living, rare specimen flora, Tuscan terracotta, and bespoke estate landscape masteries.
               </p>
 
-              {/* Interactive Newsletter Box */}
+              {/* Bold Newsletter Box */}
               <div
                 style={{
-                  padding: '1rem',
-                  borderRadius: '14px',
+                  padding: '1.1rem',
+                  borderRadius: '16px',
                   backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  marginBottom: '1.25rem',
+                  border: '1px solid rgba(244, 162, 97, 0.3)',
+                  boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)',
+                  marginBottom: '1.35rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
-                  <span style={{ fontSize: '0.71875rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#F4A261', fontWeight: 800 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
+                  <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.14em', color: '#F4A261', fontWeight: 800 }}>
                     Botanical Society
                   </span>
-                  <span style={{ fontSize: '0.625rem', color: '#52B788', fontWeight: 700, backgroundColor: 'rgba(82, 183, 136, 0.15)', padding: '1px 5px', borderRadius: '4px' }}>
-                    10% OFF
+                  <span style={{ fontSize: '0.625rem', color: '#070D09', fontWeight: 800, backgroundColor: '#52B788', padding: '2px 7px', borderRadius: '4px' }}>
+                    10% PRIVILEGE
                   </span>
                 </div>
 
                 {subscribed ? (
-                  <div
-                    style={{
-                      padding: '0.6rem 0.75rem',
-                      backgroundColor: 'rgba(45, 106, 79, 0.4)',
-                      border: '1px solid #2D6A4F',
-                      borderRadius: '8px',
-                      color: '#EAF4EE',
-                      fontSize: '0.78125rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                    }}
-                  >
-                    <CheckCircle2 size={14} color="#52B788" />
-                    <span>You&apos;re enrolled in the Society!</span>
+                  <div style={{ fontSize: '0.8rem', color: '#52B788', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
+                    <CheckCircle2 size={16} />
+                    <span>Enrolled! Check your inbox for code.</span>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubscribe} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                  <form onSubmit={handleSubscribe} style={{ position: 'relative', display: 'flex' }}>
                     <input
                       type="email"
-                      placeholder="Enter your email address"
+                      placeholder="Enter your email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       style={{
                         width: '100%',
-                        padding: '0.6rem 2.6rem 0.6rem 0.85rem',
+                        padding: '0.65rem 2.5rem 0.65rem 0.95rem',
                         backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         border: '1px solid rgba(255, 255, 255, 0.2)',
                         borderRadius: '999px',
                         color: '#FFFFFF',
-                        fontSize: '0.78125rem',
+                        fontSize: '0.8rem',
                         outline: 'none',
                       }}
+                      onFocus={(e) => (e.target.style.borderColor = '#F4A261')}
+                      onBlur={(e) => (e.target.style.borderColor = 'rgba(255, 255, 255, 0.2)')}
                     />
                     <button
                       type="submit"
@@ -421,26 +358,27 @@ export const Footer: React.FC = () => {
                         right: '4px',
                         top: '50%',
                         transform: 'translateY(-50%)',
-                        backgroundColor: '#C86D51',
+                        background: 'linear-gradient(135deg, #C86D51, #F4A261)',
                         color: '#FFFFFF',
                         border: 'none',
                         borderRadius: '50%',
-                        width: '28px',
-                        height: '28px',
+                        width: '30px',
+                        height: '30px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         cursor: 'pointer',
+                        boxShadow: '0 2px 10px rgba(200, 109, 81, 0.4)',
                       }}
                     >
-                      <ArrowRight size={13} />
+                      <ArrowRight size={14} />
                     </button>
                   </form>
                 )}
               </div>
 
-              {/* Social Channels */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {/* Bold Social Icons */}
+              <div style={{ display: 'flex', gap: '10px' }}>
                 {[
                   { icon: Camera, label: 'Instagram', href: 'https://instagram.com' },
                   { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/919876543210' },
@@ -455,20 +393,30 @@ export const Footer: React.FC = () => {
                       rel="noreferrer"
                       aria-label={social.label}
                       style={{
-                        width: '34px',
-                        height: '34px',
-                        borderRadius: '8px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '10px',
+                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
                         color: '#FFFFFF',
                         border: '1px solid rgba(255, 255, 255, 0.15)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         textDecoration: 'none',
-                        transition: 'all 180ms ease',
+                        transition: 'all 200ms ease',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = '#C86D51';
+                        e.currentTarget.style.borderColor = '#C86D51';
+                        e.currentTarget.style.transform = 'translateY(-3px)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
+                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                        e.currentTarget.style.transform = 'none';
                       }}
                     >
-                      <Icon size={15} />
+                      <Icon size={16} />
                     </a>
                   );
                 })}
@@ -477,216 +425,202 @@ export const Footer: React.FC = () => {
 
             {/* Column 2: Botanical Catalog */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '1.15rem' }}>
-                <span style={{ color: '#F4A261' }}>🌿</span>
-                <h4
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: '1rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 700,
-                    margin: 0,
-                    letterSpacing: '0.03em',
-                  }}
-                >
-                  Botanical Catalog
-                </h4>
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: 0, margin: 0 }}>
+              <h4
+                style={{
+                  fontSize: '0.9rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.14em',
+                  color: '#F4A261',
+                  marginBottom: '1.15rem',
+                }}
+              >
+                Botanical Catalog
+              </h4>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {[
-                  { label: 'All Living Plants', href: '/products', tag: '500+' },
-                  { label: 'Exotic Phalaenopsis Orchids', href: '/category/flowers?subcategory=exotic-orchids', tag: 'Orchid' },
+                  { label: 'All Living Plants', href: '/products' },
+                  { label: 'Exotic Phalaenopsis Orchids', href: '/category/flowers?subcategory=exotic-orchids' },
                   { label: 'Artisanal Tuscan Terracotta', href: '/category/pots?subcategory=terracotta-pots' },
                   { label: 'Architectural Specimen Trees', href: '/category/landscaping?subcategory=specimen-trees' },
                   { label: 'Air-Purifying Botanicals', href: '/products' },
                   { label: 'Curated Sanctuary Sets', href: '/products' },
-                ].map((item, idx) => (
-                  <li key={idx}>
-                    <Link
-                      href={item.href}
-                      style={{
-                        color: 'rgba(255, 255, 255, 0.75)',
-                        fontSize: '0.8125rem',
-                        fontWeight: 400,
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        transition: 'color 180ms ease',
-                      }}
-                    >
-                      <span>{item.label}</span>
-                      {item.tag && (
-                        <span style={{ fontSize: '0.55rem', fontWeight: 800, padding: '1px 5px', borderRadius: '4px', backgroundColor: 'rgba(255,255,255,0.1)', color: '#EAF4EE' }}>
-                          {item.tag}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
+                ].map((item, idx) => {
+                  const itemKey = `cat-${idx}`;
+                  const isHovered = hoveredLink === itemKey;
+                  return (
+                    <li key={idx}>
+                      <Link
+                        href={item.href}
+                        onMouseEnter={() => setHoveredLink(itemKey)}
+                        onMouseLeave={() => setHoveredLink(null)}
+                        style={{
+                          color: isHovered ? '#F4A261' : '#E2E8F0',
+                          fontSize: '0.85rem',
+                          fontWeight: isHovered ? 600 : 400,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          transition: 'all 180ms ease',
+                          transform: isHovered ? 'translateX(5px)' : 'none',
+                        }}
+                      >
+                        <ChevronRight size={13} color="#F4A261" style={{ opacity: isHovered ? 1 : 0.4 }} />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
             {/* Column 3: Client Services */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '1.15rem' }}>
-                <span style={{ color: '#F4A261' }}>🏛️</span>
-                <h4
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: '1rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 700,
-                    margin: 0,
-                    letterSpacing: '0.03em',
-                  }}
-                >
-                  Client Services
-                </h4>
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: 0, margin: 0 }}>
-                <li>
-                  <Link
-                    href="/quiz"
-                    style={{
-                      color: '#F4A261',
-                      fontSize: '0.8125rem',
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <Sparkles size={13} />
-                    <span>60-Second Plant Matcher</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/plant-doctor"
-                    style={{
-                      color: '#52B788',
-                      fontSize: '0.8125rem',
-                      fontWeight: 700,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <Stethoscope size={13} />
-                    <span>AI Plant Doctor Diagnostic</span>
-                  </Link>
-                </li>
+              <h4
+                style={{
+                  fontSize: '0.9rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.14em',
+                  color: '#52B788',
+                  marginBottom: '1.15rem',
+                }}
+              >
+                Client Services
+              </h4>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {[
+                  { label: '60-Second Plant Matcher', href: '/quiz' },
+                  { label: 'AI Plant Doctor Diagnostic', href: '/plant-doctor' },
                   { label: '3D Architectural Landscape CAD', href: '/services' },
                   { label: 'Terrace & Balcony Garden Oasis', href: '/services' },
                   { label: 'Mature Specimen Crane Planting', href: '/services' },
                   { label: 'Landscape Project Gallery', href: '/gallery' },
-                ].map((item, idx) => (
-                  <li key={idx}>
-                    <Link
-                      href={item.href}
-                      style={{
-                        color: 'rgba(255, 255, 255, 0.75)',
-                        fontSize: '0.8125rem',
-                        fontWeight: 400,
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                      }}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                ].map((item, idx) => {
+                  const itemKey = `serv-${idx}`;
+                  const isHovered = hoveredLink === itemKey;
+                  return (
+                    <li key={idx}>
+                      <Link
+                        href={item.href}
+                        onMouseEnter={() => setHoveredLink(itemKey)}
+                        onMouseLeave={() => setHoveredLink(null)}
+                        style={{
+                          color: isHovered ? '#52B788' : '#E2E8F0',
+                          fontSize: '0.85rem',
+                          fontWeight: isHovered ? 600 : 400,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          transition: 'all 180ms ease',
+                          transform: isHovered ? 'translateX(5px)' : 'none',
+                        }}
+                      >
+                        <ChevronRight size={13} color="#52B788" style={{ opacity: isHovered ? 1 : 0.4 }} />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
-            {/* Column 4: Sanctuary Locator & Concierge Desk */}
+            {/* Column 4: Concierge Desk */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '1.15rem' }}>
-                <span style={{ color: '#F4A261' }}>📍</span>
-                <h4
-                  style={{
-                    color: '#FFFFFF',
-                    fontSize: '1rem',
-                    fontFamily: 'var(--font-serif)',
-                    fontWeight: 700,
-                    margin: 0,
-                    letterSpacing: '0.03em',
-                  }}
+              <h4
+                style={{
+                  fontSize: '0.9rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.14em',
+                  color: '#FFFFFF',
+                  marginBottom: '1.15rem',
+                }}
+              >
+                Concierge Desk
+              </h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem', color: '#CBD5E1', marginBottom: '1.35rem' }}>
+                <Link
+                  href="/location"
+                  style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#CBD5E1', textDecoration: 'none' }}
                 >
-                  Concierge Desk
-                </h4>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.75)' }}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                  <MapPin size={14} color="#F4A261" style={{ marginTop: '2px', flexShrink: 0 }} />
-                  <span>Grow Naturals Nursery, Green Valley Road</span>
-                </div>
+                  <MapPin size={15} color="#F4A261" style={{ flexShrink: 0 }} />
+                  <span>19/7, 80 FEET ROAD, Anna Salai, KK Nagar, Tamil Nadu 625020</span>
+                </Link>
                 <a
                   href="https://wa.me/919876543210"
                   target="_blank"
                   rel="noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255, 255, 255, 0.9)', textDecoration: 'none' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#FFFFFF', textDecoration: 'none', fontWeight: 600 }}
                 >
-                  <Phone size={14} color="#25D366" style={{ flexShrink: 0 }} />
-                  <span>+91 98765 43210 (WhatsApp Desk)</span>
+                  <Phone size={15} color="#25D366" style={{ flexShrink: 0 }} />
+                  <span>+91 98765 43210 (WhatsApp)</span>
                 </a>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Mail size={14} color="#F4A261" style={{ flexShrink: 0 }} />
+                  <Mail size={15} color="#F4A261" style={{ flexShrink: 0 }} />
                   <span>concierge@grownaturals.com</span>
                 </div>
               </div>
 
-              <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <Link
                   href="/track-order"
                   style={{
-                    color: '#FFFFFF',
-                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '8px',
-                    fontSize: '0.78125rem',
-                    fontWeight: 600,
-                    textDecoration: 'none',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    gap: '6px',
+                    padding: '0.5rem 0.95rem',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(244, 162, 97, 0.15)',
+                    border: '1px solid rgba(244, 162, 97, 0.4)',
+                    color: '#F4A261',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    transition: 'all 180ms ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#F4A261';
+                    e.currentTarget.style.color = '#070D09';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(244, 162, 97, 0.15)';
+                    e.currentTarget.style.color = '#F4A261';
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Truck size={13} color="#F4A261" />
-                    <span>Track Live Order</span>
-                  </div>
-                  <ArrowRight size={12} color="#F4A261" />
+                  <Truck size={14} />
+                  <span>Track Live Order</span>
                 </Link>
 
                 <Link
                   href="/location"
                   style={{
-                    color: '#FFFFFF',
-                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                    padding: '0.45rem 0.85rem',
-                    borderRadius: '8px',
-                    fontSize: '0.78125rem',
-                    fontWeight: 600,
-                    textDecoration: 'none',
-                    display: 'flex',
+                    display: 'inline-flex',
                     alignItems: 'center',
-                    justifyContent: 'space-between',
-                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                    gap: '6px',
+                    padding: '0.5rem 0.95rem',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(82, 183, 136, 0.15)',
+                    border: '1px solid rgba(82, 183, 136, 0.4)',
+                    color: '#52B788',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    transition: 'all 180ms ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#52B788';
+                    e.currentTarget.style.color = '#070D09';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'rgba(82, 183, 136, 0.15)';
+                    e.currentTarget.style.color = '#52B788';
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={13} color="#52B788" />
-                    <span>Nursery & Studio Map</span>
-                  </div>
-                  <ArrowRight size={12} color="#52B788" />
+                  <Compass size={14} />
+                  <span>Nursery Map</span>
                 </Link>
               </div>
             </div>
@@ -694,8 +628,16 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* 📄 5. COMPACT & CLEAN BOTTOM COPYRIGHT & LEGAL BAR */}
-      <div style={{ padding: '0.9rem 0', backgroundColor: '#05140C', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+      {/* 📄 4. HIGH-CONTRAST BOTTOM LEGAL STRIP */}
+      <div
+        style={{
+          padding: '1.1rem 0',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+          backgroundColor: '#040805',
+          position: 'relative',
+          zIndex: 1,
+        }}
+      >
         <div className="container">
           <div
             style={{
@@ -703,31 +645,31 @@ export const Footer: React.FC = () => {
               flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: '1rem',
-              fontSize: '0.78125rem',
-              color: 'rgba(255, 255, 255, 0.6)',
+              gap: '0.85rem',
+              fontSize: '0.8rem',
+              color: '#94A3B8',
             }}
           >
-            <div>
-              © {new Date().getFullYear()} Grow Naturals Private Limited. All rights reserved.
-            </div>
+            <div>© {new Date().getFullYear()} Grow Naturals Private Limited. All rights reserved.</div>
 
-            <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', fontWeight: 500 }}>
-              <Link href="/privacy-policy" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
-                Privacy Policy
-              </Link>
-              <Link href="/terms" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
-                Terms of Service
-              </Link>
-              <Link href="/shipping-returns" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
-                Shipping & Returns
-              </Link>
-              <Link href="/faq" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
-                FAQs
-              </Link>
-              <Link href="/contact" style={{ color: 'rgba(255, 255, 255, 0.65)', textDecoration: 'none' }}>
-                Contact Concierge
-              </Link>
+            <div style={{ display: 'flex', gap: '1.35rem', flexWrap: 'wrap', fontWeight: 500 }}>
+              {[
+                { label: 'Privacy Policy', href: '/privacy-policy' },
+                { label: 'Terms of Service', href: '/terms' },
+                { label: 'Shipping & Returns', href: '/shipping-returns' },
+                { label: 'FAQs', href: '/faq' },
+                { label: 'Contact Concierge', href: '/contact' },
+              ].map((legal, idx) => (
+                <Link
+                  key={idx}
+                  href={legal.href}
+                  style={{ color: '#CBD5E1', textDecoration: 'none', transition: 'color 180ms ease' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#F4A261')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = '#CBD5E1')}
+                >
+                  {legal.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

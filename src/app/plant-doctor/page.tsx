@@ -22,6 +22,7 @@ import {
   Info,
 } from 'lucide-react';
 import { ProductCard } from '@/components/ui/ProductCard';
+import { PageHero } from '@/components/ui/PageHero';
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
@@ -129,38 +130,26 @@ export default function PlantDoctorPage() {
   };
 
   return (
-    <div style={{ minHeight: '90vh', backgroundColor: 'var(--color-background)', padding: 'clamp(2.5rem, 5vw, 4.5rem) 0' }}>
-      <div className="container-narrow">
-        
-        {/* Page Header */}
-        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '4px 14px',
-              backgroundColor: 'var(--color-accent-light)',
-              color: 'var(--color-accent)',
-              borderRadius: 'var(--radius-full)',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              marginBottom: '1rem',
-            }}
-          >
-            <Stethoscope size={14} />
-            <span>AI Botanical Vision Diagnostic</span>
-          </div>
+    <div style={{ minHeight: '90vh', backgroundColor: 'var(--color-background)' }}>
+      {/* Plant Doctor Custom Cyan AI Laboratory Hero Banner */}
+      <PageHero
+        badge="AI BOTANICAL VISION DIAGNOSTICS"
+        badgeIcon={<Stethoscope size={14} color="#38BDF8" />}
+        title="Grow Naturals"
+        titleHighlight="Plant Doctor"
+        subtitle="Upload a photo of your plant's leaves, stem, or soil. Our botanical AI instantly analyzes visual distress patterns and prescribes organic recovery steps."
+        bgImage="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1800&q=80"
+        bgColor="#081C28"
+        accentColor="#38BDF8"
+        gradientOverlay="linear-gradient(135deg, rgba(8, 28, 40, 0.94) 0%, rgba(12, 38, 55, 0.88) 55%, rgba(18, 52, 70, 0.92) 100%)"
+        stats={[
+          { val: '98.5%', label: 'Diagnostic Accuracy' },
+          { val: 'Instant', label: 'AI Health Assessment' },
+          { val: 'Organic', label: 'Recovery Regimens' },
+        ]}
+      />
 
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--font-size-h1)', color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
-            Grow Naturals Plant Doctor
-          </h1>
-          <p style={{ fontSize: '1.05rem', color: 'var(--color-text-secondary)', maxWidth: '620px', margin: '0 auto', lineHeight: 1.6 }}>
-            Upload a clear photo of your plant&apos;s leaves, stem, or soil. Our botanical AI instantly analyzes visual distress patterns and prescribes organic recovery steps.
-          </p>
-        </div>
+      <div className="container-narrow" style={{ padding: 'clamp(2rem, 4vw, 3.5rem) 0' }}>
 
         {/* Diagnosis Results Card */}
         {diagnosisResult ? (
@@ -260,7 +249,7 @@ export default function PlantDoctorPage() {
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', color: 'var(--color-primary-dark)', marginBottom: '1rem' }}>
                   Structured Recovery Regimen
                 </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
                   
                   <div style={{ padding: '1rem', backgroundColor: 'var(--color-background)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-light)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-primary)', fontWeight: 600, fontSize: '0.875rem', marginBottom: '0.4rem' }}>
@@ -333,7 +322,7 @@ export default function PlantDoctorPage() {
                   </h3>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '2rem' }}>
                   {recommendedProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
@@ -417,7 +406,7 @@ export default function PlantDoctorPage() {
               <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-primary-dark)', marginBottom: '0.75rem' }}>
                 Optional: Select primary symptom observed
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.75rem' }}>
                 {symptomHints.map((sym) => {
                   const isSelected = selectedSymptom === sym.label;
                   return (
@@ -446,7 +435,7 @@ export default function PlantDoctorPage() {
             </div>
 
             {/* Optional Plant Name & Email */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem', marginBottom: '2rem' }}>
               <div>
                 <label className="form-label">Plant Variety / Name (Optional)</label>
                 <input

@@ -348,7 +348,7 @@ export default function AccountPage() {
                   </button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.5rem' }}>
                   {customer.addresses?.map((addr) => (
                     <div
                       key={addr.id}
@@ -386,7 +386,7 @@ export default function AccountPage() {
                   Customer Profile & Privileges
                 </h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
                   <div>
                     <label className="form-label">Full Name</label>
                     <input type="text" disabled value={customer.name} className="form-input" style={{ backgroundColor: 'var(--color-surface-soft)' }} />
@@ -453,7 +453,7 @@ export default function AccountPage() {
             </h3>
 
             <form onSubmit={handleAddAddress} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                 <div>
                   <label className="form-label">Full Name *</label>
                   <input
@@ -487,7 +487,7 @@ export default function AccountPage() {
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.75rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))', gap: '0.75rem' }}>
                 <div>
                   <label className="form-label">City *</label>
                   <input
